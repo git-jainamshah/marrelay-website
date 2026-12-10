@@ -24,7 +24,7 @@
 }
 .v3 .v-spot[data-spot]::after { opacity: 1; }
 /* light surfaces: a tinted glow instead of a screen blend */
-.v3 .v-step.v-spot::after, .v3 .v-ticket.v-spot::after {
+.v3 .v-step.v-spot::after {
   mix-blend-mode: normal;
   background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,106,61,.12), rgba(215,38,44,.04) 45%, transparent 70%);
 }
@@ -76,4 +76,50 @@
   @keyframes vUnblur { to { filter: none; } }
   .v3 [data-reveal] .v-h2, .v3 .v-h2[data-reveal] { transition: filter 1.3s var(--v-ease); }
   .v3 [data-reveal]:not(.in) .v-h2, .v3 .v-h2[data-reveal]:not(.in) { filter: blur(10px); animation: vUnblur 0s linear 2.4s forwards; }
+}
+
+/* ---------- SPRINT ITINERARY: four stops on a hairline that draws itself ----------
+   Type over the photograph, no card. RevealInit adds .in when it scrolls into view. */
+.v3 .v-itin { flex: 0 1 400px; width: 100%; display: flex; flex-direction: column; gap: 22px; color: var(--v-bg); }
+.v3 .v-itin > .v-label { color: rgba(242,241,236,.55); }
+.v3 .v-itin ol { list-style: none; margin: 0; padding: 0; position: relative; }
+/* the hairline: one segment from each dot down to the next */
+.v3 .v-itin li:not(:last-child)::after {
+  content: ''; position: absolute; left: 3.5px; top: 18px; bottom: -4px; width: 1px;
+  background: rgba(242,241,236,.4); transform-origin: top;
+}
+.v3 .v-itin li:nth-last-child(2)::after { background: linear-gradient(180deg, rgba(242,241,236,.4), var(--ember)); }
+.v3 .v-itin li {
+  position: relative; display: grid; grid-template-columns: 76px 1fr; column-gap: 8px; row-gap: 4px;
+  padding: 0 0 26px 28px;
+}
+.v3 .v-itin li:last-child { padding-bottom: 0; }
+.v3 .v-itin li::before {
+  content: ''; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--v-ink); border: 1px solid rgba(242,241,236,.8);
+}
+.v3 .v-itin li.end::before { background: var(--ember); border-color: var(--ember); box-shadow: 0 0 0 5px rgba(255,106,61,.18); }
+.v3 .v-itin .d { grid-row: span 2; padding-top: 3px; font-family: var(--v-f2); font-stretch: 125%; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(242,241,236,.5); }
+.v3 .v-itin .t { font-size: 22px; font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+.v3 .v-itin li.end .t { font-size: 30px; letter-spacing: -.05em; }
+.v3 .v-itin .n { font-size: 14px; line-height: 1.45; color: rgba(242,241,236,.62); }
+.v3 .v-itin .terms { margin: 6px 0 0; padding-top: 18px; border-top: 1px solid rgba(242,241,236,.14); font-size: 14px; color: rgba(242,241,236,.75); }
+.v3 .v-itin .terms i { font-style: normal; color: rgba(242,241,236,.35); padding: 0 4px; }
+.v3 .v-itin .claim { align-self: flex-start; display: inline-flex; gap: 8px; font-size: 15px; padding-bottom: 4px; border-bottom: 1px solid currentColor; transition: color .3s, gap .3s var(--v-ease); }
+.v3 .v-itin .claim:hover { color: var(--ember-soft); gap: 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .v3 .v-itin li::after { transform: scaleY(0); transition: transform .7s var(--v-ease); transition-delay: calc(.7s + var(--i) * .28s); }
+  .v3 .v-itin li { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--v-ease), transform .8s var(--v-ease); transition-delay: calc(.45s + var(--i) * .28s); }
+  .v3 .v-itin.in li, .v3 .v-itin.in li::after { transform: none; opacity: 1; }
+  /* fallback if the reveal never fires */
+  .v3 .v-itin:not(.in) li, .v3 .v-itin:not(.in) li::after { animation: vAutoReveal 0s linear 2.4s forwards; }
+  @keyframes vItinPulse { 0%, 100% { box-shadow: 0 0 0 5px rgba(255,106,61,.18); } 50% { box-shadow: 0 0 0 10px rgba(255,106,61,0); } }
+  .v3 .v-itin.in li.end::before { animation: vItinPulse 2.8s ease-in-out 2.2s infinite; }
+}
+@media (max-width: 760px) {
+  .v3 .v-itin { gap: 20px; }
+  .v3 .v-itin li { grid-template-columns: 64px 1fr; padding-left: 24px; }
+  .v3 .v-itin .t { font-size: 20px; }
+  .v3 .v-itin li.end .t { font-size: 26px; }
 }

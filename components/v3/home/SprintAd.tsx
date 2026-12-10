@@ -5,7 +5,14 @@ import Link from 'next/link'
 import { BgVideo } from '../Media'
 import { rimg } from '@/lib/img'
 
-export default function SprintAd({ price, image, logo, video, mobileImage }: { price: string; image: string; logo: string; video?: string; mobileImage?: string }) {
+const STOPS: [string, string, string][] = [
+  ['01', 'Kickoff', 'A 30-minute call. We agree the page, the price and the date.'],
+  ['05', 'First demo', 'A working draft on a real link, on Friday.'],
+  ['12', 'Second demo', 'Final changes agreed, together.'],
+  ['14', 'Live', 'On your domain. Every file is yours.'],
+]
+
+export default function SprintAd({ price, image, video, mobileImage }: { price: string; image: string; logo?: string; video?: string; mobileImage?: string }) {
   return (
     <section className="v-dark v-sprint v-sec-gap" aria-label="The Launch Sprint">
       <picture>
@@ -33,34 +40,21 @@ export default function SprintAd({ price, image, logo, video, mobileImage }: { p
           </div>
         </div>
 
-        <div className="v-ticket v-spot" data-reveal data-delay="2">
-          <div className="th">
-            <span><img src={logo} alt="" />Marrelay</span>
-            <span className="v-label">Sprint pass</span>
-          </div>
-          <div className="dates">
-            <span className="dt">
-              <span className="v-label">Kickoff</span>
-              <b>Day 1</b>
-              <span className="v-num">YOUR DATE</span>
-            </span>
-            <span className="line"><i></i><em>14 DAYS</em></span>
-            <span className="dt r">
-              <span className="v-label">Launch</span>
-              <b>Day 14</b>
-              <span className="v-num">LIVE</span>
-            </span>
-          </div>
-          <div className="perf"></div>
-          <div className="facts">
-            <span><span className="v-label">Price</span><b>{price}, fixed</b></span>
-            <span><span className="v-label">Demo</span><b>Every Friday</b></span>
-            <span><span className="v-label">Ownership</span><b>100% yours</b></span>
-            <span><span className="v-label">Lock-in</span><b>None</b></span>
-          </div>
-          <Link href="/contact?package=sprint" className="claim">
-            <span>Pick your kickoff date</span>
-            <span aria-hidden="true">→</span>
+        {/* The sprint as a quiet itinerary: a hairline that draws itself, four stops. */}
+        <div className="v-itin" data-reveal data-delay="2">
+          <span className="v-label">The 14 days</span>
+          <ol>
+            {STOPS.map(([day, title, note], i) => (
+              <li key={day} style={{ ['--i' as string]: i }} className={i === STOPS.length - 1 ? 'end' : undefined}>
+                <span className="d">Day {day}</span>
+                <span className="t">{title}</span>
+                <span className="n">{note}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="terms">{price} fixed <i>·</i> every file yours <i>·</i> no lock-in</p>
+          <Link href="/contact?package=sprint" className="claim" data-dl-event="cta_click" data-dl-location="sprint_itinerary">
+            Pick your kickoff date <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

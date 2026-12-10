@@ -21,9 +21,9 @@ const PICKS: [string, string][] = [
 
 /** Phone-only scene photography (public/assets/scenes, sources in CREDITS.md). */
 const SCENES = {
-  hero: '/assets/scenes/road-hills.jpg',
-  vista: '/assets/scenes/field-house.jpg',
-  sprint: '/assets/scenes/iceland-house-road.jpg',
+  hero: '/assets/scenes/stairs-sunset.jpg',
+  vista: '/assets/scenes/pink-wall-curve.jpg',
+  sprint: '/assets/scenes/white-forms-blue.jpg',
 }
 
 const TICKER = ['Websites', 'Online stores', 'GA4 & tagging', 'Dashboards', 'SEO', 'Google & Meta ads', 'Social content', 'CAD drawings']
@@ -56,7 +56,7 @@ export default async function Home() {
         {/* Phones get their own portrait photograph; desktop keeps the admin-managed slot. */}
         <picture>
           <source media="(max-width: 760px)" srcSet={rimg(SCENES.hero).srcSet} sizes="100vw" />
-          <img {...rimg(slots['home-hero-poster'])} alt="An open road running towards the hills" fetchPriority="high" decoding="async" />
+          <img {...rimg(slots['home-hero-poster'])} alt="" fetchPriority="high" decoding="async" />
         </picture>
         <div className="scrim"></div>
         <div className="v-wrap inner">
@@ -109,7 +109,7 @@ export default async function Home() {
       </div>
 
       {/* VISTA (phones): the statement set into a wide photograph */}
-      <figure className="v-vista m-only">
+      <figure className="v-vista m-only" data-reveal="wipe">
         <img {...rimg(SCENES.vista, '100vw')} alt="" loading="lazy" decoding="async" />
         <figcaption data-reveal>
           The person who answers your first email is the person who builds your project.

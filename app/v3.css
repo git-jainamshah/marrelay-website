@@ -524,24 +524,6 @@ body:has(> .v3) { background: #F2F1EC; }
 .v3 .v-sprint h2 .g { color: #9C9B95; }
 .v3 .v-sprint p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--v-on-dark); max-width: 30em; }
 .v3 .v-sprint .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.v3 .v-ticket { flex: 0 1 420px; width: 100%; background: var(--v-bg); color: var(--v-ink); display: flex; flex-direction: column; box-shadow: 0 40px 80px rgba(0,0,0,.35); transform: rotate(-1.5deg); }
-.v3 .v-ticket .th { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--v-line); }
-.v3 .v-ticket .th > span:first-child { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -.03em; }
-.v3 .v-ticket .th img { width: 20px; height: 20px; }
-.v3 .v-ticket .dates { padding: 28px 24px; display: flex; align-items: center; gap: 16px; }
-.v3 .v-ticket .dt { display: flex; flex-direction: column; gap: 4px; }
-.v3 .v-ticket .dt.r { text-align: right; }
-.v3 .v-ticket .dt b { font-size: 36px; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
-.v3 .v-ticket .line { flex: 1; position: relative; height: 30px; display: flex; align-items: center; }
-.v3 .v-ticket .line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--v-ink); }
-.v3 .v-ticket .line i { position: absolute; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--v-red); animation: vTravel 3.2s cubic-bezier(.6, 0, .4, 1) infinite; }
-.v3 .v-ticket .line em { position: relative; margin: 0 auto; background: var(--v-bg); padding: 0 8px; font-style: normal; font-family: var(--v-f2); font-stretch: 125%; font-weight: 500; font-size: 11px; letter-spacing: .08em; }
-.v3 .v-ticket .perf { height: 0; border-top: 1px dashed var(--v-soft-2); margin: 0 24px; }
-.v3 .v-ticket .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; padding: 24px; }
-.v3 .v-ticket .facts > span { display: flex; flex-direction: column; gap: 4px; }
-.v3 .v-ticket .facts b { font-size: 17px; font-weight: 500; }
-.v3 .v-ticket .claim { display: flex; justify-content: space-between; align-items: center; background: var(--v-ink); color: var(--v-bg); padding: 20px 24px; font-size: 15px; transition: background .3s; }
-.v3 .v-ticket .claim:hover { background: var(--v-red); color: #fff; }
 
 /* journal teaser */
 .v3 .v-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: clamp(36px, 4vw, 56px); }
@@ -872,7 +854,6 @@ body:has(> .v3) { background: #F2F1EC; }
 @media (max-width: 760px) {
   .v3 .v-row .k { flex-basis: 100%; }
   .v3 .v-step { gap: 18px; }
-  .v3 .v-ticket { transform: none; }
 }
 .v3 .v-sec-gap { margin-top: var(--v-gap); }
 
@@ -925,7 +906,6 @@ body:has(> .v3) { background: #F2F1EC; }
 .v3 .v-nav .nav-drop-btn:hover, .v3 .v-nav .nav-drop-btn.active { background: none; color: inherit; }
 .v3 .v-drop.nav-drop { position: static; display: block; }
 .v3 .v-jfeat.v-mcard { flex-direction: row; flex-wrap: wrap; }
-.v3 .v-ticket .dt b { font-size: clamp(26px, 7vw, 36px); white-space: nowrap; }
 
 /* =====================================================================
    CASE STUDY SKETCHES (components/case-studies/*) - v3 "vx" system

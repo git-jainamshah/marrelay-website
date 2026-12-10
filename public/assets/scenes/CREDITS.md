@@ -6,6 +6,6 @@ of every photo is known.
 
 | File | Source | Photographer |
 |---|---|---|
-| road-hills.jpg | https://www.pexels.com/photo/photo-of-a-road-at-sunset-13036951/ | see source page |
-| field-house.jpg | https://www.pexels.com/photo/lonely-house-on-a-field-19378121/ | Jamaal Hutchinson |
-| iceland-house-road.jpg | https://www.pexels.com/photo/white-house-on-green-grass-field-9432692/ | Gylfi Gylfason |
+| white-forms-blue.jpg | https://www.pexels.com/photo/white-buildings-against-the-blue-sky-17504388/ | see source page |
+| pink-wall-curve.jpg | https://www.pexels.com/photo/sun-shining-on-a-wall-of-a-building-19369630/ | Nike Ossler |
+| stairs-sunset.jpg | https://www.pexels.com/photo/charming-sunset-stairs-in-santorini-greece-27538607/ | see source page |

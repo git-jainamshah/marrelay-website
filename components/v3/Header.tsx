@@ -14,6 +14,13 @@ import SiteSearch from '@/components/SiteSearch'
 type BarCfg = { pill: string; text: string; ctaLabel: string; ctaHref: string; contactHref: string }
 type AnnouncementCfg = { enabled?: boolean; default: BarCfg; overrides: (BarCfg & { path: string })[] }
 
+/** The **bold** phrase of an announcement, capitalised; the whole text if it has none. */
+function annShort(text: string) {
+  const m = text.match(/\*\*(.+?)\*\*/)
+  const t = (m ? m[1] : text.replace(/\*\*/g, '')).trim()
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
 const FALLBACK_DEFAULT: BarCfg = {
   pill: 'New',
   text: 'We just launched a **fixed-price startup sprint**: a landing page in 14 days.',
@@ -142,7 +149,9 @@ export default function Header() {
           <div className="v-wrap v-ann-row">
             <span>
               {bar.pill && <span className="v-pill">{bar.pill}</span>}
-              <span>{renderBold(bar.text)}</span>
+              <span className="d-only">{renderBold(bar.text)}</span>
+              {/* phones: one line, just the headline phrase (the **bold** part) */}
+              <Link href={bar.ctaHref || '/pricing'} className="m-only v-ann-short">{annShort(bar.text)} <span aria-hidden="true">→</span></Link>
             </span>
             {bar.ctaLabel && <Link href={bar.ctaHref || '/pricing'}>{bar.ctaLabel} →</Link>}
           </div>
