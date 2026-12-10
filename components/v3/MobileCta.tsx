@@ -48,8 +48,8 @@ export default function MobileCta() {
   return (
     <div className={`v-mcta${show ? ' on' : ''}`} aria-hidden={!show}>
       <span className="t">
-        <b>Free 30-minute call</b>
-        <span>Reply within one business day</span>
+        <b>Free 30-min call</b>
+        <span>· reply in 1 business day</span>
       </span>
       <Link
         href={href}

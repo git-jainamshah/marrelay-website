@@ -5,12 +5,16 @@ import Link from 'next/link'
 import { BgVideo } from '../Media'
 import { rimg } from '@/lib/img'
 
-export default function SprintAd({ price, image, logo, video }: { price: string; image: string; logo: string; video?: string }) {
+export default function SprintAd({ price, image, logo, video, mobileImage }: { price: string; image: string; logo: string; video?: string; mobileImage?: string }) {
   return (
     <section className="v-dark v-sprint v-sec-gap" aria-label="The Launch Sprint">
-      <img {...rimg(image)} alt="" loading="lazy" decoding="async" />
-      {/* the photo underneath is the poster: no second full-size download */}
-      {video && <BgVideo src={video} />}
+      <picture>
+        {mobileImage && <source media="(max-width: 760px)" srcSet={rimg(mobileImage).srcSet} sizes="100vw" />}
+        <img {...rimg(image)} alt="" loading="lazy" decoding="async" />
+      </picture>
+      {/* the photo underneath is the poster: no second full-size download.
+          Phones with their own photograph skip the video entirely. */}
+      {video && <BgVideo src={video} minWidth={mobileImage ? 761 : undefined} />}
       <div className="scrim"></div>
       <div className="v-wrap inner">
         <div className="l">
@@ -29,7 +33,7 @@ export default function SprintAd({ price, image, logo, video }: { price: string;
           </div>
         </div>
 
-        <div className="v-ticket" data-reveal data-delay="2">
+        <div className="v-ticket v-spot" data-reveal data-delay="2">
           <div className="th">
             <span><img src={logo} alt="" />Marrelay</span>
             <span className="v-label">Sprint pass</span>

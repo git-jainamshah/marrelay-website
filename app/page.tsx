@@ -19,6 +19,13 @@ const PICKS: [string, string][] = [
   ['A website', 'web'], ['Tracking & data', 'data'], ['SEO & ads', 'seo'], ['Social', 'social'], ['CAD drawings', 'engineering'],
 ]
 
+/** Phone-only scene photography (public/assets/scenes, sources in CREDITS.md). */
+const SCENES = {
+  hero: '/assets/scenes/road-hills.jpg',
+  vista: '/assets/scenes/field-house.jpg',
+  sprint: '/assets/scenes/iceland-house-road.jpg',
+}
+
 const TICKER = ['Websites', 'Online stores', 'GA4 & tagging', 'Dashboards', 'SEO', 'Google & Meta ads', 'Social content', 'CAD drawings']
 
 export default async function Home() {
@@ -46,17 +53,21 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="v-phero full v-hero svc-hero" id="top">
-        <img {...rimg(slots['home-hero-poster'])} alt="Toronto skyline at night" fetchPriority="high" decoding="async" />
+        {/* Phones get their own portrait photograph; desktop keeps the admin-managed slot. */}
+        <picture>
+          <source media="(max-width: 760px)" srcSet={rimg(SCENES.hero).srcSet} sizes="100vw" />
+          <img {...rimg(slots['home-hero-poster'])} alt="An open road running towards the hills" fetchPriority="high" decoding="async" />
+        </picture>
         <div className="scrim"></div>
         <div className="v-wrap inner">
           <div className="meta" data-reveal>
             <span className="d-only">Digital studio</span>
-            <span><i className="dot" aria-hidden="true"></i>Toronto · Canada &amp; US</span>
+            <span>Toronto · Canada &amp; US</span>
           </div>
           <h1>
             <span data-reveal="line" data-delay="1"><span>Websites, data and</span></span>
             <span data-reveal="line" data-delay="2"><span>marketing, for one</span></span>
-            <span data-reveal="line" data-delay="3"><span className="v-muted">fixed price.</span></span>
+            <span data-reveal="line" data-delay="3"><span><span className="v-shine">fixed price.</span></span></span>
           </h1>
           {/* Phones: three facts instead of a paragraph. */}
           <ul className="v-proof m-only" data-reveal data-delay="4">
@@ -91,14 +102,22 @@ export default async function Home() {
         <div>
           {[0, 1].map((k) => (
             <span key={k} aria-hidden={k === 1}>
-              {TICKER.map((t) => <span key={t}>{t}<i /></span>)}
+              {TICKER.map((t) => <span key={t}>{t}<em aria-hidden="true">/</em></span>)}
             </span>
           ))}
         </div>
       </div>
 
+      {/* VISTA (phones): the statement set into a wide photograph */}
+      <figure className="v-vista m-only">
+        <img {...rimg(SCENES.vista, '100vw')} alt="" loading="lazy" decoding="async" />
+        <figcaption data-reveal>
+          The person who answers your first email is the person who builds your project.
+        </figcaption>
+      </figure>
+
       {/* STATEMENT */}
-      <section className="v-wrap v-sec v-statement v-statement-home">
+      <section className="v-wrap v-sec v-statement v-statement-home d-only">
         <p data-reveal>
           The person who answers your first email is the person who builds your project.{' '}
           <span className="v-muted">
@@ -152,7 +171,7 @@ export default async function Home() {
           </div>
           <SwipeDots target="#work .v-swipe-m" count={CASES_V3.length} dark />
           {/* Phones: ask while the examples are fresh */}
-          <div className="v-midcta m-only">
+          <div className="v-midcta v-beam v-spot m-only">
             <p>Have a project like these?<span>Tell us what it is. You get a fixed quote on one page.</span></p>
             <Link href="/#start" className="btn btn-light">Get my fixed quote <span aria-hidden="true">→</span></Link>
           </div>
@@ -172,7 +191,7 @@ export default async function Home() {
           </div>
           <div className="r v-steps">
             {PROCESS_V3.map((st) => (
-              <div key={st.n} className="v-step" data-reveal>
+              <div key={st.n} className="v-step v-spot" data-reveal>
                 <span className="n">{st.n}</span>
                 <div className="b">
                   <span className="t">{st.title}</span>
@@ -186,14 +205,15 @@ export default async function Home() {
       </section>
 
       {/* LAUNCH SPRINT */}
-      <SprintAd price={sprintPrice} image={slots['home-sprint-image']} logo={company.logoIcon || '/assets/marrelay-mark.png'} video={slots['home-hero-video']} />
+      <SprintAd price={sprintPrice} image={slots['home-sprint-image']} mobileImage={SCENES.sprint} logo={company.logoIcon || '/assets/marrelay-mark.png'} video={slots['home-hero-video']} />
 
       {/* JOURNAL */}
       <JournalTeaser image={slots['home-journal-image']} />
 
       {/* START HERE (lead form: same component, ids and tracking as before) */}
-      <section id="start" className="v-wrap v-sec v-sec-b">
-        <div className="v-start" data-reveal>
+      <section id="start" className="v-wrap v-sec v-sec-b v-start-sec">
+        <div className="v-aurora light" aria-hidden="true"><i /><i /><i /></div>
+        <div className="v-start v-beam" data-reveal>
           <div className="l">
             <span className="v-kick"><i>05</i>Start here</span>
             <h2>Book a free 30-minute call.</h2>

@@ -52,6 +52,7 @@ export default function Footer() {
     <>
       {pathname !== '/contact' && (
         <section className="v-dark v-band">
+          <div className="v-aurora" aria-hidden="true"><i /><i /><i /></div>
           <div className="v-wrap v-band-in">
             <h2 data-reveal>
               Have a project in mind? <span className="v-muted">Let&apos;s talk.</span>

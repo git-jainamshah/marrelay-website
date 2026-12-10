@@ -372,7 +372,7 @@ body:has(> .v3) { background: #F2F1EC; }
 .v3 .v-phero { position: relative; display: flex; align-items: flex-end; background: var(--v-ink); color: var(--v-bg); overflow: hidden; min-height: 86vh; }
 .v3 .v-phero.tall { min-height: 92vh; }
 .v3 .v-phero.full { min-height: 100vh; flex-direction: column; justify-content: flex-end; }
-.v3 .v-phero > img, .v3 .v-phero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.45) brightness(.42); }
+.v3 .v-phero > img, .v3 .v-phero > picture > img, .v3 .v-phero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.45) brightness(.42); }
 .v3 .v-phero .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,13,.5), rgba(14,14,13,0) 35%, rgba(14,14,13,.85)); }
 .v3 .v-phero .inner { position: relative; width: 100%; padding-top: 200px; padding-bottom: clamp(36px, 4vw, 56px); display: flex; flex-direction: column; gap: 32px; }
 .v3 .v-phero h1 { font-size: clamp(38px, 5.5vw, 88px); line-height: .95; font-weight: 500; letter-spacing: -.055em; max-width: 12em; text-wrap: balance; }
@@ -411,7 +411,7 @@ body:has(> .v3) { background: #F2F1EC; }
 /* =====================================================================
    HOME
    ===================================================================== */
-.v3 .v-hero > img { object-position: center 60%; filter: grayscale(.45) brightness(.62) contrast(1.08); }
+.v3 .v-hero > img, .v3 .v-hero > picture > img { object-position: center 60%; filter: grayscale(.45) brightness(.62) contrast(1.08); }
 .v3 .v-hero > video { filter: grayscale(.45) contrast(1.05) brightness(.5); }
 .v3 .v-hero .scrim { background: linear-gradient(180deg, rgba(14,14,13,.7) 0%, rgba(14,14,13,.1) 28%, rgba(14,14,13,.2) 55%, rgba(14,14,13,.92) 100%); }
 .v3 .v-hero .inner { gap: clamp(28px, 3.6vw, 48px); padding-bottom: clamp(40px, 5vw, 64px); }
@@ -514,7 +514,7 @@ body:has(> .v3) { background: #F2F1EC; }
 
 /* sprint ad */
 .v3 .v-sprint { position: relative; overflow: hidden; }
-.v3 .v-sprint > img, .v3 .v-sprint > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(.5); }
+.v3 .v-sprint > img, .v3 .v-sprint > picture > img, .v3 .v-sprint > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(.5); }
 .v3 .v-sprint > video { filter: grayscale(.3) contrast(1.04) brightness(.42); }
 .v3 .v-sprint .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,14,13,.92) 0%, rgba(14,14,13,.6) 50%, rgba(14,14,13,.35) 100%); }
 .v3 .v-sprint .inner { position: relative; padding-top: clamp(88px, 10vw, 144px); padding-bottom: clamp(88px, 10vw, 144px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center; justify-content: space-between; }

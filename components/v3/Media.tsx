@@ -11,7 +11,7 @@ export const isVideo = (p?: string | null) => !!p && /\.(mp4|webm|mov)(\?|$)/i.t
  * and quietly disappears if the file is missing, so the poster image behind
  * it is always the fallback.
  */
-export function BgVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
+export function BgVideo({ src, poster, className, minWidth }: { src: string; poster?: string; className?: string; minWidth?: number }) {
   const ref = useRef<HTMLVideoElement>(null)
   // The file is only attached once the video is about to scroll into view.
   // With autoplay and a <source> present from the start, browsers download
@@ -21,6 +21,8 @@ export function BgVideo({ src, poster, className }: { src: string; poster?: stri
   useEffect(() => {
     const v = ref.current
     if (!v || armed) return
+    // Screens below minWidth never load the file; the photo behind stays.
+    if (minWidth && window.innerWidth < minWidth) { v.style.display = 'none'; return }
     if (typeof IntersectionObserver === 'undefined') { setArmed(true); return }
     const io = new IntersectionObserver(
       (es) => { if (es.some((e) => e.isIntersecting)) { setArmed(true); io.disconnect() } },
@@ -28,7 +30,7 @@ export function BgVideo({ src, poster, className }: { src: string; poster?: stri
     )
     io.observe(v)
     return () => io.disconnect()
-  }, [armed])
+  }, [armed, minWidth])
 
   useEffect(() => {
     const v = ref.current

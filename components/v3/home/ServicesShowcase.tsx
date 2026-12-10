@@ -120,7 +120,7 @@ export default function ServicesShowcase({ items }: { items: ShowcaseItem[] }) {
       {/* Narrow screens: a swipeable strip of the same media panels. */}
       <div className="v-svc-strip" role="list" data-list-name={LIST_NAME}>
         {items.map((s, i) => (
-          <Link key={s.key} href={s.url} className="v-svc-card" role="listitem" data-service-key={s.key} data-reveal data-delay={String(Math.min(i, 3))}>
+          <Link key={s.key} href={s.url} className="v-svc-card v-spot" role="listitem" data-service-key={s.key} data-reveal data-delay={String(Math.min(i, 3))}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...rimg(s.poster || s.media, '(max-width: 1119px) 82vw, 1px')} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
             <span className="scrim"></span>

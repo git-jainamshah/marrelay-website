@@ -1,0 +1,79 @@
+/* ==========================================================================
+   v3 · motion & light
+   Small, deliberate effects shared by desktop and phones. Each one is a
+   class you can remove from the markup on its own. Every animation stops
+   for people who ask their device to reduce motion.
+     .v-spot    soft glow that follows the pointer / finger (Spotlight.tsx)
+     .v-beam    a point of light travelling around a card's edge
+     .v-aurora  slow drifting colour behind a section
+     .v-shine   a light sweep across a line of text
+   ========================================================================== */
+
+.v3 {
+  --ember: #FF6A3D;
+  --ember-soft: #FFB896;
+  --dusk: #7A54D6;
+}
+
+/* ---------- spotlight ---------- */
+.v3 .v-spot { position: relative; isolation: isolate; }
+.v3 .v-spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,140,90,.22), rgba(255,106,61,.06) 45%, transparent 70%);
+  mix-blend-mode: screen; opacity: 0; transition: opacity .45s ease;
+}
+.v3 .v-spot[data-spot]::after { opacity: 1; }
+/* light surfaces: a tinted glow instead of a screen blend */
+.v3 .v-step.v-spot::after, .v3 .v-ticket.v-spot::after {
+  mix-blend-mode: normal;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,106,61,.12), rgba(215,38,44,.04) 45%, transparent 70%);
+}
+
+/* ---------- travelling border light ---------- */
+@property --beam-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.v3 .v-beam { position: relative; isolation: isolate; }
+.v3 .v-beam::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--beam-a),
+    transparent 0deg 250deg, rgba(255,106,61,0) 262deg, var(--ember) 300deg, var(--ember-soft) 318deg, #D7262C 334deg, transparent 352deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* ---------- aurora ---------- */
+.v3 .v-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.v3 .v-aurora i { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; }
+.v3 .v-aurora i:nth-child(1) { left: -15%; bottom: -55%; background: radial-gradient(circle, rgba(215,38,44,.55), transparent 65%); }
+.v3 .v-aurora i:nth-child(2) { right: -20%; top: -50%; background: radial-gradient(circle, rgba(255,106,61,.38), transparent 65%); }
+.v3 .v-aurora i:nth-child(3) { left: 30%; top: 10%; width: 55%; background: radial-gradient(circle, rgba(122,84,214,.28), transparent 65%); }
+.v3 .v-aurora.light i:nth-child(1) { background: radial-gradient(circle, rgba(255,178,150,.55), transparent 65%); }
+.v3 .v-aurora.light i:nth-child(2) { background: radial-gradient(circle, rgba(255,214,190,.7), transparent 65%); }
+.v3 .v-aurora.light i:nth-child(3) { background: radial-gradient(circle, rgba(206,190,245,.5), transparent 65%); }
+.v3 .v-band, .v3 .v-start-sec { position: relative; }
+.v3 .v-band-in, .v3 .v-start-sec > .v-start { position: relative; z-index: 1; }
+
+/* ---------- shine ---------- */
+.v3 .v-shine {
+  background: linear-gradient(100deg, #8E8D87 0%, #8E8D87 38%, #FFE6D8 48%, #FFFFFF 50%, #FFE6D8 52%, #8E8D87 62%, #8E8D87 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vBeam { to { --beam-a: 360deg; } }
+  .v3 .v-beam::before { animation: vBeam 6.5s linear infinite; }
+
+  @keyframes vAurA { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(18%, -12%, 0) scale(1.15); } }
+  @keyframes vAurB { 0% { transform: translate3d(0,0,0) scale(1.1); } 100% { transform: translate3d(-16%, 14%, 0) scale(.95); } }
+  .v3 .v-aurora i:nth-child(1) { animation: vAurA 16s ease-in-out infinite alternate; }
+  .v3 .v-aurora i:nth-child(2) { animation: vAurB 19s ease-in-out infinite alternate; }
+  .v3 .v-aurora i:nth-child(3) { animation: vAurA 23s ease-in-out infinite alternate-reverse; }
+
+  @keyframes vShine { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
+  .v3 .v-shine { animation: vShine 7s ease-in-out 1.6s infinite; }
+
+  /* headings come into focus as they reveal */
+  @keyframes vUnblur { to { filter: none; } }
+  .v3 [data-reveal] .v-h2, .v3 .v-h2[data-reveal] { transition: filter 1.3s var(--v-ease); }
+  .v3 [data-reveal]:not(.in) .v-h2, .v3 .v-h2[data-reveal]:not(.in) { filter: blur(10px); animation: vUnblur 0s linear 2.4s forwards; }
+}

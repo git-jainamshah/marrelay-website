@@ -20,7 +20,10 @@ export default function RevealInit() {
 
   useEffect(() => {
     const SEL = '[data-reveal], [data-reveal-stagger]'
-    const show = (el: Element) => el.classList.add('in')
+    // Once revealed, always revealed: if a React re-render rewrites className
+    // and drops `.in`, the class watcher below puts it straight back.
+    const seen = new WeakSet<Element>()
+    const show = (el: Element) => { seen.add(el); el.classList.add('in') }
     const all = () => document.querySelectorAll(SEL)
 
     if (!('IntersectionObserver' in window)) { all().forEach(show); return }
@@ -40,6 +43,11 @@ export default function RevealInit() {
 
     const mo = new MutationObserver((muts) => {
       for (const m of muts) {
+        if (m.type === 'attributes') {
+          const t = m.target as Element
+          if (seen.has(t) && !t.classList.contains('in')) t.classList.add('in')
+          continue
+        }
         m.addedNodes.forEach((n) => {
           if (!(n instanceof Element)) return
           if (n.matches(SEL)) consider(n)
@@ -47,7 +55,7 @@ export default function RevealInit() {
         })
       }
     })
-    mo.observe(document.body, { childList: true, subtree: true })
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
 
     // Safety nets: reveal anything visible that the observer missed, and after
     // a few seconds reveal everything regardless (slow devices, odd zoom, print).
