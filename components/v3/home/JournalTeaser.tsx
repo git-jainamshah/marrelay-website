@@ -4,6 +4,7 @@ import { POSTS, sortByPopularity, formatPostDate, getPost } from '@/lib/blog'
 import { getViewCounts } from '@/lib/blog/views-server'
 import { plainText } from '@/lib/blog/richtext'
 import MediaCard from '../MediaCard'
+import { rimg } from '@/lib/img'
 
 const ASKS: [string, string][] = [
   ['What should a website cost?', 'how-much-does-a-small-business-website-cost'],
@@ -26,12 +27,12 @@ export default async function JournalTeaser({ image }: { image: string }) {
   const asks = ASKS.filter(([, slug]) => getPost(slug))
 
   return (
-    <section id="journal" className="v-wrap v-sec">
+    <section id="journal" className="v-wrap v-sec v-journal-home">
       <div className="v-head" data-reveal>
         <div style={{ maxWidth: 760 }}>
           <span className="v-kick"><i>04</i>Journal</span>
           <h2 className="v-h2">Read this before you hire anyone.</h2>
-          <p className="v-body" style={{ fontSize: 17, maxWidth: '34em' }}>
+          <p className="v-body d-only" style={{ fontSize: 17, maxWidth: '34em' }}>
             Straight answers on costs, platforms and tracking, written by the people who do the work. Useful
             whether or not you ever call us.
           </p>
@@ -51,7 +52,7 @@ export default async function JournalTeaser({ image }: { image: string }) {
       <div className="v-jgrid">
         <MediaCard href={`/blogs/${feat.slug}`} className="v-feat" data-reveal>
           <div className="m" data-reveal="wipe">
-            <img src={image} alt="" loading="lazy" />
+            <img {...rimg(image, '(max-width: 760px) 100vw, 55vw')} alt="" loading="lazy" decoding="async" />
             <span className="badges"><span>Featured</span><span>{feat.readMinutes} min read</span></span>
             <span className="arr" aria-hidden="true">→</span>
           </div>

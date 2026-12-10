@@ -20,6 +20,8 @@ import './marrelay.css'
 // v3 redesign: scoped to the public site via the .v3 wrapper in LayoutWrapper.
 // The admin never renders inside .v3, so its look is unaffected.
 import './v3.css'
+// Phone-only layer on top of v3 (homepage hero, swipe rows, sticky CTA).
+import './v3-mobile.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'

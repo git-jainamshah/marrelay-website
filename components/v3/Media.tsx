@@ -1,7 +1,8 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { rimg } from '@/lib/img'
 
 export const isVideo = (p?: string | null) => !!p && /\.(mp4|webm|mov)(\?|$)/i.test(p)
 
@@ -12,10 +13,27 @@ export const isVideo = (p?: string | null) => !!p && /\.(mp4|webm|mov)(\?|$)/i.t
  */
 export function BgVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
+  // The file is only attached once the video is about to scroll into view.
+  // With autoplay and a <source> present from the start, browsers download
+  // the whole loop on page load, even for a banner ten screens down.
+  const [armed, setArmed] = useState(false)
 
   useEffect(() => {
     const v = ref.current
-    if (!v) return
+    if (!v || armed) return
+    if (typeof IntersectionObserver === 'undefined') { setArmed(true); return }
+    const io = new IntersectionObserver(
+      (es) => { if (es.some((e) => e.isIntersecting)) { setArmed(true); io.disconnect() } },
+      { rootMargin: '400px 0px' },
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [armed])
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !armed) return
+    v.load()
     v.muted = true
     v.defaultMuted = true
     v.setAttribute('muted', '')
@@ -67,7 +85,7 @@ export function BgVideo({ src, poster, className }: { src: string; poster?: stri
       window.clearTimeout(t)
       io?.disconnect()
     }
-  }, [src])
+  }, [src, armed])
 
   return (
     <video
@@ -78,10 +96,10 @@ export function BgVideo({ src, poster, className }: { src: string; poster?: stri
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={armed ? 'metadata' : 'none'}
       aria-hidden="true"
     >
-      <source src={src} type={src.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
+      {armed && <source src={src} type={src.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />}
     </video>
   )
 }
@@ -90,14 +108,14 @@ export function BgVideo({ src, poster, className }: { src: string; poster?: stri
  * Image or video for a media slot. Media slots hold a single path, so the
  * same spot can be a photo or a video depending on what the admin picks.
  */
-export function SlotMedia({ src, poster, alt = '', eager = false }: { src: string; poster?: string; alt?: string; eager?: boolean }) {
+export function SlotMedia({ src, poster, alt = '', eager = false, sizes }: { src: string; poster?: string; alt?: string; eager?: boolean; sizes?: string }) {
   if (isVideo(src)) {
     return (
       <>
-        {poster && <img src={poster} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
-        <BgVideo src={src} poster={poster} />
+        {poster && <img {...rimg(poster, sizes)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+        <BgVideo src={src} />
       </>
     )
   }
-  return <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  return <img {...rimg(src, sizes)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }

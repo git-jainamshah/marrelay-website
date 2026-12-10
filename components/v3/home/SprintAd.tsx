@@ -3,12 +3,14 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import { BgVideo } from '../Media'
+import { rimg } from '@/lib/img'
 
 export default function SprintAd({ price, image, logo, video }: { price: string; image: string; logo: string; video?: string }) {
   return (
     <section className="v-dark v-sprint v-sec-gap" aria-label="The Launch Sprint">
-      <img src={image} alt="" loading="lazy" />
-      {video && <BgVideo src={video} poster={image} />}
+      <img {...rimg(image)} alt="" loading="lazy" decoding="async" />
+      {/* the photo underneath is the poster: no second full-size download */}
+      {video && <BgVideo src={video} />}
       <div className="scrim"></div>
       <div className="v-wrap inner">
         <div className="l">

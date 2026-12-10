@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import ViewItemList from '@/analytics/ViewItemList'
+import { rimg } from '@/lib/img'
+import SwipeDots from '../SwipeDots'
 
 /** GA4 item_list_name for the homepage services showcase. */
 const LIST_NAME = 'Home services'
@@ -85,7 +87,7 @@ export default function ServicesShowcase({ items }: { items: ShowcaseItem[] }) {
             {items.map((s, i) => (
               <div key={s.key} className={`v-panel${act === i ? ' on' : ''}`} aria-hidden={act !== i}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.poster || s.media} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <img {...rimg(s.poster || s.media, '(max-width: 1119px) 1px, 60vw')} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                 <span className="scrim" />
                 <div className="body">
                   <div className="hd">
@@ -120,7 +122,7 @@ export default function ServicesShowcase({ items }: { items: ShowcaseItem[] }) {
         {items.map((s, i) => (
           <Link key={s.key} href={s.url} className="v-svc-card" role="listitem" data-service-key={s.key} data-reveal data-delay={String(Math.min(i, 3))}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.poster || s.media} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <img {...rimg(s.poster || s.media, '(max-width: 1119px) 82vw, 1px')} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
             <span className="scrim"></span>
             <span className="body">
               <span className="hd"><span>{s.n} / {total}</span><span>{s.full}</span></span>
@@ -136,6 +138,7 @@ export default function ServicesShowcase({ items }: { items: ShowcaseItem[] }) {
           </Link>
         ))}
       </div>
+      <SwipeDots target=".v-svc-strip" count={items.length} />
       <div className="v-svc-strip-foot">
         <span>Swipe for more · One team, one channel, one invoice.</span>
         <Link href="/pricing">Compare pricing →</Link>

@@ -11,6 +11,15 @@ import SprintAd from '@/components/v3/home/SprintAd'
 import JournalTeaser from '@/components/v3/home/JournalTeaser'
 import LeadForm from '@/components/home/LeadForm'
 import { getCompany } from '@/lib/site-config'
+import { rimg } from '@/lib/img'
+import SwipeDots from '@/components/v3/SwipeDots'
+
+/** Hero quick-picks: each opens the home form with that service ticked. */
+const PICKS: [string, string][] = [
+  ['A website', 'web'], ['Tracking & data', 'data'], ['SEO & ads', 'seo'], ['Social', 'social'], ['CAD drawings', 'engineering'],
+]
+
+const TICKER = ['Websites', 'Online stores', 'GA4 & tagging', 'Dashboards', 'SEO', 'Google & Meta ads', 'Social content', 'CAD drawings']
 
 export default async function Home() {
   const [slots, company, homePkgs, ...svcPkgs] = await Promise.all([
@@ -37,34 +46,59 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="v-phero full v-hero svc-hero" id="top">
-        <img src={slots['home-hero-poster']} alt="Toronto skyline at night" />
+        <img {...rimg(slots['home-hero-poster'])} alt="Toronto skyline at night" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <div className="v-wrap inner">
           <div className="meta" data-reveal>
-            <span>Digital studio</span>
-            <span>Toronto · Canada &amp; US</span>
+            <span className="d-only">Digital studio</span>
+            <span><i className="dot" aria-hidden="true"></i>Toronto · Canada &amp; US</span>
           </div>
           <h1>
             <span data-reveal="line" data-delay="1"><span>Websites, data and</span></span>
             <span data-reveal="line" data-delay="2"><span>marketing, for one</span></span>
             <span data-reveal="line" data-delay="3"><span className="v-muted">fixed price.</span></span>
           </h1>
+          {/* Phones: three facts instead of a paragraph. */}
+          <ul className="v-proof m-only" data-reveal data-delay="4">
+            <li><b>Fixed</b><span>price, agreed upfront</span></li>
+            <li><b>Friday</b><span>demo, every week</span></li>
+            <li><b>100%</b><span>yours at handover</span></li>
+          </ul>
+          <div className="v-pick m-only" data-reveal data-delay="4">
+            <span className="lb">What do you need?</span>
+            <div>
+              {PICKS.map(([label, param]) => (
+                <Link key={param} href={`/?service=${param}#start`} data-dl-event="cta_click" data-dl-location="hero_pick">{label}</Link>
+              ))}
+            </div>
+          </div>
           <div className="foot" data-reveal data-delay="4">
-            <p>
+            <p className="d-only">
               A Toronto digital studio for startups and small businesses in Canada and the US. Web, data, SEO,
               social and engineering. The price is agreed before we start, and you see a working demo every Friday.
             </p>
             <div className="ctas">
               <Link href="/#start" className="btn btn-light">Book a free 30-minute call <span aria-hidden="true">→</span></Link>
-              <Link href="/#work" className="btn btn-ghost-light">See worked examples</Link>
-              <span className="v-cta-note">Free call, then a fixed quote on one page. No obligation.</span>
+              <Link href="/#work" className="btn btn-ghost-light d-only">See worked examples</Link>
+              <span className="v-cta-note d-only">Free call, then a fixed quote on one page. No obligation.</span>
             </div>
           </div>
         </div>
       </section>
 
+      {/* TICKER (phones): what we do, at a glance */}
+      <div className="v-ticker m-only" aria-label="Services">
+        <div>
+          {[0, 1].map((k) => (
+            <span key={k} aria-hidden={k === 1}>
+              {TICKER.map((t) => <span key={t}>{t}<i /></span>)}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* STATEMENT */}
-      <section className="v-wrap v-sec v-statement">
+      <section className="v-wrap v-sec v-statement v-statement-home">
         <p data-reveal>
           The person who answers your first email is the person who builds your project.{' '}
           <span className="v-muted">
@@ -80,7 +114,7 @@ export default async function Home() {
             <span className="v-kick"><i>01</i>Services: web, data, SEO, social and CAD</span>
             <h2 className="v-h2"><span>Five disciplines.</span><span>One small team.</span></h2>
           </div>
-          <p className="v-body">
+          <p className="v-body d-only">
             The people who build your site also set up the tracking and run the ads, so nothing gets lost between
             agencies.
           </p>
@@ -101,7 +135,7 @@ export default async function Home() {
               project, start to finish.
             </p>
           </div>
-          <div className="v-work-grid">
+          <div className="v-work-grid v-swipe-m">
             {CASES_V3.map((c, i) => (
               <MediaCard key={c.key} href={c.url} data-reveal data-delay={String(i + 1)}>
                 <div className="m" data-reveal="wipe">
@@ -116,11 +150,17 @@ export default async function Home() {
               </MediaCard>
             ))}
           </div>
+          <SwipeDots target="#work .v-swipe-m" count={CASES_V3.length} dark />
+          {/* Phones: ask while the examples are fresh */}
+          <div className="v-midcta m-only">
+            <p>Have a project like these?<span>Tell us what it is. You get a fixed quote on one page.</span></p>
+            <Link href="/#start" className="btn btn-light">Get my fixed quote <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
 
       {/* PROCESS */}
-      <section id="how" className="v-wrap v-sec">
+      <section id="how" className="v-wrap v-sec v-how-home">
         <div className="v-split">
           <div className="l sticky" data-reveal>
             <span className="v-kick"><i>03</i>Process</span>

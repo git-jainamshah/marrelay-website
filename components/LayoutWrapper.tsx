@@ -8,6 +8,7 @@ import PromoBanner from './PromoBanner';
 import TrafficInit from './TrafficInit';
 import AutoTrack from '@/analytics/AutoTrack';
 import PageViews from './PageViews';
+import MobileCta from './v3/MobileCta';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -26,6 +27,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
         {children}
       </main>
       <Footer />
+      <MobileCta />
       <RevealInit />
       <PromoBanner />
       <TrafficInit />
