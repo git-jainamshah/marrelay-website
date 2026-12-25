@@ -13,6 +13,6 @@ export const metadata: Metadata = {
 }
 
 export default async function AnalyticsTaggingPage() {
-  const [bannerVideo, poster] = await Promise.all([getSlot('project-analytics-video'), getSlot('service-data-poster')])
+  const [bannerVideo, poster] = await Promise.all([getSlot('project-analytics-video'), getSlot('case-data-photo')])
   return <AnalyticsTaggingPageView bannerVideo={bannerVideo} poster={poster} />
 }

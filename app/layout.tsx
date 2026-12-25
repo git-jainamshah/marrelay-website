@@ -21,9 +21,8 @@ import './marrelay.css'
 // The admin never renders inside .v3, so its look is unaffected.
 import './v3.css'
 // Phone-only layer on top of v3 (homepage hero, swipe rows, sticky CTA).
-import './v3-mobile.css'
 // Shared light & motion effects (spotlight, border beam, aurora, shine).
-import './v3-effects.css'
+import './v3-home.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'

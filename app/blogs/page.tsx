@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogsPage() {
-  const [views, image] = await Promise.all([getViewCounts(), getSlot('home-journal-image')])
+  const [views, image] = await Promise.all([getViewCounts(), getSlot('home-journal-photo')])
   // Most-read first (real view counts), exactly as before; the top post is featured.
   const posts: PostCard[] = sortByPopularity(POSTS, views).map((p) => ({
     slug: p.slug,

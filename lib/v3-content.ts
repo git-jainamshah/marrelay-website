@@ -80,7 +80,7 @@ export const SERVICES_V3: ServiceV3[] = [
       ['You keep', 'The code, the design files and every account.'],
     ],
     tools: [T.react, T.nextjs, T.wordpress, T.shopify, T.figma],
-    posterSlot: 'service-web-poster',
+    posterSlot: 'service-web-photo',
   },
   {
     key: 'data', param: 'data', pricingKey: 'data-analytics', url: '/services/data-analytics',
@@ -98,7 +98,7 @@ export const SERVICES_V3: ServiceV3[] = [
       ['You keep', 'The documented plan and admin access to every property.'],
     ],
     tools: [T.ga4, T.gtm, T.gsc, T.tealium, T.onetrust],
-    posterSlot: 'service-data-poster',
+    posterSlot: 'service-data-photo',
   },
   {
     key: 'seo', param: 'seo', pricingKey: 'seo-ads', url: '/services/seo-ads',
@@ -116,7 +116,7 @@ export const SERVICES_V3: ServiceV3[] = [
       ['You keep', 'Ad accounts and content, in your name from day one.'],
     ],
     tools: [T.gads, T.bing, T.meta, T.gsc, T.ga4],
-    posterSlot: 'service-seo-poster',
+    posterSlot: 'service-seo-photo',
   },
   {
     key: 'social', param: 'social', pricingKey: 'social', url: '/services/social',
@@ -134,7 +134,7 @@ export const SERVICES_V3: ServiceV3[] = [
       ['You keep', 'Every account, asset and template.'],
     ],
     tools: [T.meta, T.instagram, T.tiktok, T.linkedin],
-    posterSlot: 'service-social-poster',
+    posterSlot: 'service-social-photo',
   },
   {
     key: 'eng', param: 'engineering', pricingKey: 'engineering', url: '/services/engineering',
@@ -152,7 +152,7 @@ export const SERVICES_V3: ServiceV3[] = [
       ['Formats', 'DWG, DXF, STEP, STL and PDF, plus native source files.'],
     ],
     tools: [T.autocad, T.solidworks, T.fusion, T.inventor],
-    posterSlot: 'service-eng-poster',
+    posterSlot: 'service-eng-photo',
   },
 ]
 
@@ -160,11 +160,11 @@ export const serviceByParam = (param: string) => SERVICES_V3.find((s) => s.param
 
 /** Case studies: copy for cards and navigation. The pages keep their own detailed content. */
 export const CASES_V3 = [
-  { key: 'web', cat: 'Web development', url: '/projects/web-development', slot: 'project-web-video', poster: 'service-web-poster',
+  { key: 'web', cat: 'Web development', url: '/projects/web-development', slot: 'project-web-video', poster: 'case-web-photo',
     title: 'A website that sells, not just sits there.', desc: 'Rebuilding a slow, hard-to-edit site into a fast one the team can run themselves.' },
-  { key: 'data', cat: 'Data & analytics', url: '/projects/analytics-tagging', slot: 'project-analytics-video', poster: 'service-data-poster',
+  { key: 'data', cat: 'Data & analytics', url: '/projects/analytics-tagging', slot: 'project-analytics-video', poster: 'case-data-photo',
     title: 'Stop guessing. Measure what works.', desc: 'Turning an untrusted analytics stack into accurate GA4 and server-side tagging.' },
-  { key: 'eng', cat: 'Engineering & CAD', url: '/projects/engineering-drawings', slot: 'project-eng-video', poster: 'service-eng-poster',
+  { key: 'eng', cat: 'Engineering & CAD', url: '/projects/engineering-drawings', slot: 'project-eng-video', poster: 'case-eng-photo',
     title: 'Drawings that leave no room to guess.', desc: 'Precise CAD documentation that cuts rework and helps small shops win bigger jobs.' },
 ]
 

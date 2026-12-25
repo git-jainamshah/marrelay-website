@@ -50,9 +50,9 @@ export default function Footer() {
 
   return (
     <>
-      {pathname !== '/contact' && (
+      {/* the homepage and contact page already end on a form */}
+      {pathname !== '/contact' && pathname !== '/' && (
         <section className="v-dark v-band">
-          <div className="v-aurora" aria-hidden="true"><i /><i /><i /></div>
           <div className="v-wrap v-band-in">
             <h2 data-reveal>
               Have a project in mind? <span className="v-muted">Let&apos;s talk.</span>
@@ -101,13 +101,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="v-wordmark" aria-hidden="true">
-            <img src={company.logoIcon || '/assets/marrelay-mark.png'} alt="" />
-            <span>{company.name}</span>
-          </div>
-
           <div className="v-foot-base">
-            <span>© {new Date().getFullYear()} {company.name}. Fixed-price digital studio, Toronto.</span>
+            <span className="mk"><img src={company.logoIcon || '/assets/marrelay-mark.png'} alt="" />© {new Date().getFullYear()} {company.name}. Fixed-price digital studio, Toronto.</span>
             <div>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>

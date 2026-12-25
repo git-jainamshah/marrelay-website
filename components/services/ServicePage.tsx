@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ReactNode } from 'react'
 import Link from 'next/link'
+import { rimg } from '@/lib/img'
 import AccentSetter from '@/components/AccentSetter'
 import ViewItem from '@/analytics/ViewItem'
 import type { FaqItem } from './FaqList'
@@ -115,7 +116,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
 
       {/* HERO */}
       <section className="v-phero svc-hero">
-        <img src={poster} alt="" />
+        <img {...rimg(poster)} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <div className="v-wrap inner">
           <nav className="v-tabs" aria-label="Services" data-reveal>
@@ -138,7 +139,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-wrap v-sec">
         <div className="v-split">
           <div className="l" data-reveal>
-            <span className="v-kick"><i>01</i>The short version</span>
+            <span className="v-kick">The short version</span>
             <h2 className="v-h2-sm">What this looks like.</h2>
           </div>
           <div className="r">
@@ -159,7 +160,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-wrap v-sec">
         <div className="v-split">
           <div className="l sticky" data-reveal>
-            <span className="v-kick"><i>02</i>Examples of work</span>
+            <span className="v-kick">Examples of work</span>
             <h2 className="v-h2-sm">The kind of thing we do.</h2>
             <p className="v-body">A few examples, not a menu. Most projects mix a couple of these.</p>
           </div>
@@ -178,7 +179,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-wrap v-sec">
         <div className="v-split">
           <div className="l sticky" data-reveal>
-            <span className="v-kick"><i>03</i>How it works</span>
+            <span className="v-kick">How it works</span>
             <h2 className="v-h2-sm">{data.flowTitle}</h2>
           </div>
           <div className="r v-steps sm">
@@ -200,7 +201,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-wrap v-sec" id="pricing">
         <div className="v-head" style={{ marginBottom: 28 }} data-reveal>
           <div>
-            <span className="v-kick"><i>04</i>Pricing</span>
+            <span className="v-kick">Pricing</span>
             <h2 className="v-h2-sm">Ways to start.</h2>
           </div>
           <span className="v-body" style={{ fontSize: 14, color: 'var(--v-mut-2)' }}>Prices in CAD. Every project starts with a free call.</span>
@@ -227,7 +228,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-wrap v-sec v-sec-b">
         <div className="v-split">
           <div className="l" data-reveal>
-            <span className="v-kick"><i>05</i>Questions</span>
+            <span className="v-kick">Questions</span>
             <h2 className="v-h2-sm">Asked often.</h2>
             <p className="v-body">
               Not covered? <Link href={contactHref} className="v-link" style={{ fontSize: 'inherit' }}>Ask on the call →</Link>

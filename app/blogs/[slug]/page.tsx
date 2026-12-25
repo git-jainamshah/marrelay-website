@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   const toc = tocOf(post)
   // The most-read article carries the journal banner photo, as in the v3 design.
   const isTop = sortByPopularity(POSTS, views)[0]?.slug === post.slug
-  const banner = isTop ? await getSlot('home-journal-image') : ''
+  const banner = isTop ? await getSlot('home-journal-photo') : ''
 
   const ld = {
     '@context': 'https://schema.org',

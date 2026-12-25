@@ -26,19 +26,16 @@ export default function ServicesView({ items }: { items: ServiceListItem[] }) {
 
       <section className="v-wrap" style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
         <ViewItemList listName="Services index" />
-        <div className="v-svc-list always" data-list-name="Services index">
-          {items.map((s, i) => (
-            <Link key={s.key} href={s.url} className="v-svc-row gw" data-service-key={s.key} data-reveal>
-              <span className="n">0{i + 1}</span>
+        <div className="v-svcs" data-list-name="Services index">
+          {items.map((s) => (
+            <Link key={s.key} href={s.url} data-service-key={s.key} data-reveal>
               <span className="nm">{s.full}</span>
               <span className="ds">
                 {s.intro}
                 <span className="gw-tools">{s.tools.map((t) => <img key={t.src} src={t.src} alt={t.name} title={t.name} loading="lazy" />)}<small>and more</small></span>
               </span>
-              <span className="fr">
-                {s.from && <span>from {s.from}</span>}
-                <span className="v-arrow-circle" style={{ color: 'var(--v-ink)' }}>→</span>
-              </span>
+              <span className="pr">{s.from && <>From {s.from}</>}</span>
+              <span className="ar" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>

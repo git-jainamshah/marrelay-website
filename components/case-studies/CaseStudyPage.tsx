@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ReactNode } from 'react'
 import Link from 'next/link'
+import { rimg } from '@/lib/img'
 import AccentSetter from '@/components/AccentSetter'
 import { SlotMedia } from '@/components/v3/Media'
 import MediaCard from '@/components/v3/MediaCard'
@@ -82,7 +83,7 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
 
       {/* HERO */}
       <section className="v-phero tall svc-hero">
-        {heroPoster && <img src={heroPoster} alt="" />}
+        {heroPoster && <img {...rimg(heroPoster)} alt="" fetchPriority="high" decoding="async" />}
         <div className="scrim"></div>
         <div className="v-wrap inner" style={{ gap: 28 }}>
           <span className="v-label" data-reveal>Case study · {data.category} · Worked example</span>

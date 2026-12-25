@@ -13,6 +13,6 @@ export const metadata: Metadata = {
 }
 
 export default async function WebDevelopmentPage() {
-  const [bannerVideo, poster] = await Promise.all([getSlot('project-web-video'), getSlot('service-web-poster')])
+  const [bannerVideo, poster] = await Promise.all([getSlot('project-web-video'), getSlot('case-web-photo')])
   return <WebDevelopmentPageView bannerVideo={bannerVideo} poster={poster} />
 }
