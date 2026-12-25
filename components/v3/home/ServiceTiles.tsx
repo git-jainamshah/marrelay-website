@@ -1,0 +1,30 @@
+/* eslint-disable @next/next/no-img-element */
+import Link from 'next/link'
+import ViewItemList from '@/analytics/ViewItemList'
+import { rimg } from '@/lib/img'
+
+export type ServiceTile = { key: string; full: string; hook: string; url: string; price: string; unit: string; image: string }
+
+/**
+ * The five services as photographs: name, price, tap. On desktop the tile
+ * under the pointer widens. Prices come from the admin.
+ */
+export default function ServiceTiles({ items, listName }: { items: ServiceTile[]; listName: string }) {
+  return (
+    <>
+      <ViewItemList listName={listName} />
+      <div className="v-tiles" data-list-name={listName} data-reveal>
+        {items.map((s) => (
+          <Link key={s.key} href={s.url} data-service-key={s.key}>
+            <img {...rimg(s.image, '(max-width: 760px) 100vw, 45vw')} alt="" loading="lazy" decoding="async" />
+            <span className="tx">
+              <span className="nm">{s.full}</span>
+              <span className="hk">{s.hook}</span>
+              {s.price && <span className="pr">From {s.price}{s.unit && ` ${s.unit}`}</span>}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </>
+  )
+}

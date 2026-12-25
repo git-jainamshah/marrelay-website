@@ -34,11 +34,13 @@ type Props = {
   submitLabel?: string
   /** Appended to the message, so the team sees which offer the lead came from. */
   contextNote?: string
+  /** Known from the page: pre-ticked, and the question is not asked again. */
+  service?: string
 }
 
 export default function LeadForm({
   idPrefix = 'hs', formId = 'home-lead-form', formType = 'home', location = 'home',
-  heading, blurb, submitLabel, contextNote,
+  heading, blurb, submitLabel, contextNote, service,
 }: Props) {
   const searchParams = useSearchParams()
   const [firstName, setFirstName] = useState('')
@@ -47,7 +49,7 @@ export default function LeadForm({
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [country, setCountry] = useState(DEFAULT_COUNTRY)
-  const [services, setServices] = useState<string[]>([])
+  const [services, setServices] = useState<string[]>(service ? [service] : [])
   const [message, setMessage] = useState('')
   const [invalid, setInvalid] = useState<{ services?: boolean; consent?: boolean }>({})
   // A field only starts showing red once it has been left, or once Send was pressed.
@@ -282,7 +284,7 @@ export default function LeadForm({
           />
         </div>
 
-        <div className={`field${invalid.services ? ' invalid' : ''}`}>
+        {!service && <div className={`field${invalid.services ? ' invalid' : ''}`}>
           <label>
             What do you need help with? <span className="req">*</span>
           </label>
@@ -303,7 +305,7 @@ export default function LeadForm({
             ))}
           </div>
           <span className="err">Pick at least one.</span>
-        </div>
+        </div>}
 
         <div className="field">
           <label htmlFor={`${idPrefix}-message`}>

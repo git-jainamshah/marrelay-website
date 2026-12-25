@@ -150,8 +150,8 @@ export default function Header() {
             <span>
               {bar.pill && <span className="v-pill">{bar.pill}</span>}
               <span className="d-only">{renderBold(bar.text)}</span>
-              {/* phones: one line, just the headline phrase (the **bold** part) */}
-              <Link href={bar.ctaHref || '/pricing'} className="m-only v-ann-short">{annShort(bar.text)} <span aria-hidden="true">→</span></Link>
+              {/* phones: one line. The **bold** phrase, or the button text on service pages, where the phrase means little alone */}
+              <Link href={bar.ctaHref || '/pricing'} className="m-only v-ann-short">{pathname.startsWith('/services/') && bar.ctaLabel ? bar.ctaLabel : annShort(bar.text)} <span aria-hidden="true">→</span></Link>
             </span>
             {bar.ctaLabel && <Link href={bar.ctaHref || '/pricing'}>{bar.ctaLabel} →</Link>}
           </div>

@@ -50,8 +50,8 @@ export default function Footer() {
 
   return (
     <>
-      {/* the homepage and contact page already end on a form */}
-      {pathname !== '/contact' && pathname !== '/' && (
+      {/* the homepage, contact and service pages carry their own form */}
+      {pathname !== '/contact' && pathname !== '/' && !pathname.startsWith('/services/') && (
         <section className="v-dark v-band">
           <div className="v-wrap v-band-in">
             <h2 data-reveal>

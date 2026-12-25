@@ -210,3 +210,19 @@ plan).
 Production is unaffected by all of this. To remove the environments: delete the
 `qa`/`dev` domains, delete the branch-scoped variables, optionally delete the
 branches. Production keeps running throughout.
+
+## Instagram feed ("From the studio")
+
+The homepage and the Social page show the three newest posts from the studio's
+Instagram through Instagram's official API (`lib/instagram.ts`). The section is
+hidden until this is set up, and hides itself if Instagram is unavailable.
+
+1. The Instagram account must be a Professional one (Business or Creator).
+2. In https://developers.facebook.com create an app, add the Instagram product
+   with "API setup with Instagram login", add the account and generate a token
+   (permission: `instagram_business_basic`).
+3. In Vercel > Settings > Environment Variables add it as
+   `INSTAGRAM_ACCESS_TOKEN` (mark it Sensitive), then redeploy.
+
+Tokens last 60 days. The site renews its own weekly and keeps the newest in the
+settings table (`instagram_token`). Setting a new value in Vercel replaces it.

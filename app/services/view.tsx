@@ -1,11 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
-import ViewItemList from '@/analytics/ViewItemList'
+import ServiceTiles, { ServiceTile } from '@/components/v3/home/ServiceTiles'
 
-export type ServiceListItem = { key: string; full: string; intro: string; url: string; from: string; tools: { name: string; src: string }[]; chips: string[] }
-
-/** /services overview: the five disciplines as a v3 list, prices from the admin. */
-export default function ServicesView({ items }: { items: ServiceListItem[] }) {
+/** /services overview: the five disciplines as photo tiles, prices from the admin. */
+export default function ServicesView({ items }: { items: ServiceTile[] }) {
   return (
     <>
       <section className="v-wrap v-top">
@@ -18,27 +15,13 @@ export default function ServicesView({ items }: { items: ServiceListItem[] }) {
             <h1 className="v-big" data-reveal data-delay="1">Five disciplines. One small team.</h1>
           </div>
           <p data-reveal data-delay="2">
-            Pick a discipline to see what the work looks like, how it runs and where prices start. Begin
-            with one and add another once it works.
+            Pick one to see what it covers and where prices start.
           </p>
         </div>
       </section>
 
       <section className="v-wrap" style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
-        <ViewItemList listName="Services index" />
-        <div className="v-svcs" data-list-name="Services index">
-          {items.map((s) => (
-            <Link key={s.key} href={s.url} data-service-key={s.key} data-reveal>
-              <span className="nm">{s.full}</span>
-              <span className="ds">
-                {s.intro}
-                <span className="gw-tools">{s.tools.map((t) => <img key={t.src} src={t.src} alt={t.name} title={t.name} loading="lazy" />)}<small>and more</small></span>
-              </span>
-              <span className="pr">{s.from && <>From {s.from}</>}</span>
-              <span className="ar" aria-hidden="true">→</span>
-            </Link>
-          ))}
-        </div>
+        <ServiceTiles items={items} listName="Services index" />
       </section>
 
       <section className="v-wrap v-sec v-sec-b">

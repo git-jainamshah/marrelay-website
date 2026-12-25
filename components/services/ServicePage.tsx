@@ -7,9 +7,11 @@ import ViewItem from '@/analytics/ViewItem'
 import type { FaqItem } from './FaqList'
 import Faq from '@/components/v3/Faq'
 import { getSlots } from '@/lib/media-slots-server'
-import { SERVICES_V3, serviceByParam } from '@/lib/v3-content'
+import { SERVICES_V3, serviceByParam, startingPrice } from '@/lib/v3-content'
 import ToolsRow from '@/components/v3/ToolsRow'
-import PricingStance from '@/components/v3/PricingStance'
+import StudioReels from '@/components/v3/StudioReels'
+import { getInstagram } from '@/lib/instagram'
+import { BriefProvider, BriefPicker, BriefForm, PlanLink } from './Brief'
 
 export interface Deliverable {
   icon: ReactNode
@@ -81,10 +83,11 @@ const SERVICE_SLUG: Record<string, string> = {
 const SITE = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://www.marrelay.com'
 
 export default async function ServicePage({ data }: { data: ServiceData }) {
-  const contactHref = `/contact?service=${data.contactQuery}`
   const slug = SERVICE_SLUG[data.contactQuery] || data.contactQuery
   const v3 = serviceByParam(data.contactQuery) ?? SERVICES_V3[0]
-  const slots = await getSlots()
+  const [slots, ig] = await Promise.all([getSlots(), data.contactQuery === 'social' ? getInstagram() : null])
+  const from = startingPrice(data.cards)
+  const unit = from.unit || (v3.key === 'eng' ? 'per drawing' : '')
   const poster = slots[v3.posterSlot]
 
   const faqLd = {
@@ -108,7 +111,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
   }
 
   return (
-    <>
+    <div style={{ ['--tint' as string]: v3.tint }}>
       <AccentSetter accentClass={data.accentClass} />
       <ViewItem serviceKey={data.contactQuery} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
@@ -119,126 +122,111 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
         <img {...rimg(poster)} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <div className="v-wrap inner">
-          <nav className="v-tabs" aria-label="Services" data-reveal>
+          <nav className="v-tabs" aria-label="Services">
             {SERVICES_V3.map((s) => (
               <Link key={s.key} href={s.url} className={s.key === v3.key ? 'on' : undefined} aria-current={s.key === v3.key ? 'page' : undefined}>
                 {s.full}
               </Link>
             ))}
           </nav>
-          <span className="v-kick on-dark" data-reveal>{v3.kicker}</span>
           <h1 data-reveal data-delay="1">{v3.h1}</h1>
           <div className="foot" data-reveal data-delay="2">
             <p>{v3.intro}</p>
-            <Link href={contactHref} className="btn btn-light">{v3.cta} <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* THE SHORT VERSION */}
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal>
-            <span className="v-kick">The short version</span>
-            <h2 className="v-h2-sm">What this looks like.</h2>
-          </div>
-          <div className="r">
-            <div className="v-rows">
-              {v3.rows.map(([k, v]) => (
-                <div key={k} className="v-row" data-reveal>
-                  <span className="k">{k}</span>
-                  <span className="v">{v}</span>
-                </div>
-              ))}
+            <div className="ctas">
+              <a href="#start" className="btn btn-light">Get a fixed quote <span aria-hidden="true">→</span></a>
+              {from.price && <a href="#pricing" className="v-link">From {from.price}{unit && ` ${unit}`}</a>}
             </div>
-            <ToolsRow tools={v3.tools} />
           </div>
         </div>
       </section>
 
-      {/* EXAMPLES OF WORK (compact: title + one line) */}
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l sticky" data-reveal>
-            <span className="v-kick">Examples of work</span>
-            <h2 className="v-h2-sm">The kind of thing we do.</h2>
-            <p className="v-body">A few examples, not a menu. Most projects mix a couple of these.</p>
+      <BriefProvider>
+        {/* WHAT DO YOU NEED: the examples of work double as the start of a brief */}
+        <section className="v-wrap v-sec">
+          <div className="v-duo">
+            <div className="ph" data-reveal="wipe"><img {...rimg(slots[v3.detailSlot], '(max-width: 760px) 100vw, 45vw')} alt="" loading="lazy" decoding="async" /></div>
+            <div data-reveal>
+              <h2 className="v-h2">Tick what you need.</h2>
+              <p className="v-body">We price it as one project.</p>
+              <BriefPicker items={data.deliverables.map((d) => ({ title: String(d.title), text: d.text }))} />
+            </div>
           </div>
-          <div className="r v-rows compact">
-            {data.deliverables.map((d, i) => (
-              <div key={i} className="v-row" data-reveal>
-                <span className="k">{d.title}</span>
-                <span className="v">{d.text}</span>
+        </section>
+
+        {/* THREE FACTS */}
+        <section className="v-wrap v-sec">
+          <div className="v-facts" data-reveal>
+            {v3.facts.map(([k, v]) => <div key={k}><b>{k}</b><span>{v}</span></div>)}
+          </div>
+          <ToolsRow tools={v3.tools} />
+        </section>
+
+        {ig && <StudioReels {...ig} />}
+
+        {/* PACKAGES (admin-managed prices) */}
+        <section className="v-wrap v-sec" id="pricing">
+          <div className="v-head" data-reveal>
+            <h2 className="v-h2">Ways to start.</h2>
+            <p className="v-body">Fixed prices in CAD. Bigger or different? We quote it.</p>
+          </div>
+          <div className="v-tiers slim">
+            {data.cards.map((c, i) => (
+              <div key={i} className={`v-tier${c.featured ? ' feat' : ''}`} data-reveal data-delay={String(i + 1)}>
+                <div className="top">
+                  <span className="nm">{c.name}</span>
+                  {c.billing && <span className="bl">{c.billing}</span>}
+                </div>
+                <div className="pr"><b>{c.price}</b>{c.priceNote && <small>{c.priceNote}</small>}</div>
+                <span className="ds">{c.desc}</span>
+                <details>
+                  <summary>Examples of work</summary>
+                  <ul>{c.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                </details>
+                <PlanLink plan={c.name}>{c.ctaLabel.replace(/\s*→\s*$/, '')} →</PlanLink>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* HOW IT WORKS */}
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l sticky" data-reveal>
-            <span className="v-kick">How it works</span>
-            <h2 className="v-h2-sm">{data.flowTitle}</h2>
+        {/* HOW IT WORKS */}
+        <section className="v-wrap v-sec">
+          <div className="v-head" data-reveal>
+            <h2 className="v-h2">{data.flowTitle}</h2>
           </div>
-          <div className="r v-steps sm">
+          <ol className="v-four brief" data-reveal>
             {data.flow.map((f, i) => (
-              <div key={i} className="v-step" data-reveal>
-                <span className="n">0{i + 1}</span>
-                <div className="b">
-                  <span className="t">{f.title}</span>
-                  <span className="d">{f.text}</span>
-                  <span className="w">{f.time}</span>
-                </div>
-              </div>
+              <li key={i}>
+                <span className="t">{f.title}</span>
+                <span className="d">{f.text}</span>
+                <span className="w">{f.time.charAt(0) + f.time.slice(1).toLowerCase()}</span>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      {/* PACKAGES (admin-managed prices) */}
-      <section className="v-wrap v-sec" id="pricing">
-        <div className="v-head" style={{ marginBottom: 28 }} data-reveal>
-          <div>
-            <span className="v-kick">Pricing</span>
-            <h2 className="v-h2-sm">Ways to start.</h2>
-          </div>
-          <span className="v-body" style={{ fontSize: 14, color: 'var(--v-mut-2)' }}>Prices in CAD. Every project starts with a free call.</span>
-        </div>
-        <PricingStance contactHref={contactHref} />
-        <div className="v-tiers" style={{ marginTop: 28 }}>
-          {data.cards.map((c, i) => (
-            <div key={i} className={`v-tier${c.featured ? ' feat' : ''}`} data-reveal data-delay={String(i + 1)}>
-              <div className="top">
-                <span className="nm">{c.name}</span>
-                {c.billing && <span className="bl">{c.billing}</span>}
-              </div>
-              <div className="pr"><b>{c.price}</b>{c.priceNote && <small>{c.priceNote}</small>}</div>
-              <span className="ds">{c.desc}</span>
-              <span className="v-kick" style={{ marginTop: 4 }}>Examples of work</span>
-              <ul>{c.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <Link href={contactHref} className="cta tbtn">{c.ctaLabel.replace(/\s*→\s*$/, '')} →</Link>
+        {/* LEAD FORM: the service is already known, so it is not asked again */}
+        <section id="start" className="v-wrap v-sec">
+          <div className="v-start tint" data-reveal>
+            <div className="l">
+              <h2 className="v-h2">Get your price.</h2>
+              <p>A reply within one business day, then a fixed quote on one page.</p>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="r"><BriefForm service={data.contactQuery} /></div>
+          </div>
+        </section>
+      </BriefProvider>
 
       {/* QUESTIONS */}
       <section className="v-wrap v-sec v-sec-b">
         <div className="v-split">
           <div className="l" data-reveal>
-            <span className="v-kick">Questions</span>
-            <h2 className="v-h2-sm">Asked often.</h2>
-            <p className="v-body">
-              Not covered? <Link href={contactHref} className="v-link" style={{ fontSize: 'inherit' }}>Ask on the call →</Link>
-            </p>
+            <h2 className="v-h2">Asked often.</h2>
           </div>
           <div className="r" data-reveal>
-            <Faq items={data.faqs.slice(0, 5)} />
+            <Faq items={[...v3.rows.filter(([k]) => k === 'Usually included').map(([, a]) => ({ q: 'What is usually included?', a })), ...data.faqs.slice(0, 5)]} />
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

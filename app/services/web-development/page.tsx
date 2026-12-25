@@ -142,7 +142,7 @@ const data: ServiceData = {
           <path d="M10 14 L13 17 L18 11" strokeLinecap="round" strokeLinejoin="round" />
         </Icon>
       ),
-      title: 'Performance & a11y',
+      title: 'Speed & accessibility',
       text: 'Core Web Vitals in the green and WCAG-AA accessibility, baked in, not bolted on later.',
       tags: ['Core Web Vitals', 'WCAG-AA'],
     },

@@ -34,7 +34,7 @@ export default function MobileCta() {
         for (const e of es) e.isIntersecting ? blockers.add(e.target) : blockers.delete(e.target)
         update()
       })
-      document.querySelectorAll('main form, .v3 > footer, .v3 > .v-band, #start').forEach((el) => io!.observe(el))
+      document.querySelectorAll('main form, .v3 > footer, .v3 > .v-band, #start, .v-pick').forEach((el) => io!.observe(el))
     }
 
     onScroll()
@@ -43,7 +43,7 @@ export default function MobileCta() {
   }, [hidden, pathname])
 
   if (hidden) return null
-  const href = pathname === '/' ? '/#start' : '/contact'
+  const href = pathname === '/' ? '/#start' : pathname.startsWith('/services/') ? '#start' : '/contact'
 
   return (
     <div className={`v-mcta${show ? ' on' : ''}`} aria-hidden={!show}>

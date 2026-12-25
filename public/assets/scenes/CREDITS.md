@@ -14,3 +14,13 @@ of every photo is known.
 | white-wall-sky.jpg | https://www.pexels.com/photo/10966471/ | see source page |
 | white-teal-sky.jpg | https://www.pexels.com/photo/5259713/ | see source page |
 | white-alley.jpg | https://www.pexels.com/photo/31740844/ | see source page |
+| desk-quiet.jpg | https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-laptop-and-candle-31145641/ | see source page |
+| sand-dusk.jpg | https://www.pexels.com/photo/desert-sand-dune-ripples-in-soft-light-36076391/ | see source page |
+| road-fields.jpg | https://www.pexels.com/photo/aerial-view-of-an-asphalt-road-among-green-fields-23857944/ | see source page |
+| house-field.jpg | https://www.pexels.com/photo/rustic-cabin-on-a-vast-green-meadow-under-blue-sky-33233436/ | Çiğdem Bilgin |
+| friends-pink-sky.jpg | https://www.pexels.com/photo/silhouettes-of-people-at-a-beach-14636860/ | see source page |
+| phone-shadow.jpg | https://www.pexels.com/photo/shadow-of-a-person-holding-a-smartphone-9027000/ | see source page |
+| drafting-hands.jpg | https://www.pexels.com/photo/person-holding-a-pencil-and-a-ruler-5582597/ | see source page |
+| spiral-blue.jpg | https://www.pexels.com/photo/white-spiral-stairs-20583618/ | Jan van der Wolf |
+| patchwork-fields.jpg | https://www.pexels.com/photo/aerial-view-of-patchwork-agricultural-fields-38896052/ | see source page |
+| stairs-white.jpg | https://www.pexels.com/photo/high-angle-photo-of-white-spiral-staircase-3427031/ | Ferran Perez |

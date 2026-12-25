@@ -10,7 +10,7 @@ export interface SocialLink {
 }
 
 export const SOCIALS: SocialLink[] = [
-  { name: 'Instagram', label: '@marrelay', href: 'https://www.instagram.com/marrelay' },
+  { name: 'Instagram', label: '@marrelaystudio', href: 'https://www.instagram.com/marrelaystudio/' },
   { name: 'LinkedIn', label: '/company/marrelay', href: 'https://www.linkedin.com/company/marrelay' },
   { name: 'X', label: '@marrelay', href: 'https://x.com/marrelay' },
   { name: 'Facebook', label: '/marrelay', href: 'https://www.facebook.com/marrelay' },

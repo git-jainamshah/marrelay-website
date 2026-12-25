@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import ServicesView from './view'
 import { getPackageOverrides } from '@/lib/pricing'
-import { SERVICES_V3 } from '@/lib/v3-content'
+import { getSlots } from '@/lib/media-slots-server'
+import { SERVICES_V3, startingPrice } from '@/lib/v3-content'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 }
 
 export default async function Services() {
+  const slots = await getSlots()
   const pkgs = await Promise.all(SERVICES_V3.map((s) => getPackageOverrides(s.pricingKey)))
-  const items = SERVICES_V3.map((s, i) => ({ key: s.key, full: s.full, intro: s.intro, url: s.url, from: pkgs[i][0]?.price ?? '', tools: s.tools, chips: s.chips }))
+  const items = SERVICES_V3.map((s, i) => ({ key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], price: startingPrice(pkgs[i]).price, unit: startingPrice(pkgs[i]).unit || (s.key === 'eng' ? 'per drawing' : '') }))
   return <ServicesView items={items} />
 }

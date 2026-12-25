@@ -31,6 +31,12 @@ export type ServiceV3 = {
   /** tool marks shown as icons; the row always ends with "and more" */
   tools: { name: string; src: string }[]
   posterSlot: string
+  /** second photograph on the service page */
+  detailSlot: string
+  /** three things people ask first, answered in a word or two */
+  facts: [string, string][]
+  /** one pale colour per service, taken from its photographs */
+  tint: string
 }
 
 const B = '/assets/brands/'
@@ -81,6 +87,9 @@ export const SERVICES_V3: ServiceV3[] = [
     ],
     tools: [T.react, T.nextjs, T.wordpress, T.shopify, T.figma],
     posterSlot: 'service-web-photo',
+    detailSlot: 'service-web-detail',
+    facts: [['2 weeks', 'for a landing page'], ['4 to 6 weeks', 'for a full site'], ['Yours to keep', 'code, design files, accounts']],
+    tint: '#EFE6D6',
   },
   {
     key: 'data', param: 'data', pricingKey: 'data-analytics', url: '/services/data-analytics',
@@ -99,6 +108,9 @@ export const SERVICES_V3: ServiceV3[] = [
     ],
     tools: [T.ga4, T.gtm, T.gsc, T.tealium, T.onetrust],
     posterSlot: 'service-data-photo',
+    detailSlot: 'service-data-detail',
+    facts: [['1 week', 'for an audit'], ['2 to 3 weeks', 'for a full setup'], ['Yours to keep', 'the plan and admin access']],
+    tint: '#E3E4EA',
   },
   {
     key: 'seo', param: 'seo', pricingKey: 'seo-ads', url: '/services/seo-ads',
@@ -117,6 +129,9 @@ export const SERVICES_V3: ServiceV3[] = [
     ],
     tools: [T.gads, T.bing, T.meta, T.gsc, T.ga4],
     posterSlot: 'service-seo-photo',
+    detailSlot: 'service-seo-detail',
+    facts: [['1 week', 'for an audit'], ['Every week', 'a note on what changed'], ['Yours to keep', 'ad accounts and content']],
+    tint: '#E4E9D8',
   },
   {
     key: 'social', param: 'social', pricingKey: 'social', url: '/services/social',
@@ -135,6 +150,9 @@ export const SERVICES_V3: ServiceV3[] = [
     ],
     tools: [T.meta, T.instagram, T.tiktok, T.linkedin],
     posterSlot: 'service-social-photo',
+    detailSlot: 'service-social-detail',
+    facts: [['1 to 2 weeks', 'for a voice and a plan'], ['Every month', 'calendar, posts, report'], ['Yours to keep', 'accounts, assets, templates']],
+    tint: '#F3E0DC',
   },
   {
     key: 'eng', param: 'engineering', pricingKey: 'engineering', url: '/services/engineering',
@@ -153,6 +171,9 @@ export const SERVICES_V3: ServiceV3[] = [
     ],
     tools: [T.autocad, T.solidworks, T.fusion, T.inventor],
     posterSlot: 'service-eng-photo',
+    detailSlot: 'service-eng-detail',
+    facts: [['2 to 4 days', 'per drawing'], ['1 to 2 weeks', 'for a full assembly'], ['Yours to keep', 'DWG, STEP, PDF and source']],
+    tint: '#DCE7F1',
   },
 ]
 
@@ -169,10 +190,10 @@ export const CASES_V3 = [
 ]
 
 export const PROCESS_V3 = [
-  { n: '01', title: 'Quick call', body: 'Thirty minutes, no pitch deck. If we are not the right fit, we will say so and point you somewhere better.', when: 'Same week, free' },
-  { n: '02', title: 'One-page plan', body: 'Scope, price, timeline and what success looks like, on a single page.', when: 'Within a few days, free' },
-  { n: '03', title: 'Build and demo', body: 'Short sprints. A working demo every Friday, adjustments on Monday.', when: 'Typically four to six weeks' },
-  { n: '04', title: 'Launch and grow', body: 'Everything handed over. We stay on to measure and improve if you want us to.', when: 'Ongoing, monthly' },
+  { n: '01', title: 'Quick call', body: 'No pitch deck. If we are not the right fit, we say so.', when: 'Same week, free' },
+  { n: '02', title: 'One-page plan', body: 'Scope, price and timeline.', when: 'Within a few days, free' },
+  { n: '03', title: 'Build and demo', body: 'A working demo every Friday.', when: 'Typically four to six weeks' },
+  { n: '04', title: 'Launch and grow', body: 'Everything handed over to you.', when: 'Ongoing, monthly' },
 ]
 
 /**

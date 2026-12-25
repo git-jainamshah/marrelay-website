@@ -6,23 +6,26 @@ import { getPackageOverrides } from '@/lib/pricing'
 import { SERVICES_V3, CASES_V3, PROCESS_V3, startingPrice } from '@/lib/v3-content'
 import { SlotMedia } from '@/components/v3/Media'
 import MediaCard from '@/components/v3/MediaCard'
-import ServicesList, { ServiceRow } from '@/components/v3/home/ServicesList'
+import ServiceTiles, { ServiceTile } from '@/components/v3/home/ServiceTiles'
+import StudioReels from '@/components/v3/StudioReels'
 import SprintAd from '@/components/v3/home/SprintAd'
 import JournalTeaser from '@/components/v3/home/JournalTeaser'
 import LeadForm from '@/components/home/LeadForm'
 import { rimg } from '@/lib/img'
+import { getInstagram } from '@/lib/instagram'
 
 /** One layout for every width: the same sections in the same order on phone, tablet and desktop. */
 export default async function Home() {
-  const [slots, homePkgs, ...svcPkgs] = await Promise.all([
+  const [slots, homePkgs, ig, ...svcPkgs] = await Promise.all([
     getSlots(),
     getPackageOverrides('home'),
+    getInstagram(),
     ...SERVICES_V3.map((s) => getPackageOverrides(s.pricingKey)),
   ])
 
-  const services: ServiceRow[] = SERVICES_V3.map((s, i) => {
+  const services: ServiceTile[] = SERVICES_V3.map((s, i) => {
     const sp = startingPrice(svcPkgs[i])
-    return { key: s.key, full: s.full, intro: s.intro, url: s.url, price: sp.price, unit: sp.unit || (s.key === 'eng' ? 'per drawing' : '') }
+    return { key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], price: sp.price, unit: sp.unit || (s.key === 'eng' ? 'per drawing' : '') }
   })
   const sprintPrice = homePkgs[0]?.price || '$2,400'
 
@@ -39,7 +42,7 @@ export default async function Home() {
             <span data-reveal="line" data-delay="3"><span>fixed price.</span></span>
           </h1>
           <div className="foot" data-reveal data-delay="4">
-            <p>A digital studio for startups and small businesses. The price is agreed before we start, and you see a working demo every Friday.</p>
+            <p>Agreed before we start. A working demo every Friday.</p>
             <div className="ctas">
               <Link href="/#start" className="btn btn-light">Book a free 30-minute call <span aria-hidden="true">→</span></Link>
               <Link href="/#work" className="v-link">See worked examples</Link>
@@ -52,8 +55,7 @@ export default async function Home() {
       <section className="v-wrap v-sec">
         <div className="v-intro">
           <p data-reveal>
-            The person who answers your first email is the person who builds your project.{' '}
-            <span className="v-muted">You see progress every week and own everything at the end.</span>
+            The person who answers your first email is the person who builds your project.
           </p>
           <div className="ph" data-reveal><img {...rimg(slots['home-intro-photo'], '(max-width: 760px) 100vw, 50vw')} alt="" loading="lazy" decoding="async" /></div>
         </div>
@@ -65,14 +67,14 @@ export default async function Home() {
           <h2 className="v-h2"><span>Five disciplines.</span><span>One small team.</span></h2>
           <Link href="/pricing" className="v-link">Compare pricing →</Link>
         </div>
-        <ServicesList items={services} />
+        <ServiceTiles items={services} listName="Home services" />
       </section>
 
       {/* WORKED EXAMPLES */}
       <section id="work" className="v-wrap v-sec">
         <div className="v-head" data-reveal>
           <h2 className="v-h2">How we would approach it.</h2>
-          <p className="v-body">Worked examples of typical projects, start to finish.</p>
+          <Link href="/case-studies" className="v-link">All worked examples →</Link>
         </div>
         <div className="v-work-grid light">
           {CASES_V3.map((c, i) => (
@@ -90,7 +92,7 @@ export default async function Home() {
         <div className="v-head" data-reveal>
           <h2 className="v-h2">Four steps. No surprises.</h2>
         </div>
-        <ol className="v-four" data-reveal>
+        <ol className="v-four tint" data-reveal>
           {PROCESS_V3.map((st) => (
             <li key={st.n}>
               <span className="t">{st.title}</span>
@@ -104,6 +106,9 @@ export default async function Home() {
       {/* LAUNCH SPRINT */}
       <SprintAd price={sprintPrice} image={slots['home-sprint-photo']} />
 
+      {/* FROM THE STUDIO (live Instagram posts; renders nothing until connected) */}
+      <StudioReels {...ig} />
+
       {/* JOURNAL */}
       <JournalTeaser image={slots['home-journal-photo']} />
 
@@ -112,7 +117,7 @@ export default async function Home() {
         <div className="v-start" data-reveal>
           <div className="l">
             <h2 className="v-h2">Book a free <span className="v-nb">30-minute</span> call.</h2>
-            <p>Tell us a little about the project. We reply within one business day, then send a fixed quote on one page. No obligation.</p>
+            <p>A reply within one business day, then a fixed quote on one page.</p>
             <Link href="/contact" className="v-link">Prefer the full brief? Contact page →</Link>
           </div>
           <div className="r">
