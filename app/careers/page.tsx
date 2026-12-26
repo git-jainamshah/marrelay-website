@@ -4,7 +4,7 @@ import HeroMotion from '@/components/v3/HeroMotion'
 import { getSlots } from '@/lib/media-slots-server'
 import RoleList from '@/components/careers/RoleList'
 import InterestForm from '@/components/careers/InterestForm'
-import { CAREERS_EMAIL, FIELDS, TYPES, openRoles, payOf, placeOf } from '@/lib/careers'
+import { CAREERS_EMAIL, FIELDS, TYPES, openRoles, payShort } from '@/lib/careers'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default async function CareersPage() {
   const slots = await getSlots()
   const roles = openRoles().map((r) => ({
     id: r.id, title: r.title, field: r.field, type: r.type, setup: r.setup, province: r.province, country: r.country,
-    place: placeOf(r), pay: payOf(r), summary: r.summary,
+    city: r.city, pay: payShort(r), posted: r.posted, deadline: r.deadline,
   }))
   return (
     <>

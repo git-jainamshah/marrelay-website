@@ -25,7 +25,7 @@ export default function RolePage({ params }: { params: { id: string } }) {
   const r = findRole(params.id)
   if (!r) notFound()
   const apply = <ApplyNow title={r.title} id={r.id} email={CAREERS_EMAIL} applyUrl={r.applyUrl} />
-  const facts = [['Location', placeOf(r)], ['Hours', r.type], ['Setup', r.setup], ['Job ID', r.id], ['Apply by', deadlineOf(r)]]
+  const facts = [['Category', r.field], ['Location', placeOf(r)], ['Hours', r.type], ['Setup', r.setup], ['Job ID', r.id], ['Apply by', deadlineOf(r)]]
   return (
     <article className="v-wrap v-role">
       <header>

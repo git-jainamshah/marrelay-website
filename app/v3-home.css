@@ -714,14 +714,22 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 }
 .v3 .svc-hero h1, .v3 .v-sprint h2, .v3 .v-ct .top h1, .v3 .v-tiles .nm { text-shadow: 0 2px 28px rgba(8, 20, 26, .32); }
 
-/* careers: pick your field */
+/* careers: the list of roles */
 .v3 #join, .v3 #roles { scroll-margin-top: 40px; }
-.v3 .v-join { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-ink); }
-.v3 .v-join a { position: relative; display: grid; gap: 4px; padding: clamp(18px, 1.9vw, 28px) 48px clamp(18px, 1.9vw, 28px) 0; border-bottom: 1px solid var(--v-line); transition: padding .5s var(--v-ease), background .4s; }
-.v3 .v-join b { margin-bottom: 4px; font-size: clamp(24px, 2.5vw, 38px); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
-.v3 .v-join .mt { font-size: 16px; color: var(--v-mut); }
-.v3 .v-join i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 24px; transition: right .5s var(--v-ease); }
-@media (hover: hover) { .v3 .v-join a:hover { padding-left: clamp(14px, 1.6vw, 24px); background: #ECE9F3; } .v3 .v-join a:hover i { right: 20px; } }
+.v3 .v-join { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-line); }
+.v3 .v-join a { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 0 32px; align-items: center; padding: 26px 56px 26px 0; border-bottom: 1px solid var(--v-line); }
+.v3 .v-join a:hover { color: var(--v-ink); }
+.v3 .v-join small { display: block; margin-bottom: 6px; font-size: 13.5px; color: var(--v-mut-2); }
+.v3 .v-join b { display: block; font-size: clamp(20px, 1.7vw, 25px); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+.v3 .v-join .w, .v3 .v-join .p { font-size: 14.5px; line-height: 1.55; color: var(--v-mut); }
+.v3 .v-join em { display: block; font-style: normal; color: var(--v-mut-2); }
+.v3 .v-join i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 20px; color: var(--v-mut-2); transition: transform .5s var(--v-ease), color .3s; }
+@media (hover: hover) { .v3 .v-join a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; } .v3 .v-join a:hover i { transform: translate(6px, -50%); color: var(--v-ink); } }
+.v3 .v-jcount { margin: 22px 0 14px; font-size: 14.5px; color: var(--v-mut-2); }
+.v3 .v-jcount button { margin-left: 14px; padding: 8px 0; border: 0; background: none; color: var(--v-ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.v3 .v-jmore { display: block; min-height: 48px; margin: 28px auto 0; padding: 0 26px; border: 1px solid var(--v-line); border-radius: 999px; background: none; color: var(--v-ink); font: 400 15px var(--v-sans); cursor: pointer; }
+/* a tap on a phone leaves :hover stuck, so links there keep their colour */
+@media (hover: none) { .v3 .v-join a:hover, .v3 .v-tiles a:hover { color: inherit; } }
 
 @media (max-width: 760px) {
   .v3 .v-phero.v-valley { min-height: max(560px, 88svh); }
@@ -748,13 +756,14 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 }
 
 /* careers: filters, a role, the apply steps, the interest form */
-.v3 .v-jf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
-.v3 .v-jf select { -webkit-appearance: none; appearance: none; min-width: 0; height: 46px; padding: 0 38px 0 18px; border: 1px solid var(--v-line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230E0E0D' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; color: var(--v-ink); font: 400 16px var(--v-sans); text-overflow: ellipsis; cursor: pointer; }
-.v3 .v-jf select.on { border-color: var(--v-ink); }
+.v3 .v-jf { display: flex; justify-content: space-between; gap: 8px; }
+.v3 .v-jf .set { display: flex; flex-wrap: wrap; gap: 8px; }
+.v3 .v-jf .tg { display: none; }
+.v3 .v-jf select, .v3 .v-jf .tg { -webkit-appearance: none; appearance: none; min-width: 0; height: 46px; padding: 0 38px 0 18px; border: 1px solid var(--v-line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230E0E0D' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; color: var(--v-ink); font: 400 15px var(--v-sans); text-align: left; text-overflow: ellipsis; cursor: pointer; }
+.v3 .v-jf .sort { border-color: transparent; padding-left: 8px; }
+.v3 .v-jf .on { border-color: var(--v-ink); }
 .v3 .v-jf select:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
-.v3 .v-jf p { margin-left: auto; font-size: 15px; color: var(--v-mut); }
-.v3 .v-jf button, .v3 .v-jnone button { margin-left: 12px; padding: 8px 0; border: 0; background: none; color: var(--v-ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.v3 .v-jnone { padding: 32px 0; border-top: 1px solid var(--v-ink); color: var(--v-mut); }
+.v3 .v-jnone { padding: 28px 0; color: var(--v-mut); }
 
 .v3 .v-role { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 4vw, 64px) clamp(32px, 7vw, 120px); padding-top: clamp(170px, 14vw, 220px); padding-bottom: var(--v-gap); align-items: start; }
 .v3 .v-role header { grid-column: 1 / -1; display: grid; justify-items: start; gap: 18px; }
@@ -809,10 +818,23 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
   .v3 .v-role aside { position: static; }
 }
 @media (max-width: 560px) {
-  .v3 .v-jf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .v3 .v-jf select { padding: 0 26px 0 14px; background-position: right 12px center; }
-  .v3 .v-jf p { grid-column: 1 / -1; margin: 6px 0 0; }
   .v3 .v-role .btn, .v3 .v-apply .btn, .v3 .v-wif .btn { width: 100%; justify-content: center; }
 }
-.v3 .v-join .nb { white-space: nowrap; }
 html:has(.v-apply[open]) { overflow: hidden; }
+@media (max-width: 1000px) {
+  .v3 .v-jf { flex-wrap: wrap; }
+  .v3 .v-jf .tg { display: inline-flex; align-items: center; gap: 10px; order: 1; padding: 0 18px; background: #fff; }
+  .v3 .v-jf .sort { order: 2; padding-right: 30px; background-position: right 8px center; }
+  .v3 .v-jf .set { order: 3; display: none; width: 100%; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding-top: 4px; }
+  .v3 .v-jf .set.open { display: grid; }
+  .v3 .v-jf select { font-size: 16px; }
+  .v3 .v-jf .sort { font-size: 16px; color: var(--v-mut); }
+}
+@media (max-width: 760px) {
+  .v3 .v-join a { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 26px 40px 26px 0; }
+  .v3 .v-join b { margin-bottom: 9px; }
+  .v3 .v-join .w, .v3 .v-join .p { font-size: 14px; color: var(--v-mut-2); }
+  .v3 .v-join em { display: inline; }
+  .v3 .v-join em::before { content: '\00a0\00b7\00a0'; }
+  .v3 .v-join i { right: 4px; }
+}
