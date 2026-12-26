@@ -25,7 +25,7 @@ export const revalidate = 3600
 export default async function CareersPage() {
   const slots = await getSlots()
   const roles = openRoles().map((r) => ({
-    id: r.id, title: r.title, field: r.field, type: r.type, setup: r.setup, province: r.province,
+    id: r.id, title: r.title, field: r.field, type: r.type, setup: r.setup, province: r.province, country: r.country,
     place: placeOf(r), pay: payOf(r), summary: r.summary,
   }))
   return (

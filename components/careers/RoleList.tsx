@@ -1,10 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { ReactNode, useState } from 'react'
 import Link from 'next/link'
+import { TYPES } from '@/lib/careers'
 
-export type RoleCard = { id: string; title: string; field: string; type: string; setup: string; place: string; province: string; pay: string; summary: string }
+export type RoleCard = { id: string; title: string; field: string; type: string; setup: string; place: string; province: string; country: string; pay: string; summary: string }
 
+/** A part-time contract answers to both Part-time and Contract. */
+const hasHours = (r: RoleCard, h: string) => r.type.toLowerCase().includes(h.toLowerCase())
 const uniq = (a: string[]) => Array.from(new Set(a))
 
 /** The open roles, with three filters that only offer what is actually open. */
@@ -13,18 +16,26 @@ export default function RoleList({ roles }: { roles: RoleCard[] }) {
   const [type, setType] = useState('')
   const [where, setWhere] = useState('')
   const shown = roles.filter(
-    (r) => (!field || r.field === field) && (!type || r.type === type) && (!where || r.province === where || r.setup === where)
+    (r) => (!field || r.field === field) && (!type || hasHours(r, type)) && (!where || [r.setup, r.country, `${r.country}/${r.province}`].includes(where))
   )
   const any = field || type || where
   const clear = () => { setField(''); setType(''); setWhere('') }
-  const places = [...(roles.some((r) => r.setup === 'Remote') ? ['Remote'] : []), ...uniq(roles.map((r) => r.province))]
+  const countries = uniq(roles.map((r) => r.country))
 
   return (
     <>
       <div className="v-jf">
-        <Pick label="Field" value={field} onChange={setField} options={uniq(roles.map((r) => r.field))} />
-        <Pick label="Hours" value={type} onChange={setType} options={uniq(roles.map((r) => r.type))} />
-        <Pick label="Location" value={where} onChange={setWhere} options={places} />
+        <Pick label="Field" value={field} onChange={setField}><Options list={uniq(roles.map((r) => r.field))} /></Pick>
+        <Pick label="Hours" value={type} onChange={setType}><Options list={TYPES.filter((h) => roles.some((r) => hasHours(r, h)))} /></Pick>
+        <Pick label="Location" value={where} onChange={setWhere}>
+          {roles.some((r) => r.setup === 'Remote') && <option value="Remote">Remote</option>}
+          {countries.map((c) => (
+            <optgroup key={c} label={c}>
+              <option value={c}>All of {c}</option>
+              {uniq(roles.filter((r) => r.country === c).map((r) => r.province)).map((x) => <option key={x} value={`${c}/${x}`}>{x}</option>)}
+            </optgroup>
+          ))}
+        </Pick>
         <p aria-live="polite">
           {shown.length} {shown.length === 1 ? 'role' : 'roles'}
           {any && <button type="button" onClick={clear}>Clear</button>}
@@ -50,11 +61,13 @@ export default function RoleList({ roles }: { roles: RoleCard[] }) {
   )
 }
 
-function Pick({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
+const Options = ({ list }: { list: readonly string[] }) => <>{list.map((o) => <option key={o} value={o}>{o}</option>)}</>
+
+function Pick({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode }) {
   return (
     <select aria-label={label} value={value} className={value ? 'on' : undefined} onChange={(e) => onChange(e.target.value)}>
       <option value="">{label}</option>
-      {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      {children}
     </select>
   )
 }

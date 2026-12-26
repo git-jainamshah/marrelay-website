@@ -15,7 +15,7 @@ export type Role = {
   id: string
   title: string
   field: (typeof FIELDS)[number]
-  type: (typeof TYPES)[number]
+  type: (typeof TYPES)[number] | 'Part-time contract'
   setup: 'Remote' | 'Hybrid' | 'On-site'
   city: string
   province: string
@@ -24,8 +24,8 @@ export type Role = {
   description: string[]
   duties: string[]
   qualifications: string[]
-  /** Yearly in CA$, or hourly. Ontario caps the advertised range at $50,000 a year. */
-  pay: { min: number; max: number; per: 'year' | 'hour' }
+  /** In Canadian dollars unless `currency` says otherwise. Ontario caps the advertised range at $50,000 a year. */
+  pay: { min: number; max: number; per: 'year' | 'hour'; currency?: 'CAD' | 'USD' | 'INR' }
   /** Last day to apply, YYYY-MM-DD, Toronto time. */
   deadline: string
   /** Ontario asks postings to say whether the role is a current vacancy. */
@@ -83,6 +83,60 @@ const ROLES: Role[] = [
     qualifications: ['A diploma in mechanical, civil or architectural drafting, or matching experience', 'Two or more years with AutoCAD; SolidWorks is a plus', 'Comfort reading technical drawings', 'Close attention to detail'],
     pay: { min: 55000, max: 72000, per: 'year' }, deadline: '2027-02-26', vacancy: true, sample: true,
   },
+  {
+    id: 'MR-1006', title: 'React Developer', field: 'Web development', type: 'Full-time', setup: 'Remote',
+    city: 'Bengaluru', province: 'Karnataka', country: 'India',
+    summary: 'Build and look after React websites with a team in Toronto.',
+    description: ['You will build client websites in React and Next.js, working from home in India. We plan around a few shared hours with Toronto each day, and the rest of the schedule is yours.'],
+    duties: ['Build pages and components in React and Next.js', 'Connect websites to content and form services', 'Test on real phones and slow connections', 'Join the weekly client demo', 'Keep code reviewed, documented and easy to change'],
+    qualifications: ['Three or more years with React and TypeScript', 'Experience shipping and supporting live websites', 'Clear written and spoken English', 'Able to overlap with Toronto mornings'],
+    pay: { min: 1200000, max: 1800000, per: 'year', currency: 'INR' }, deadline: '2027-02-26', vacancy: true, sample: true,
+  },
+  {
+    id: 'MR-1007', title: 'Paid Media Manager', field: 'SEO & paid ads', type: 'Full-time', setup: 'Remote',
+    city: 'New York', province: 'New York', country: 'United States',
+    summary: 'Own paid search and social for our US clients.',
+    description: ['You will run paid media for small businesses across the US, from the first plan to the monthly report, and speak with each client directly.'],
+    duties: ['Plan and run Google, Meta and LinkedIn campaigns', 'Set budgets and explain where the money goes', 'Work with our analytics team on conversion tracking', 'Test ads and landing pages, and drop what does not work', 'Lead a monthly call with each client'],
+    qualifications: ['Four or more years running paid media', 'Experience managing several accounts at once', 'Strong grasp of conversion tracking and attribution', 'Confident speaking with business owners'],
+    pay: { min: 75000, max: 95000, per: 'year', currency: 'USD' }, deadline: '2027-02-26', vacancy: true, sample: true,
+  },
+  {
+    id: 'MR-1008', title: 'Tag Management Consultant', field: 'Data & analytics', type: 'Part-time contract', setup: 'Remote',
+    city: 'Toronto', province: 'Ontario', country: 'Canada',
+    summary: 'Audit and repair tracking, a few days a month.',
+    description: ['This is a six-month contract at about 10 hours a week. You will audit tracking on client websites, fix what is broken, and leave clear notes behind.'],
+    duties: ['Audit Google Tag Manager and GA4 setups', 'Fix or rebuild tags, triggers and variables', 'Check that consent choices are respected', 'Write a short handover for each project'],
+    qualifications: ['Three or more years with Google Tag Manager', 'Experience with Consent Mode and server-side tagging', 'Comfortable reading JavaScript', 'Able to invoice as a contractor in Canada'],
+    pay: { min: 50, max: 65, per: 'hour' }, deadline: '2027-03-12', vacancy: true, sample: true,
+  },
+  {
+    id: 'MR-1009', title: 'SEO Content Writer', field: 'SEO & paid ads', type: 'Part-time contract', setup: 'Remote',
+    city: 'Austin', province: 'Texas', country: 'United States',
+    summary: 'Write useful pages that answer what people search for.',
+    description: ['This is a six-month contract at about 15 hours a week. You will write service pages and articles for small businesses in the US and Canada.'],
+    duties: ['Write service pages and articles from a clear brief', 'Research what people search for and answer it plainly', 'Update older pages that have slipped in search', 'Check facts and link to sources'],
+    qualifications: ['Two or more years writing for the web', 'Published work you can share', 'Working knowledge of SEO', 'Able to work as an independent contractor in the US'],
+    pay: { min: 35, max: 45, per: 'hour', currency: 'USD' }, deadline: '2027-03-12', vacancy: true, sample: true,
+  },
+  {
+    id: 'MR-1010', title: 'CAD Drafter, 2D and 3D', field: 'Engineering & CAD', type: 'Part-time contract', setup: 'Remote',
+    city: 'Ahmedabad', province: 'Gujarat', country: 'India',
+    summary: 'Draft clean drawings to Canadian and US standards.',
+    description: ['This is a six-month contract at about 20 hours a week. You will turn sketches, markups and models into finished drawings, with a senior drafter checking each set.'],
+    duties: ['Prepare 2D drawings in AutoCAD', 'Build 3D parts and assemblies in SolidWorks', 'Make revisions from marked-up drawings', 'Follow Canadian and US drawing standards'],
+    qualifications: ['Two or more years of drafting work', 'Strong AutoCAD skills; SolidWorks is a plus', 'Comfortable with metric and imperial units', 'Clear written English'],
+    pay: { min: 600, max: 900, per: 'hour', currency: 'INR' }, deadline: '2027-03-12', vacancy: true, sample: true,
+  },
+  {
+    id: 'MR-1011', title: 'Short Video Editor', field: 'Social', type: 'Part-time contract', setup: 'Remote',
+    city: 'Mumbai', province: 'Maharashtra', country: 'India',
+    summary: 'Cut short videos that hold attention without shouting.',
+    description: ['This is a three-month contract at about 15 hours a week, with the option to extend. You will edit reels and short ads for our clients.'],
+    duties: ['Edit reels and short ads from supplied footage', 'Add captions, music and simple motion graphics', 'Prepare versions for each platform', 'Keep project files tidy'],
+    qualifications: ['A reel of short-form work', 'Skill with Premiere Pro, After Effects or DaVinci Resolve', 'A good sense of pace and sound', 'Reliable with dates'],
+    pay: { min: 500, max: 800, per: 'hour', currency: 'INR' }, deadline: '2027-03-12', vacancy: true, sample: true,
+  },
 ]
 
 const LIVE = isProduction && process.env.VERCEL_ENV === 'production'
@@ -93,7 +147,8 @@ export const findRole = (id: string) => openRoles().find((r) => r.id.toLowerCase
 
 export const placeOf = (r: Role) => `${r.city}, ${r.province}, ${r.country}`
 export const payOf = (r: Role) => {
-  const f = (n: number) => `CA$${n.toLocaleString('en-CA')}`
+  const [sign, locale] = { CAD: ['CA$', 'en-CA'], USD: ['US$', 'en-US'], INR: ['₹', 'en-IN'] }[r.pay.currency ?? 'CAD']
+  const f = (n: number) => `${sign}${n.toLocaleString(locale)}`
   return `${f(r.pay.min)} to ${f(r.pay.max)} ${r.pay.per === 'year' ? 'a year' : 'an hour'}`
 }
 export const deadlineOf = (r: Role) =>
