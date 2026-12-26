@@ -712,6 +712,16 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .v3 .btn:not(.btn-ghost):not(.btn-ghost-light):not([disabled]):hover { transform: translateY(-2px); box-shadow: 0 24px 44px -14px rgba(14, 24, 28, .5); }
 }
+.v3 .v-phero .foot p, .v3 .v-ct .top p, .v3 .v-ct .top .v-link { text-shadow: 0 1px 18px rgba(8, 20, 26, .34); }
+.v3 .v-valley .foot p { text-shadow: none; }
+
+/* the same depth on every photo hero: the picture trails the scroll and the words soften as they leave */
+@media (prefers-reduced-motion: no-preference) {
+  .v3 .svc-hero > img { translate: calc(var(--mx, 0) * -.8%) calc(var(--p, 0) * 11%); scale: calc(1.03 + var(--p, 0) * .05); }
+  .v3 .v-ct .sky { --d: calc(var(--p, 0) * 11%); }
+  .v3 .v-ct .sky img, .v3 .v-ct .sky video { transform: translate3d(calc(var(--mx, 0) * -.8%), var(--d), 0) scale(1.03); }
+  .v3 .svc-hero h1[data-reveal="focus"].in, .v3 .v-ct h1[data-reveal="focus"].in, .v3 .v-field h1[data-reveal="focus"].in { transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--p, 0) * 28px), 0); }
+}
 .v3 .svc-hero h1, .v3 .v-sprint h2, .v3 .v-ct .top h1, .v3 .v-tiles .nm { text-shadow: 0 2px 28px rgba(8, 20, 26, .32); }
 
 /* careers: the list of roles */
@@ -776,7 +786,9 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .v-role .facts > div { padding: 18px 0 20px; border-bottom: 1px solid var(--v-line); }
 .v3 .v-role dt { margin-bottom: 4px; font-size: 13.5px; color: var(--v-mut-2); }
 .v3 .v-role dd { margin: 0; font-size: 16px; line-height: 1.4; }
-.v3 .v-role aside { grid-column: 2; position: sticky; top: 130px; padding: 28px; background: #EEF1F6; font-size: 15px; line-height: 1.5; color: var(--v-mut); }
+/* the column runs the length of the posting, so the card stops where the posting does */
+.v3 .v-role aside { grid-column: 2; grid-row: 3; align-self: stretch; }
+.v3 .v-role aside .cd { position: sticky; top: 130px; padding: 28px; background: #EEF1F6; font-size: 15px; line-height: 1.5; color: var(--v-mut); }
 .v3 .v-role aside h2 { margin-bottom: 6px; color: var(--v-ink); font-size: 22px; }
 .v3 .v-role aside .btn { width: 100%; justify-content: center; margin: 20px 0 16px; }
 .v3 .v-role aside .po { font-size: 13.5px; color: var(--v-mut-2); }
@@ -880,3 +892,22 @@ html:has(.v-apply[open]) { overflow: hidden; }
   .v3 .v-try button { min-height: 44px; }
   .v3 .v-try button span { display: none; }
 }
+@media (min-width: 761px) {
+  /* wide screens: the whole frame moves up, so the hills stand clear of the white at the bottom */
+  .v3 .v-valley .sc-b { background: linear-gradient(180deg, #7f8fa6 50%, #fff 92%); }
+  .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video { top: -9%; height: 104%; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 76%, transparent 100%); mask-image: linear-gradient(#000 76%, transparent 100%); }
+  .v3 .v-valley .sky.sc-b::after { background: linear-gradient(180deg, rgba(var(--t), .5) 0%, rgba(var(--t), .3) 34%, rgba(var(--t), 0) 56%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.8) 10%, rgba(255,255,255,.3) 19%, rgba(255,255,255,0) 28%); }
+  .v3 .v-valley .sc-b ~ .mist { opacity: .2; }
+  .v3 .v-try { top: 26%; }
+}
+
+/* careers form: three across, and a quiet locked select */
+.v3 .v-wif .form-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .v3 .v-wif .form-row.three { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.v3 .v-wif button[disabled]:not(.btn) { opacity: .5; cursor: default; }
+.v3 .v-wif .links .field { margin-bottom: 0; }
+@media (max-width: 1000px) { .v3 .v-wif .links .field + .field { margin-top: 18px; } }
+/* label, control, message: each on its own line, level across the row */
+.v3 .v-wif .form-row { grid-template-rows: auto auto auto; }
+.v3 .v-wif .form-row > .field { grid-row: span 3; }
+.v3 .v-wif .form-row > .field > .err { margin-top: 6px; }

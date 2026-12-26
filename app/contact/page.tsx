@@ -1,3 +1,4 @@
+import HeroMotion from '@/components/v3/HeroMotion'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import ContactLeadForm from '@/components/ContactLeadForm'
@@ -27,9 +28,10 @@ export default async function ContactPage() {
   return (
     <section className="v-ct" id="form">
       <div className="sky"><SkyVideo src={slots['contact-sky-video']} poster={slots['contact-sky-photo']} /></div>
+      <HeroMotion />
       <div className="v-wrap grid">
         <div className="top">
-          <h1 data-reveal>Tell us what you&apos;re building.</h1>
+          <h1 data-reveal="focus">Tell us what you&apos;re building.</h1>
           <p data-reveal data-delay="1">We reply within one business day.</p>
           <a href={`mailto:${email}`} className="v-link" data-reveal data-delay="2">{email}</a>
         </div>

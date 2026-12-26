@@ -1,0 +1,2 @@
+Regions and cities: GeoNames (https://www.geonames.org), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Reshaped from the npm package cities.json.

@@ -23,19 +23,23 @@ export async function POST(req: NextRequest) {
   if (!b || typeof b !== 'object') return NextResponse.json({ error: 'Invalid payload.' }, { status: 400 })
   if (b.website) return NextResponse.json({ ok: true })
 
-  const name = tidy(b.name).slice(0, 120)
+  const first = tidy(b.first).slice(0, 60)
+  const last = tidy(b.last).slice(0, 60)
+  const name = `${first} ${last}`
+  const phone = tidy(b.phone).slice(0, 40)
   const email = normalizeEmail(String(b.email ?? '')).slice(0, 200)
   const location = tidy(b.location).slice(0, 160)
   const areas = pick(b.areas, FIELDS)
   const hours = pick(b.hours, TYPES)
-  if (!name || !EMAIL_RE.test(email) || !location || !areas.length || !hours.length || b.consent !== true) {
+  const remote = pick([b.remote], ['Yes', 'No'])[0]
+  if (!first || !last || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 7 || !location || !remote || !areas.length || !hours.length || b.consent !== true) {
     return NextResponse.json({ error: 'Please fill in the starred fields.' }, { status: 400 })
   }
 
   const rows: [string, string][] = [
-    ['Name', name], ['Email', email], ['Areas', areas.join(', ')], ['Hours', hours.join(', ')],
-    ['Setup', pick(b.setup, ['Remote', 'Hybrid', 'On-site']).join(', ')], ['Location', location],
-    ['Work', tidy(b.link).slice(0, 300)], ['Note', tidyMultiline(b.note).slice(0, 2000)],
+    ['Name', name], ['Email', email], ['Phone', phone], ['Location', location], ['Areas', areas.join(', ')], ['Hours', hours.join(', ')],
+    ['Fine with fully remote', remote], ['LinkedIn', tidy(b.linkedin).slice(0, 300)], ['Portfolio', tidy(b.portfolio).slice(0, 300)],
+    ['Other link', tidy(b.other).slice(0, 300)], ['Note', tidyMultiline(b.note).slice(0, 2000)],
     ['Consent', `Given ${new Date().toISOString()}`],
   ]
   try {

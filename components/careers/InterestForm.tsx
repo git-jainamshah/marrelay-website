@@ -1,16 +1,25 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
-import { checkEmail, checkName, normalizeEmail, tidy, tidyMultiline } from '@/lib/form-validate'
+import PhoneField from '@/components/forms/PhoneField'
+import LocationFields, { Place, placeGaps } from '@/components/careers/LocationFields'
+import { checkEmail, checkName, checkPhone, checkUrl, countryByCode, DEFAULT_COUNTRY, normalizeEmail, tidy, tidyMultiline, toStoredPhone } from '@/lib/form-validate'
 
-const SETUPS = ['Remote', 'Hybrid', 'On-site']
+const LINKS = [
+  { k: 'linkedin', label: 'LinkedIn', hint: 'linkedin.com/in/you' },
+  { k: 'portfolio', label: 'Portfolio', hint: 'yoursite.com' },
+  { k: 'other', label: 'Other link', hint: 'Resume on Drive, GitHub' },
+] as const
 
 /** Introduces a person to the studio by email. Kept apart from the sales leads on purpose. */
 export default function InterestForm({ fields, types, email: to }: { fields: readonly string[]; types: readonly string[]; email: string }) {
-  const [v, setV] = useState({ name: '', email: '', location: '', link: '', note: '', website: '' })
+  const [v, setV] = useState({ first: '', last: '', email: '', linkedin: '', portfolio: '', other: '', note: '', website: '' })
+  const [phone, setPhone] = useState({ digits: '', country: DEFAULT_COUNTRY })
+  const [place, setPlace] = useState<Place>({ country: '', region: '', city: '' })
+  const [hasRegions, setHasRegions] = useState(true)
   const [areas, setAreas] = useState<string[]>([])
   const [hours, setHours] = useState<string[]>([])
-  const [setup, setSetup] = useState<string[]>([])
+  const [remote, setRemote] = useState('')
   const [consent, setConsent] = useState(false)
   const [tried, setTried] = useState(false)
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'failed'>('idle')
@@ -18,15 +27,25 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((p) => ({ ...p, [k]: e.target.value }))
   const flip = (list: string[], on: (n: string[]) => void, x: string) => on(list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
 
+  // in the order they appear, so the first gap is the one we jump to
   const bad = {
-    name: checkName(v.name).status !== 'ok',
+    first: checkName(v.first).status !== 'ok',
+    last: checkName(v.last).status !== 'ok',
     email: checkEmail(v.email).status !== 'ok',
-    location: tidy(v.location).length < 2,
+    phone: checkPhone(phone.digits, phone.country).status !== 'ok',
+    ...placeGaps(place, hasRegions),
     areas: !areas.length,
     hours: !hours.length,
+    remote: !remote,
+    linkedin: checkUrl(v.linkedin).status === 'error',
+    portfolio: checkUrl(v.portfolio).status === 'error',
+    other: checkUrl(v.other).status === 'error',
     consent: !consent,
   }
   const cls = (k: keyof typeof bad) => `field${tried && bad[k] ? ' invalid' : ''}`
+
+  const name = tidy(`${v.first} ${v.last}`)
+  const location = [place.city, place.region, place.country && countryByCode(place.country).name].map(tidy).filter(Boolean).join(', ')
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -38,7 +57,11 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
       const r = await fetch('/api/careers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: tidy(v.name), email: normalizeEmail(v.email), location: tidy(v.location), link: tidy(v.link), note: tidyMultiline(v.note), website: v.website, areas, hours, setup, consent }),
+        body: JSON.stringify({
+          first: tidy(v.first), last: tidy(v.last), email: normalizeEmail(v.email), phone: toStoredPhone(phone.digits, phone.country),
+          location, areas, hours, remote, linkedin: tidy(v.linkedin), portfolio: tidy(v.portfolio), other: tidy(v.other),
+          note: tidyMultiline(v.note), website: v.website, consent,
+        }),
       })
       setState(r.ok ? 'done' : 'failed')
     } catch {
@@ -46,24 +69,27 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
     }
   }
 
-  const fallback = `mailto:${to}?subject=${encodeURIComponent(`Interested in working with you - ${tidy(v.name)}`)}&body=${encodeURIComponent(
-    [`Areas: ${areas.join(', ')}`, `Hours: ${hours.join(', ')}`, setup.length ? `Setup: ${setup.join(', ')}` : '', `Location: ${v.location}`, v.link ? `Work: ${v.link}` : '', '', v.note].filter((x, i) => x || i === 5).join('\n')
+  const fallback = `mailto:${to}?subject=${encodeURIComponent(`Interested in working with you - ${name}`)}&body=${encodeURIComponent(
+    [
+      `Phone: ${toStoredPhone(phone.digits, phone.country)}`, `Location: ${location}`, `Areas: ${areas.join(', ')}`, `Hours: ${hours.join(', ')}`, `Fine with fully remote: ${remote}`,
+      ...LINKS.filter((l) => v[l.k]).map((l) => `${l.label}: ${v[l.k]}`), '', v.note,
+    ].join('\n')
   )}`
 
   if (state === 'done') {
     return (
       <div className="lead-form v-wif" role="status">
-        <h3>Thanks, {tidy(v.name).split(' ')[0]}.</h3>
-        <p>We have your details. If something fits, we will email you.</p>
+        <h3>Thanks, {tidy(v.first)}.</h3>
+        <p>We have your details. If something fits, we will be in touch.</p>
       </div>
     )
   }
 
-  const chips = (id: string, all: readonly string[], list: string[], on: (n: string[]) => void) => (
+  const chips = (id: string, all: readonly string[], list: string[], on: (x: string) => void, one = false) => (
     <div className="chips">
       {all.map((x, i) => (
         <label key={x} className={list.includes(x) ? 'checked' : undefined}>
-          <input type="checkbox" id={i === 0 ? `w-${id}` : undefined} name={id} checked={list.includes(x)} onChange={() => flip(list, on, x)} />
+          <input type={one ? 'radio' : 'checkbox'} id={i === 0 ? `w-${id}` : undefined} name={id} checked={list.includes(x)} onChange={() => on(x)} />
           {x}
         </label>
       ))}
@@ -73,42 +99,66 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
   return (
     <form className="lead-form v-wif" noValidate onSubmit={submit} id="careers-interest-form">
       <div className="form-row">
-        <div className={cls('name')}>
-          <label htmlFor="w-name">Full name <span className="req">*</span></label>
-          <input type="text" id="w-name" name="name" autoComplete="name" value={v.name} onChange={set('name')} aria-invalid={tried && bad.name} />
-          <span className="err">Please tell us your name.</span>
+        <div className={cls('first')}>
+          <label htmlFor="w-first">First name <span className="req">*</span></label>
+          <input type="text" id="w-first" name="first" autoComplete="given-name" value={v.first} onChange={set('first')} aria-invalid={tried && bad.first} />
+          <span className="err">Please tell us your first name.</span>
         </div>
+        <div className={cls('last')}>
+          <label htmlFor="w-last">Last name <span className="req">*</span></label>
+          <input type="text" id="w-last" name="last" autoComplete="family-name" value={v.last} onChange={set('last')} aria-invalid={tried && bad.last} />
+          <span className="err">Please tell us your last name.</span>
+        </div>
+      </div>
+      <div className="form-row">
         <div className={cls('email')}>
           <label htmlFor="w-email">Email <span className="req">*</span></label>
           <input type="email" id="w-email" name="email" autoComplete="email" value={v.email} onChange={set('email')} aria-invalid={tried && bad.email} />
           <span className="err">Please enter an email we can reply to.</span>
         </div>
+        <div className={cls('phone')}>
+          <label htmlFor="w-phone">Phone <span className="req">*</span></label>
+          <PhoneField id="w-phone" digits={phone.digits} country={phone.country} onChange={setPhone} status={tried && bad.phone ? 'error' : 'idle'} />
+          <span className="err">Please enter a full phone number.</span>
+        </div>
       </div>
+      <LocationFields
+        value={place}
+        tried={tried}
+        onRegions={setHasRegions}
+        onChange={(p) => {
+          // the dialling code follows the country until a number has been typed
+          if (p.country !== place.country && !phone.digits) setPhone({ digits: '', country: p.country })
+          setPlace(p)
+        }}
+      />
       <fieldset className={cls('areas')}>
         <legend>What can you help with? <span className="req">*</span></legend>
-        {chips('areas', fields, areas, setAreas)}
+        {chips('areas', fields, areas, (x) => flip(areas, setAreas, x))}
         <span className="err">Pick at least one.</span>
       </fieldset>
       <fieldset className={cls('hours')}>
         <legend>Which hours suit you? <span className="req">*</span></legend>
-        {chips('hours', types, hours, setHours)}
+        {chips('hours', types, hours, (x) => flip(hours, setHours, x))}
         <span className="err">Pick at least one.</span>
       </fieldset>
-      <fieldset className="field">
-        <legend>Where would you like to work? <span className="opt">(optional)</span></legend>
-        {chips('setup', SETUPS, setup, setSetup)}
+      <fieldset className={cls('remote')}>
+        <legend>You would likely work fully remote. Is that fine with you? <span className="req">*</span></legend>
+        {chips('remote', ['Yes', 'No'], [remote], setRemote, true)}
+        <span className="err">Please pick yes or no.</span>
       </fieldset>
-      <div className="form-row">
-        <div className={cls('location')}>
-          <label htmlFor="w-location">Your location <span className="req">*</span></label>
-          <input type="text" id="w-location" name="location" placeholder="City, province, country" value={v.location} onChange={set('location')} aria-invalid={tried && bad.location} />
-          <span className="err">Please tell us where you are based.</span>
+      <fieldset className="links">
+        <legend>Links to your work <span className="opt">(optional)</span></legend>
+        <div className="form-row three">
+          {LINKS.map((l) => (
+            <div key={l.k} className={cls(l.k)}>
+              <label htmlFor={`w-${l.k}`}>{l.label}</label>
+              <input type="text" inputMode="url" autoCapitalize="none" spellCheck={false} id={`w-${l.k}`} name={l.k} placeholder={l.hint} maxLength={300} value={v[l.k]} onChange={set(l.k)} aria-invalid={tried && bad[l.k]} />
+              <span className="err">That does not look like a web address.</span>
+            </div>
+          ))}
         </div>
-        <div className="field">
-          <label htmlFor="w-link">Link to your work <span className="opt">(optional)</span></label>
-          <input type="text" inputMode="url" id="w-link" name="link" placeholder="Portfolio or LinkedIn" value={v.link} onChange={set('link')} />
-        </div>
-      </div>
+      </fieldset>
       <div className="field">
         <label htmlFor="w-note">Anything else? <span className="opt">(optional)</span></label>
         <textarea id="w-note" name="note" rows={2} maxLength={2000} value={v.note} onChange={set('note')} />

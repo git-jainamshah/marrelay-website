@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import HeroMotion from '@/components/v3/HeroMotion'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getSlots } from '@/lib/media-slots-server'
@@ -57,8 +58,9 @@ export default async function AboutPage() {
       <section className="v-phero svc-hero slim v-ab-hero">
         <img {...rimg(slots['about-hero-photo'])} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
+        <HeroMotion />
         <div className="v-wrap inner">
-          <h1 data-reveal data-delay="1">Putting a fixed price back on tech work.</h1>
+          <h1 data-reveal="focus">Putting a fixed price back on tech work.</h1>
           <div className="foot" data-reveal data-delay="2">
             <p>We are a small Toronto studio. You get one number, agreed before we start.</p>
             <div className="ctas">

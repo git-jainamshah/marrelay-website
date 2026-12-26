@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import HeroMotion from '@/components/v3/HeroMotion'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
@@ -76,9 +77,10 @@ export default async function LaunchPage() {
         <div className="sky">
           <img {...rimg(slots['lp-launch-photo'])} alt="" fetchPriority="high" decoding="async" />
         </div>
+        <HeroMotion />
         <div className="v-wrap grid">
           <div className="top">
-            <h1 data-reveal>Get {OFFER.percent}% off your first project.</h1>
+            <h1 data-reveal="focus">Get {OFFER.percent}% off your first project.</h1>
             <p data-reveal data-delay="1">One fixed price, agreed before we start.</p>
           </div>
           <div className="fm" data-reveal data-delay="1">

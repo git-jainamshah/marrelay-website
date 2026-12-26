@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import HeroMotion from '@/components/v3/HeroMotion'
 import { ReactNode } from 'react'
 import Link from 'next/link'
 import { rimg } from '@/lib/img'
@@ -73,8 +74,9 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
       <section className="v-phero svc-hero slim v-cs-hero">
         {heroPoster && <img {...rimg(heroPoster)} alt="" fetchPriority="high" decoding="async" />}
         <div className="scrim"></div>
+        <HeroMotion />
         <div className="v-wrap inner">
-          <h1 data-reveal data-delay="1">{data.h1}</h1>
+          <h1 data-reveal="focus">{data.h1}</h1>
           <div className="foot" data-reveal data-delay="2">
             <p>{data.short}</p>
             <div className="ctas">

@@ -40,12 +40,12 @@ export default function RolePage({ params }: { params: { id: string } }) {
 
       <dl className="facts">{facts.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
 
-      <aside>
+      <aside><div className="cd">
         <h2>Interested?</h2>
         <p>Send us your resume by {deadlineOf(r)}.</p>
         {apply}
         <p className="po">Posted {postedOf(r)}</p>
-      </aside>
+      </div></aside>
 
       <div className="bd">
         <section><h2>About the role</h2>{r.description.map((p) => <p key={p}>{p}</p>)}</section>

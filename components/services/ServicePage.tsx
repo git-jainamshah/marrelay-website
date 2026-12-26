@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import HeroMotion from '@/components/v3/HeroMotion'
 import { ReactNode } from 'react'
 import Link from 'next/link'
 import { rimg } from '@/lib/img'
@@ -121,8 +122,9 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <section className="v-phero svc-hero slim">
         <img {...rimg(poster)} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
+        <HeroMotion />
         <div className="v-wrap inner">
-          <h1 data-reveal data-delay="1">{v3.h1}</h1>
+          <h1 data-reveal="focus">{v3.h1}</h1>
           <div className="foot" data-reveal data-delay="2">
             <p>{v3.intro}</p>
             <div className="ctas">

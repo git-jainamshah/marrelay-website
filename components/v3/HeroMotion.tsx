@@ -15,7 +15,8 @@ export default function HeroMotion() {
     let mx = 0, my = 0, x = 0, y = 0
     const paint = () => {
       raf = 0
-      const h = el.offsetHeight || 1
+      // where a form runs on below the picture, only the picture counts
+      const h = (el.querySelector<HTMLElement>(':scope > .sky') ?? el).offsetHeight || 1
       const p = Math.min(1, Math.max(0, window.scrollY / h))
       x += (mx - x) * 0.06
       y += (my - y) * 0.06
