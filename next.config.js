@@ -4,6 +4,9 @@ const nextConfig = {
   images: {
     domains: [],
     unoptimized: false,
+    // the defaults, plus 2560 so full-width photos stay sharp on large and high density screens
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],
+    minimumCacheTTL: 2678400,
   },
   // Legacy brand asset paths (pre Martek -> Marrelay rename). The production DB
   // settings (company logo/icon), previously shared links and cached social cards
@@ -24,6 +27,8 @@ const nextConfig = {
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
         ],
       },
+      // Background footage is large and never changes under the same name, so browsers keep it.
+      { source: '/assets/scenes/:file(.*-hd.*\\.mp4)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ]
   },
   async rewrites() {

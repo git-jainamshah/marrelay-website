@@ -54,7 +54,6 @@
 
 /* launch sprint */
 .v3 .v-sprint { position: relative; overflow: hidden; }
-.v3 .v-sprint > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .v3 .v-sprint .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,16,34,.5), rgba(8,16,34,.72)); }
 .v3 .v-sprint .inner { position: relative; padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .v3 .v-sprint h2 { font-size: clamp(34px, 5vw, 76px); line-height: 1; font-weight: 500; letter-spacing: -.05em; }
@@ -215,7 +214,7 @@
   .v3 .svc-hero > img { animation: vSettle 3.2s var(--v-ease) both; }
   @supports (animation-timeline: view()) {
     @keyframes vDrift { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.14) translateY(4%); } }
-    .v3 .v-intro .ph img, .v3 .v-duo .ph img, .v3 .v-sprint > img { animation: vDrift linear both; animation-timeline: view(); }
+    .v3 .v-intro .ph img, .v3 .v-duo .ph img { animation: vDrift linear both; animation-timeline: view(); }
   }
 }
 
@@ -762,7 +761,7 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .sky video::-webkit-media-controls, .v3 .sky video::-webkit-media-controls-start-playback-button, .v3 .sky video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes vStill { from { scale: 1; translate: 0 0; } to { scale: 1.09; translate: -2% 1%; } }
-  .v3 .v-valley .sky img, .v3 .v-field .sky img, .v3 .v-ct .sky img { animation: vStill 24s ease-in-out infinite alternate; }
+  .v3 .v-valley .sky img, .v3 .v-field .sky img, .v3 .v-ct .sky img { animation: vStill 24s ease-in-out 6s infinite alternate; }
 }
 
 /* careers: filters, a role, the apply steps, the interest form */
@@ -872,33 +871,30 @@ html:has(.v-apply[open]) { overflow: hidden; }
   .v3 .v-join i { right: 4px; }
 }
 
-/* homepage hero: three videos on trial (previews only, see HeroSky.tsx) */
-.v3 .v-valley .sc-a { --t: 74, 48, 66; background: #8d7684; }
-.v3 .v-valley .sc-b { --t: 34, 52, 78; background: #8b9bb0; }
-.v3 .v-valley .sc-c { --t: 70, 40, 88; background: #8a7396; }
-.v3 .v-valley .sky[class*="sc-"]::after { background: linear-gradient(180deg, rgba(var(--t), .56) 0%, rgba(var(--t), .36) 36%, rgba(var(--t), 0) 60%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.86) 9%, rgba(255,255,255,.5) 22%, rgba(255,255,255,0) 42%); }
-.v3 .v-valley .sc-a img, .v3 .v-valley .sc-a video, .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video, .v3 .v-valley .sc-c img, .v3 .v-valley .sc-c video { top: 0; height: 100%; }
-.v3 .v-try { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1360px) / 2)); top: 60%; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20, 24, 32, .34); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.v3 .v-try button { min-width: 44px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #fff; font: 400 14px var(--v-sans); cursor: pointer; }
-.v3 .v-try button[aria-pressed="true"] { background: #fff; color: #111; }
+/* homepage hero: the hills */
+.v3 .v-valley .sky { --t: 34, 52, 78; background: linear-gradient(180deg, #7f8fa6 50%, #fff 92%); }
+.v3 .v-valley .sky img, .v3 .v-valley .sky video { top: -9%; height: 104%; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 76%, transparent 100%); mask-image: linear-gradient(#000 76%, transparent 100%); }
+.v3 .v-valley .sky::after { background: linear-gradient(180deg, rgba(var(--t), .5) 0%, rgba(var(--t), .3) 34%, rgba(var(--t), 0) 56%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.8) 10%, rgba(255,255,255,.3) 19%, rgba(255,255,255,0) 28%); }
+.v3 .v-valley .mist { opacity: .2; }
 @media (max-width: 760px) {
-  .v3 .v-valley .sky[class*="sc-"]::after { background: linear-gradient(180deg, rgba(var(--t), .56) 0%, rgba(var(--t), .4) 40%, rgba(var(--t), 0) 62%), linear-gradient(0deg, #fff 0%, #fff 6%, rgba(255,255,255,.86) 18%, rgba(255,255,255,.58) 32%, rgba(255,255,255,0) 48%); }
-  /* the dunes are darker, so they need less shade */
-  .v3 .v-valley .sky.sc-a::after { background: linear-gradient(180deg, rgba(var(--t), .44) 0%, rgba(var(--t), .24) 42%, rgba(var(--t), 0) 60%), linear-gradient(0deg, #fff 0%, #fff 6%, rgba(255,255,255,.86) 18%, rgba(255,255,255,.58) 32%, rgba(255,255,255,0) 48%); }
   /* lift the hills clear of the words below them */
-  .v3 .v-valley .sc-b { background: #fff; }
-  .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video { top: -13%; height: 100%; object-position: 72% 50%; -webkit-mask-image: linear-gradient(#000 68%, transparent 97%); mask-image: linear-gradient(#000 68%, transparent 97%); }
-  .v3 .v-try { right: 20px; top: 50%; }
-  .v3 .v-try button { min-height: 44px; }
-  .v3 .v-try button span { display: none; }
+  .v3 .v-valley .sky { background: #fff; }
+  .v3 .v-valley .sky img, .v3 .v-valley .sky video { top: -13%; height: 100%; object-position: 72% 50%; -webkit-mask-image: linear-gradient(#000 68%, transparent 97%); mask-image: linear-gradient(#000 68%, transparent 97%); }
+  .v3 .v-valley .sky::after { background: linear-gradient(180deg, rgba(var(--t), .56) 0%, rgba(var(--t), .4) 40%, rgba(var(--t), 0) 62%), linear-gradient(0deg, #fff 0%, #fff 6%, rgba(255,255,255,.86) 18%, rgba(255,255,255,.58) 32%, rgba(255,255,255,0) 48%); }
+  .v3 .v-valley .mist { opacity: 1; }
 }
-@media (min-width: 761px) {
-  /* wide screens: the whole frame moves up, so the hills stand clear of the white at the bottom */
-  .v3 .v-valley .sc-b { background: linear-gradient(180deg, #7f8fa6 50%, #fff 92%); }
-  .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video { top: -9%; height: 104%; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 76%, transparent 100%); mask-image: linear-gradient(#000 76%, transparent 100%); }
-  .v3 .v-valley .sky.sc-b::after { background: linear-gradient(180deg, rgba(var(--t), .5) 0%, rgba(var(--t), .3) 34%, rgba(var(--t), 0) 56%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.8) 10%, rgba(255,255,255,.3) 19%, rgba(255,255,255,0) 28%); }
-  .v3 .v-valley .sc-b ~ .mist { opacity: .2; }
-  .v3 .v-try { top: 26%; }
+
+/* launch sprint: Oia in the late afternoon, words over the open sky */
+.v3 .v-sprint .sky { position: absolute; inset: 0; background: #2f5f94; }
+.v3 .v-sprint .sky img, .v3 .v-sprint .sky video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 12%; }
+.v3 .v-sprint .sky video { opacity: 0; }
+.v3 .v-sprint .sky video.on { opacity: 1; }
+.v3 .v-sprint .scrim { background: linear-gradient(90deg, rgba(8,30,62,.62) 0%, rgba(8,30,62,.4) 40%, rgba(8,30,62,0) 72%), linear-gradient(0deg, rgba(8,24,48,.82) 0%, rgba(8,24,48,.6) 22%, rgba(8,24,48,0) 52%); }
+@media (max-width: 760px) {
+  .v3 .v-sprint .sky img, .v3 .v-sprint .sky video { object-position: 78% 0; }
+  /* the dome stands clear above the words */
+  .v3 .v-sprint .inner { padding-top: 190px; }
+  .v3 .v-sprint .scrim { background: linear-gradient(180deg, rgba(8,30,62,.12) 0, rgba(8,30,62,.12) 110px, rgba(8,30,62,.52) 230px, rgba(8,24,48,.82) 82%); }
 }
 
 /* careers form: three across, and a quiet locked select */

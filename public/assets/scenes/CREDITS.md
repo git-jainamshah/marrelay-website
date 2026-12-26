@@ -26,7 +26,6 @@ of every photo is known.
 | sea-pastel.jpg | https://www.pexels.com/photo/3540807/ | see source page |
 | tree-hill.jpg | https://www.pexels.com/photo/25338283/ | see source page |
 | stairs-wood.jpg | https://www.pexels.com/photo/6334866/ | see source page |
-| clouds-pink.mp4, clouds-pink.jpg | https://www.pexels.com/video/time-lapse-video-of-the-sky-6772133/ | Miguel Á. Padriñán (slowed, looped) |
 | desk-window.jpg | https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-natural-light-37365487/ | see source page |
 | house-russet.jpg | https://www.pexels.com/photo/lonely-house-on-a-field-19378121/ | Jamaal Hutchinson (cropped, mirrored) |
 | chairs-sea.jpg | https://www.pexels.com/photo/chairs-on-beach-at-sunset-17286704/ | see source page |
@@ -41,8 +40,7 @@ of every photo is known.
 | path-green.jpg | https://www.pexels.com/photo/5400585/ | see source page |
 | boat-teal.jpg | https://www.pexels.com/photo/1655166/ | see source page |
 | boat-lost.jpg | https://www.pexels.com/photo/18744015/ | see source page |
-| clouds-valley.mp4, clouds-valley-sm.mp4, clouds-valley.jpg | https://www.pexels.com/video/sea-of-low-lying-clouds-covers-the-mountains-valley-4287970/ | Pexels (mirrored, looped) |
-| field-white.mp4, field-white.jpg | https://www.pexels.com/video/6120413/ | Pexels (looped) |
-| dunes-dusk.mp4, dunes-dusk-sm.mp4, dunes-dusk.jpg | https://www.pexels.com/video/8774553/ | Pexels (graded, looped) |
-| hills-clouds.mp4, hills-clouds-sm.mp4, hills-clouds.jpg | https://www.pexels.com/video/852433/ | Pexels (graded, looped) |
-| violet-sea.mp4, violet-sea-sm.mp4, violet-sea.jpg | https://www.pexels.com/video/9209847/ | Pexels (graded, looped) |
+| hills-hd (all cuts) | https://www.pexels.com/video/852433/ | Pexels (sharpened from 720p to 1080p, graded, looped) |
+| oia-hd (all cuts) | https://www.pexels.com/video/32524363/ | Mihaela Claudia Puscas (cropped, looped) |
+| pink-hd (all cuts) | https://www.pexels.com/video/time-lapse-video-of-the-sky-6772133/ | Miguel Á. Padriñán (slowed, looped) |
+| field-hd (all cuts) | https://www.pexels.com/video/6120413/ | Pexels (looped) |

@@ -7,7 +7,6 @@ import { SERVICES_V3, CASES_V3, PROCESS_V3, startingPrice } from '@/lib/v3-conte
 import { SlotMedia } from '@/components/v3/Media'
 import SkyVideo from '@/components/v3/SkyVideo'
 import HeroMotion from '@/components/v3/HeroMotion'
-import HeroSky from '@/components/v3/home/HeroSky'
 import MediaCard from '@/components/v3/MediaCard'
 import ServiceTiles, { ServiceTile } from '@/components/v3/home/ServiceTiles'
 import StudioReels from '@/components/v3/StudioReels'
@@ -17,7 +16,6 @@ import LeadForm from '@/components/home/LeadForm'
 import { rimg } from '@/lib/img'
 import { getInstagram } from '@/lib/instagram'
 
-const VALLEY = '/assets/scenes/clouds-valley.mp4'
 
 /** One layout for every width: the same sections in the same order on phone, tablet and desktop. */
 export default async function Home() {
@@ -38,15 +36,7 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="v-phero v-hero v-valley" id="top">
-        {process.env.VERCEL_ENV === 'production' ? (
-          <div className="sky">
-            <SkyVideo
-              src={slots['home-sky-video']}
-              small={slots['home-sky-video'] === VALLEY ? VALLEY.replace('.mp4', '-sm.mp4') : undefined}
-              poster={slots['home-sky-photo']}
-            />
-          </div>
-        ) : <HeroSky />}
+        <div className="sky"><SkyVideo src={slots['home-sky-video']} poster={slots['home-sky-photo']} /></div>
         <div className="mist" aria-hidden="true"><i></i><i></i></div>
         <HeroMotion />
         <div className="v-wrap inner">
@@ -118,7 +108,7 @@ export default async function Home() {
       </section>
 
       {/* LAUNCH SPRINT */}
-      <SprintAd price={sprintPrice} image={slots['home-sprint-photo']} />
+      <SprintAd price={sprintPrice} video={slots['home-sprint-video']} image={slots['home-sprint-photo']} />
 
       {/* FROM THE STUDIO (live Instagram posts; our own photographs until connected) */}
       <StudioReels {...ig} />

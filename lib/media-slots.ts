@@ -24,10 +24,11 @@ export const SLOT_DEFS: SlotDef[] = [
   // ---- Home ----
   { key: 'home-proof-image', page: 'Home page', pageUrl: '/', section: 'Why work with us - photo', kind: 'photo', defaultPath: '/assets/office-dark-hero.png' },
   { key: 'home-minicta-image', page: 'Home page', pageUrl: '/', section: 'Lead form section - photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
-  { key: 'home-sky-video', page: 'Home page', pageUrl: '/', section: 'Moving clouds behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-valley.mp4' },
-  { key: 'home-sky-photo', page: 'Home page', pageUrl: '/', section: 'Still shown before the clouds play', kind: 'photo', defaultPath: '/assets/scenes/clouds-valley.jpg' },
+  { key: 'home-sky-video', page: 'Home page', pageUrl: '/', section: 'Moving clouds behind the headline', kind: 'video', defaultPath: '/assets/scenes/hills-hd.mp4' },
+  { key: 'home-sky-photo', page: 'Home page', pageUrl: '/', section: 'Still shown before the clouds play', kind: 'photo', defaultPath: '/assets/scenes/hills-hd.jpg' },
   { key: 'home-intro-photo', page: 'Home page', pageUrl: '/', section: 'Statement photo', kind: 'photo', defaultPath: '/assets/scenes/pink-wall-curve.jpg' },
-  { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background photo', kind: 'photo', defaultPath: '/assets/scenes/white-forms-blue.jpg' },
+  { key: 'home-sprint-video', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background video', kind: 'video', defaultPath: '/assets/scenes/oia-hd.mp4' },
+  { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint still shown before the video plays', kind: 'photo', defaultPath: '/assets/scenes/oia-hd.jpg' },
   // ---- Campaign landing pages ----
   { key: 'lp-launch-photo', page: 'Landing: 30% offer', pageUrl: '/lp/launch', section: 'Hero background photo', kind: 'photo', defaultPath: '/assets/scenes/white-house-hill.jpg' },
   // ---- Service pages (hero background; also used by the home services showcase) ----
@@ -53,12 +54,12 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'about-yours-photo', page: 'About page', pageUrl: '/about', section: 'Promise 2: everything is yours', kind: 'photo', defaultPath: '/assets/scenes/keys-door.jpg' },
   { key: 'about-small-photo', page: 'About page', pageUrl: '/about', section: 'Promise 3: we stay small', kind: 'photo', defaultPath: '/assets/scenes/boat-still.jpg' },
   // ---- Careers ----
-  { key: 'careers-sky-video', page: 'Careers page', pageUrl: '/careers', section: 'Moving field behind the headline', kind: 'video', defaultPath: '/assets/scenes/field-white.mp4' },
-  { key: 'careers-sky-photo', page: 'Careers page', pageUrl: '/careers', section: 'Still shown before the field plays', kind: 'photo', defaultPath: '/assets/scenes/field-white.jpg' },
+  { key: 'careers-sky-video', page: 'Careers page', pageUrl: '/careers', section: 'Moving field behind the headline', kind: 'video', defaultPath: '/assets/scenes/field-hd.mp4' },
+  { key: 'careers-sky-photo', page: 'Careers page', pageUrl: '/careers', section: 'Still shown before the field plays', kind: 'photo', defaultPath: '/assets/scenes/field-hd.jpg' },
   // ---- Contact ----
   { key: 'contact-form-image', page: 'Contact page', pageUrl: '/contact', section: 'Form side photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
-  { key: 'contact-sky-video', page: 'Contact page', pageUrl: '/contact', section: 'Moving sky behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-pink.mp4' },
-  { key: 'contact-sky-photo', page: 'Contact page', pageUrl: '/contact', section: 'Still shown before the sky plays', kind: 'photo', defaultPath: '/assets/scenes/clouds-pink.jpg' },
+  { key: 'contact-sky-video', page: 'Contact page', pageUrl: '/contact', section: 'Moving sky behind the headline', kind: 'video', defaultPath: '/assets/scenes/pink-hd.mp4' },
+  { key: 'contact-sky-photo', page: 'Contact page', pageUrl: '/contact', section: 'Still shown before the sky plays', kind: 'photo', defaultPath: '/assets/scenes/pink-hd.jpg' },
   // ---- Pricing ----
   { key: 'pricing-photo', page: 'Pricing page', pageUrl: '/pricing', section: 'Any project - photo', kind: 'photo', defaultPath: '/assets/scenes/white-wall-sky.jpg' },
   // ---- Services overview ----
