@@ -5,15 +5,17 @@
  * months. Raise CONSENT_VERSION to ask everyone again; the pattern in
  * analytics/storage.js and CONSENT_HEAD both read the same value.
  *
- * Google tags follow Consent Mode v2: everything starts denied, before Tag
- * Manager loads (CONSENT_HEAD, first script in <head>). Tags from other
- * companies need a trigger in Tag Manager: see ENVIRONMENTS.md.
+ * Tag Manager is not loaded until something optional is allowed (SiteScripts
+ * queues it in window.mrTags). Consent Mode v2 then tells it what: everything
+ * starts denied in CONSENT_HEAD, the first script in <head>.
  */
 import { dropCookies, forgetAnalytics, saveMemory } from '@/analytics/storage'
 
 export const CONSENT_COOKIE = 'mr_consent'
 export const CONSENT_VERSION = '1'
 export const CONSENT_MAX_AGE = 60 * 60 * 24 * 182
+/** Pattern source: the cookie allows analytics, marketing or both. */
+export const CONSENT_GIVEN = `/(?:^|; )${CONSENT_COOKIE}=${CONSENT_VERSION}\\.(1[01]|01)/`
 export type Consent = { analytics: boolean; marketing: boolean }
 
 export const CONSENT_HEAD = `(function(w,d){w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};var m=d.cookie.match(/(?:^|; )${CONSENT_COOKIE}=${CONSENT_VERSION}\\.([01])([01])/),a=m&&m[1]==='1'?'granted':'denied',k=m&&m[2]==='1'?'granted':'denied';w.gtag('consent','default',{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k,personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({consent_manager:'marrelay',consent_analytics:a,consent_marketing:k})})(window,document);`
@@ -44,13 +46,22 @@ export function saveConsent(c: Consent) {
   fetch('/api/public/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c), keepalive: true }).catch(() => {})
 
   const w = window as any
-  w.gtag?.('consent', 'update', {
+  const state = {
     analytics_storage: word(c.analytics), ad_storage: word(c.marketing),
     ad_user_data: word(c.marketing), ad_personalization: word(c.marketing),
-  })
+  }
+  if ((c.analytics || c.marketing) && w.mrTags?.length) {
+    // Tag Manager has not loaded yet: start it with this choice already in place,
+    // exactly like a returning visitor, so this page's own view is counted too.
+    const first = w.dataLayer.find((e: any) => e?.[0] === 'consent' && e[1] === 'default')
+    if (first) Object.assign(first[2], state)
+    w.mrTags.splice(0).forEach((load: () => void) => load())
+  } else {
+    w.gtag?.('consent', 'update', state)
+  }
   if (c.analytics) saveMemory()
   else forgetAnalytics()
-  if (!c.marketing) dropCookies((n: string) => /^_gcl_|^_fbp$|^_fbc$|^_tt|^_uet/.test(n))
+  if (!c.marketing) dropCookies((n: string) => /^_gcl_|^_fbp$|^_fbc$|^__opp/.test(n))
   announceConsent(c)
   window.dispatchEvent(new CustomEvent('mr:consent', { detail: c }))
 }
@@ -82,7 +93,9 @@ export const CONSENT_GROUPS: {
     key: 'marketing', name: 'Marketing', short: 'Tells us which of our ads led to an enquiry.',
     items: [
       ['_gcl_*', 'Google Ads', 'Links a visit to the ad that was clicked', '90 days'],
+      ['IDE', 'Google (doubleclick.net)', 'Measures ads and limits how often you see them', 'Up to 2 years'],
       ['_fbp, _fbc', 'Meta', 'Measures and improves our Facebook and Instagram ads', '90 days'],
+      ['__oppref', 'OpenAI', 'Links a visit to one of our ads in ChatGPT', 'Set by OpenAI'],
     ],
   },
 ]

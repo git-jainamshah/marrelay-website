@@ -11,6 +11,8 @@
  *    public site never breaks because of the admin layer.
  */
 
+import { CONSENT_GIVEN } from '@/lib/consent'
+
 type ScriptRow = {
   id: number; title: string; code: string; location: string
   timing: string; sort_order: number; enabled: number; environment: string
@@ -46,6 +48,15 @@ async function load(): Promise<{ scripts: ScriptRow[]; tagManagers: TagManagerRo
   } catch {
     return { scripts: [], tagManagers: [] }
   }
+}
+
+/**
+ * Tag managers load once the visitor has allowed analytics or marketing, and at
+ * that very moment: the landing page (with its ad click id) is still open, so
+ * page views and conversions are counted from the first page. See lib/consent.ts.
+ */
+function afterConsent(loader: string): string {
+  return `(function(w){w.mrTags=w.mrTags||[];w.mrTags.push(function(){${loader}});if(${CONSENT_GIVEN}.test(document.cookie))w.mrTags.splice(0).forEach(function(f){f()})})(window);`
 }
 
 function gtmLoader(id: string): string {
@@ -93,7 +104,7 @@ async function ScriptGroup({ location }: { location: 'head' | 'body' | 'footer' 
           key={`tm${t.id}`}
           data-managed={`${t.provider}:${t.container_id}`}
           dangerouslySetInnerHTML={{
-            __html: t.provider === 'gtm' ? gtmLoader(t.container_id) : tealiumLoader(t.container_id),
+            __html: afterConsent(t.provider === 'gtm' ? gtmLoader(t.container_id) : tealiumLoader(t.container_id)),
           }}
         />
       ))}
@@ -107,23 +118,9 @@ export function HeadScripts() {
   return <ScriptGroup location="head" />
 }
 
-/** Rendered at the very top of <body>: GTM noscript + "body start" group. */
-export async function BodyStartScripts() {
-  const { tms } = await groupFor('head')
-  const gtm = tms.find((t) => t.provider === 'gtm')
-  return (
-    <>
-      {gtm && (
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${gtm.container_id}`}
-            height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-      )}
-      <ScriptGroup location="body" />
-    </>
-  )
+/** Rendered at the very top of <body>. No GTM noscript frame: without scripts nobody can consent. */
+export function BodyStartScripts() {
+  return <ScriptGroup location="body" />
 }
 
 /** Rendered just before </body>. */

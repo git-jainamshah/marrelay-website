@@ -234,17 +234,20 @@ settings table (`instagram_token`). Setting a new value in Vercel replaces it.
   (banner), `analytics/storage.js` (our own analytics keys), `/cookies` (policy).
 - The text on `/cookies` is edited in Admin > Legal. The list of cookies is in
   `CONSENT_GROUPS`; update it whenever a new tag is added in Tag Manager.
-- Everything optional starts denied (Google Consent Mode v2), before Tag Manager.
+- Tag Manager itself only loads once a visitor allows analytics or marketing,
+  at that moment, so the landing page and its ad click are still measured.
+- Every tag in GTM-TSWKGPH9 already has "Require additional consent" set (checked
+  2026-12-26). Set it on every new tag too: `ad_storage` for ads,
+  `analytics_storage` for analytics. It is what separates the two switches.
 
-Tag Manager setup, in the same container for every environment:
+Tag Manager change for leaving Cookiebot (one container for all environments):
 
-1. Data Layer Variable named `consent_manager`.
-2. On the Cookiebot tag, add an exception: a Consent Initialization trigger that
-   fires when `consent_manager` equals `marrelay`. The old site keeps Cookiebot,
-   the new site uses its own banner, and a rollback needs no Tag Manager change.
-   Delete the Cookiebot tag and cancel the plan once this is live in production.
-3. Google tags need nothing: they follow Consent Mode.
-4. Tags from other companies (Meta, LinkedIn, TikTok) do not follow it. Set
-   "Require additional consent: ad_storage" on each, and trigger them on the
-   custom event `cookie_consent_marketing`. For analytics tools that are not
-   Google's, use `analytics_storage` and `cookie_consent_statistics`.
+1. Create a Data Layer Variable named `consent_manager`.
+2. Create a Consent Initialization trigger that fires on some events: when
+   `consent_manager` equals `marrelay`.
+3. Open the Cookiebot tag and add that trigger as an exception, next to the
+   "admin" one it already has. Preview, then publish.
+
+The old site keeps Cookiebot, the new one uses its own banner, and rolling back
+needs no change in Tag Manager. Once this is live in production, delete the
+Cookiebot tag and cancel the plan.

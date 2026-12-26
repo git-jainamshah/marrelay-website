@@ -45,7 +45,7 @@ export const COOKIES_DEFAULT_HTML = `
 <h2>What a cookie is</h2>
 <p>A small file a website saves in your browser so it can remember something. We use the word for similar storage in your browser too.</p>
 <h2>If you say no</h2>
-<p>The whole site still works. We save nothing optional on your device and remove the analytics cookies this site had set. We still count page views, without a saved identifier, so a later visit cannot be linked to this one. Google tags may send basic signals without cookies.</p>
+<p>The whole site still works. We save nothing optional on your device and remove the analytics cookies this site had set. We still count page views, without a saved identifier, so a later visit cannot be linked to this one. Tags from Google, Meta and OpenAI are not loaded.</p>
 <h2>Changing your mind</h2>
 <p>Use the switches at the top of this page, or "Cookie choices" at the bottom of any page. We ask again after six months. You can also clear cookies in your browser settings.</p>
 <h2>Contact us</h2>
