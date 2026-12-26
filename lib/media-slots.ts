@@ -24,7 +24,8 @@ export const SLOT_DEFS: SlotDef[] = [
   // ---- Home ----
   { key: 'home-proof-image', page: 'Home page', pageUrl: '/', section: 'Why work with us - photo', kind: 'photo', defaultPath: '/assets/office-dark-hero.png' },
   { key: 'home-minicta-image', page: 'Home page', pageUrl: '/', section: 'Lead form section - photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
-  { key: 'home-hero-photo', page: 'Home page', pageUrl: '/', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/stairs-sunset.jpg' },
+  { key: 'home-sky-video', page: 'Home page', pageUrl: '/', section: 'Moving clouds behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-valley.mp4' },
+  { key: 'home-sky-photo', page: 'Home page', pageUrl: '/', section: 'Still shown before the clouds play', kind: 'photo', defaultPath: '/assets/scenes/clouds-valley.jpg' },
   { key: 'home-intro-photo', page: 'Home page', pageUrl: '/', section: 'Statement photo', kind: 'photo', defaultPath: '/assets/scenes/pink-wall-curve.jpg' },
   { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background photo', kind: 'photo', defaultPath: '/assets/scenes/white-forms-blue.jpg' },
   // ---- Campaign landing pages ----
@@ -51,6 +52,9 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'about-talk-photo', page: 'About page', pageUrl: '/about', section: 'Promise 1: you talk to the people doing the work', kind: 'photo', defaultPath: '/assets/scenes/chairs-sea.jpg' },
   { key: 'about-yours-photo', page: 'About page', pageUrl: '/about', section: 'Promise 2: everything is yours', kind: 'photo', defaultPath: '/assets/scenes/keys-door.jpg' },
   { key: 'about-small-photo', page: 'About page', pageUrl: '/about', section: 'Promise 3: we stay small', kind: 'photo', defaultPath: '/assets/scenes/boat-still.jpg' },
+  // ---- Careers ----
+  { key: 'careers-sky-video', page: 'Careers page', pageUrl: '/careers', section: 'Moving field behind the headline', kind: 'video', defaultPath: '/assets/scenes/field-white.mp4' },
+  { key: 'careers-sky-photo', page: 'Careers page', pageUrl: '/careers', section: 'Still shown before the field plays', kind: 'photo', defaultPath: '/assets/scenes/field-white.jpg' },
   // ---- Contact ----
   { key: 'contact-form-image', page: 'Contact page', pageUrl: '/contact', section: 'Form side photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
   { key: 'contact-sky-video', page: 'Contact page', pageUrl: '/contact', section: 'Moving sky behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-pink.mp4' },

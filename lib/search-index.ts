@@ -23,6 +23,11 @@ export const SEARCH_INDEX: SearchDoc[] = [
     keywords: ['about', 'team', 'founders', 'story', 'who we are', 'toronto'],
   },
   {
+    title: 'Careers', url: '/careers', section: 'Studio',
+    description: 'Open roles, or introduce yourself and show us your work.',
+    keywords: ['careers', 'jobs', 'hiring', 'roles', 'work with us', 'join', 'apply', 'vacancies'],
+  },
+  {
     title: 'Contact Us', url: '/contact', section: 'Get in touch',
     description: 'Tell us about your project. Fixed-price quotes and weekly demos.',
     keywords: ['contact', 'quote', 'get in touch', 'enquiry', 'book a call', 'email', 'phone'],

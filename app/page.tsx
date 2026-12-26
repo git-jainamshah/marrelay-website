@@ -5,6 +5,8 @@ import { getSlots } from '@/lib/media-slots-server'
 import { getPackageOverrides } from '@/lib/pricing'
 import { SERVICES_V3, CASES_V3, PROCESS_V3, startingPrice } from '@/lib/v3-content'
 import { SlotMedia } from '@/components/v3/Media'
+import SkyVideo from '@/components/v3/SkyVideo'
+import HeroMotion from '@/components/v3/HeroMotion'
 import MediaCard from '@/components/v3/MediaCard'
 import ServiceTiles, { ServiceTile } from '@/components/v3/home/ServiceTiles'
 import StudioReels from '@/components/v3/StudioReels'
@@ -13,6 +15,8 @@ import JournalTeaser from '@/components/v3/home/JournalTeaser'
 import LeadForm from '@/components/home/LeadForm'
 import { rimg } from '@/lib/img'
 import { getInstagram } from '@/lib/instagram'
+
+const VALLEY = '/assets/scenes/clouds-valley.mp4'
 
 /** One layout for every width: the same sections in the same order on phone, tablet and desktop. */
 export default async function Home() {
@@ -32,19 +36,26 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="v-phero full v-hero svc-hero" id="top">
-        <img {...rimg(slots['home-hero-photo'])} alt="" fetchPriority="high" decoding="async" />
-        <div className="scrim"></div>
+      <section className="v-phero v-hero v-valley" id="top">
+        <div className="sky">
+          <SkyVideo
+            src={slots['home-sky-video']}
+            small={slots['home-sky-video'] === VALLEY ? VALLEY.replace('.mp4', '-sm.mp4') : undefined}
+            poster={slots['home-sky-photo']}
+          />
+        </div>
+        <div className="mist" aria-hidden="true"><i></i><i></i></div>
+        <HeroMotion />
         <div className="v-wrap inner">
-          <h1>
-            <span data-reveal="line" data-delay="1"><span>Websites, data and</span></span>
-            <span data-reveal="line" data-delay="2"><span>marketing, for one</span></span>
-            <span data-reveal="line" data-delay="3"><span>fixed price.</span></span>
+          <h1 data-reveal="focus">
+            <span>Websites, data and</span>
+            <span>marketing, for one</span>
+            <span>fixed price.</span>
           </h1>
           <div className="foot" data-reveal data-delay="4">
             <p>Agreed before we start. A working demo every Friday.</p>
             <div className="ctas">
-              <Link href="/#start" className="btn btn-light">Book a free 30-minute call <span aria-hidden="true">→</span></Link>
+              <Link href="/#start" className="btn btn-dark">Book a free 30-minute call <span aria-hidden="true">→</span></Link>
               <Link href="/#work" className="v-link">See worked examples</Link>
             </div>
           </div>

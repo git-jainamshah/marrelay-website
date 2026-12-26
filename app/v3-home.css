@@ -658,3 +658,81 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 @media (max-width: 359px) { .v3 .v-lp .top h1 { font-size: 34px; } .v3 .v-lp .sky img { object-position: 0 100%; } }
 .v3 .v-muted.v-nb { white-space: nowrap; }
 .v3 .v-art-body .bp-ic { padding: .1em .35em; background: #F1F1F1; font-family: var(--mono, ui-monospace, monospace); font-size: .88em; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Moving heroes: a valley of clouds (home) and a field (careers)
+   HeroMotion writes --p (scrolled away, 0 to 1) and --mx / --my (pointer).
+   ========================================================================== */
+.v3 .v-valley, .v3 .v-field { --p: 0; --mx: 0; --my: 0; background: none; }
+.v3 .v-valley .sky, .v3 .v-field .sky { position: absolute; inset: 0; overflow: hidden; }
+.v3 .v-valley .sky img, .v3 .v-valley .sky video, .v3 .v-field .sky img, .v3 .v-field .sky video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v3 .v-valley .sky video, .v3 .v-field .sky video { opacity: 0; transition: opacity 1.4s; }
+.v3 .v-valley .sky video.on, .v3 .v-field .sky video.on { opacity: 1; }
+.v3 .v-valley h1, .v3 .v-field h1 { text-shadow: 0 2px 34px rgba(8, 38, 46, .34); }
+
+/* home: headline in the sky, clouds below, and the clouds dissolve into the page */
+.v3 .v-phero.v-valley { min-height: max(620px, 94vh); min-height: max(620px, 94svh); align-items: stretch; }
+.v3 .v-valley .sky { background: linear-gradient(180deg, #4F8798 0%, #7DAAB4 34%); }
+.v3 .v-valley .sky img, .v3 .v-valley .sky video {
+  inset: 12% -3% auto; width: 106%; height: 100%; object-position: 40% 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%); mask-image: linear-gradient(180deg, transparent 0, #000 20%);
+  transform: translate3d(calc(var(--mx) * -1%), calc(var(--p) * 9% + var(--my) * -.7%), 0) scale(calc(1 + var(--p) * .05)); transform-origin: 50% 30%;
+}
+.v3 .v-valley .sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,48,60,.5) 0%, rgba(10,48,60,.3) 34%, rgba(10,48,60,0) 56%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.86) 9%, rgba(255,255,255,.5) 24%, rgba(255,255,255,0) 46%); }
+.v3 .v-valley .mist { position: absolute; inset: auto 0 0; height: 46%; overflow: hidden; pointer-events: none; }
+.v3 .v-valley .mist i { position: absolute; bottom: -8%; width: 78%; height: 62%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.8), rgba(255,255,255,0)); }
+.v3 .v-valley .mist i:first-child { left: -22%; }
+.v3 .v-valley .mist i:last-child { right: -26%; bottom: 2%; }
+.v3 .v-valley .inner { justify-content: space-between; padding-top: clamp(160px, 21vh, 220px); padding-bottom: clamp(28px, 3vw, 44px); }
+.v3 .v-valley h1 { transform: translate3d(calc(var(--mx) * 7px), calc(var(--p) * 120px + var(--my) * 5px), 0); }
+.v3 .v-valley h1 > span { display: block; }
+.v3 .v-valley .foot { align-items: center; }
+.v3 .v-valley .foot p { color: var(--v-ink); }
+.v3 .v-valley .v-link { color: var(--v-ink); }
+
+/* careers: a field moving in the wind */
+.v3 .v-phero.v-field { min-height: max(540px, 72vh); min-height: max(540px, 72svh); background: #5C5F7E; }
+.v3 .v-field .sky img, .v3 .v-field .sky video { object-position: 58% 60%; transform: translate3d(calc(var(--mx) * -.8%), calc(var(--p) * 10%), 0) scale(1.03); }
+.v3 .v-field .sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,34,62,.5) 0%, rgba(34,34,62,.2) 42%, rgba(34,30,46,.74) 100%); }
+.v3 .v-field h1 { max-width: 10.5em; }
+.v3 .v-field .foot { border-top: 0; padding-top: 0; align-items: center; }
+
+/* a headline that sharpens into focus, then softens as it leaves */
+@media (prefers-reduced-motion: no-preference) {
+  .v3 h1[data-reveal="focus"] { opacity: 0; filter: blur(16px); transition: opacity 1.3s var(--v-ease), filter 1.5s var(--v-ease); }
+  .v3 h1[data-reveal="focus"].in { opacity: calc(1 - var(--p, 0) * 1.35); filter: blur(calc(var(--p, 0) * 9px)); }
+  .v3 .v-valley h1[data-reveal="focus"], .v3 .v-valley h1[data-reveal="focus"].in { transform: translate3d(calc(var(--mx) * 7px), calc(var(--p) * 120px + var(--my) * 5px), 0); }
+  .v3 .v-valley .mist i:first-child { animation: vMist 26s ease-in-out infinite alternate; }
+  .v3 .v-valley .mist i:last-child { animation: vMist 34s ease-in-out infinite alternate-reverse; }
+}
+@keyframes vMist { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(34%, -8%, 0) scale(1.15); } }
+
+/* soft light under buttons, and under words that sit on a photograph */
+.v3 .btn:not(.btn-ghost):not(.btn-ghost-light), .v3 .v-mcta .go { box-shadow: 0 16px 32px -12px rgba(14, 24, 28, .42); transition: background .3s, color .3s, gap .3s, box-shadow .5s var(--v-ease), transform .5s var(--v-ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .v3 .btn:not(.btn-ghost):not(.btn-ghost-light):not([disabled]):hover { transform: translateY(-2px); box-shadow: 0 24px 44px -14px rgba(14, 24, 28, .5); }
+}
+.v3 .svc-hero h1, .v3 .v-sprint h2, .v3 .v-ct .top h1, .v3 .v-tiles .nm { text-shadow: 0 2px 28px rgba(8, 20, 26, .32); }
+
+/* careers: pick your field */
+.v3 #join { scroll-margin-top: 40px; }
+.v3 .v-join { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-ink); }
+.v3 .v-join a { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding: clamp(18px, 1.9vw, 28px) 48px clamp(18px, 1.9vw, 28px) 0; border-bottom: 1px solid var(--v-line); transition: padding .5s var(--v-ease), background .4s; }
+.v3 .v-join b { font-size: clamp(25px, 3.1vw, 46px); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
+.v3 .v-join span, .v3 .v-join small { font-size: 16px; color: var(--v-mut); }
+.v3 .v-join i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 24px; transition: right .5s var(--v-ease); }
+@media (hover: hover) { .v3 .v-join a:hover { padding-left: clamp(14px, 1.6vw, 24px); background: #ECE9F3; } .v3 .v-join a:hover i { right: 20px; } }
+
+@media (max-width: 760px) {
+  .v3 .v-phero.v-valley { min-height: max(560px, 88svh); }
+  .v3 .v-valley .inner { padding-top: 138px; gap: 40px; }
+  .v3 .v-valley .foot { gap: 18px; }
+  .v3 .v-valley .sky::after { background: linear-gradient(180deg, rgba(10,48,60,.52) 0%, rgba(10,48,60,.34) 38%, rgba(10,48,60,0) 60%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.88) 14%, rgba(255,255,255,.6) 30%, rgba(255,255,255,0) 50%); }
+  .v3 .v-field .inner { padding-top: 220px; }
+  .v3 .v-field .ctas, .v3 .v-field .ctas .btn { width: 100%; justify-content: center; }
+}
+@media (min-width: 1001px) {
+  .v3 .v-valley .sky img, .v3 .v-valley .sky video { top: 27%; height: 92%; }
+  .v3 .v-valley .inner { padding-top: clamp(150px, 19vh, 210px); }
+}
+.v3 .v-field .foot p { text-wrap: balance; }

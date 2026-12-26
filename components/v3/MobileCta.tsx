@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 /** Pages where a floating "book a call" bar would get in the way. */
-const HIDDEN_ON = ['/contact', '/lp', '/privacy', '/terms', '/cookies']
+const HIDDEN_ON = ['/contact', '/careers', '/lp', '/privacy', '/terms', '/cookies']
 
 /**
  * Phones only (CSS hides it from 761px up). A floating button that rises once

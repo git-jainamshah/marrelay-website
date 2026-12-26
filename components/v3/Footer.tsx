@@ -51,7 +51,7 @@ export default function Footer() {
   return (
     <>
       {/* the homepage, contact and service pages carry their own form */}
-      {pathname !== '/contact' && pathname !== '/' && pathname !== '/pricing' && !pathname.startsWith('/services/') && (
+      {pathname !== '/contact' && pathname !== '/' && pathname !== '/pricing' && pathname !== '/careers' && !pathname.startsWith('/services/') && (
         <section className="v-dark v-band">
           <div className="v-wrap v-band-in">
             <h2 data-reveal>
@@ -82,6 +82,7 @@ export default function Footer() {
               <span className="v-label">Studio</span>
               <Link href="/about">About us</Link>
               <Link href="/pricing">Pricing</Link>
+              <Link href="/careers">Careers</Link>
               <Link href="/blogs">Journal</Link>
               <Link href="/contact">Contact us</Link>
             </div>

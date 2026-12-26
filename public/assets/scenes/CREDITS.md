@@ -41,3 +41,5 @@ of every photo is known.
 | path-green.jpg | https://www.pexels.com/photo/5400585/ | see source page |
 | boat-teal.jpg | https://www.pexels.com/photo/1655166/ | see source page |
 | boat-lost.jpg | https://www.pexels.com/photo/18744015/ | see source page |
+| clouds-valley.mp4, clouds-valley-sm.mp4, clouds-valley.jpg | https://www.pexels.com/video/sea-of-low-lying-clouds-covers-the-mountains-valley-4287970/ | Pexels (mirrored, looped) |
+| field-white.mp4, field-white.jpg | https://www.pexels.com/video/6120413/ | Pexels (looped) |
