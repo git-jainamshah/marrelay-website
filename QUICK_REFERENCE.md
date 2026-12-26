@@ -356,30 +356,9 @@ git gc --prune=now --aggressive
 
 ---
 
-## 🔐 NEW! Secret Version Control Dashboard
+## 🔐 Version history
 
-Access a beautiful web-based version control dashboard:
-
-```bash
-# Start dev server (if not running)
-npm run dev
-
-# Then navigate to:
-http://localhost:3000/site-vc
-```
-
-**Default Password:** `(the value of VC_ADMIN_PASSWORD, no default)`
-
-**Features:**
-- 📊 Visual table of all versions
-- 🎨 Timeline view mode
-- 🔍 Real-time search & filter
-- ⏪ One-click rollback with backup
-- 📈 Statistics dashboard
-- 📱 Mobile responsive
-- 🎯 View detailed commit info
-
-**See [VC_DASHBOARD.md](VC_DASHBOARD.md) for full documentation**
+Sign in at `/admin` and open **Settings > Version history**.
 
 ---
 
@@ -387,7 +366,7 @@ http://localhost:3000/site-vc
 
 ```bash
 # The Big 4 (You'll use these constantly)
-http://localhost:3000/site-vc   # Visual dashboard (NEW!)
+http://localhost:3000/admin/versions   # Version history
 ./view-versions.sh              # Terminal version table
 ./git-push.sh "Your message"    # Save & push changes
 npm run dev                     # Start dev server

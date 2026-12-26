@@ -43,6 +43,8 @@ const nextConfig = {
     return [
       // Landing pages live under /lp/* so they are easy to identify.
       { source: '/launch', destination: '/lp/launch', permanent: true },
+      // The version control dashboard moved into the admin.
+      { source: '/site-vc', destination: '/admin/versions', permanent: false },
       // The "coming soon" page never got its content.
       { source: '/abstracts', destination: '/case-studies', permanent: false },
       { source: '/landing-page/launch', destination: '/lp/launch', permanent: true },

@@ -298,3 +298,14 @@ Cookiebot tag and cancel the plan.
 - Every page is listed once, in `lib/site-pages.ts`. The search sitemap and Admin > Website > Site map both read
   it. Add new pages there.
 - Branch previews on Vercel use the **live** database. The admin shows a red ribbon there: saving changes the real site.
+
+## Version history
+
+Admin > Settings > Version history (`/admin/versions`, admins only) replaces the old `/site-vc` dashboard and its
+`VC_ADMIN_PASSWORD`, which can be deleted from Vercel once this version is live.
+
+- **Website versions** come from GitHub, using the repository name Vercel supplies. Going back is done with Vercel's
+  Instant Rollback; the screen gives the steps for each version. It never changes git.
+- **Content changes** list every saved copy of the settings, and any copy can be restored.
+- `GITHUB_TOKEN` (fine-grained, read-only "Contents" and "Deployments" on this repository) is optional while the
+  repository is public and required once it is private.

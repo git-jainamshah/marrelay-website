@@ -13,9 +13,9 @@ import ConsentBanner from './consent/Consent';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdminRoute = pathname?.startsWith('/site-vc') || pathname?.startsWith('/admin');
+  const isAdminRoute = pathname?.startsWith('/admin');
 
-  // Admin + version-control dashboard render on their own, untouched.
+  // The admin renders on its own, untouched.
   if (isAdminRoute) {
     return <>{children}</>;
   }

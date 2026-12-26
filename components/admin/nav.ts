@@ -2,7 +2,7 @@ import {
   LayoutDashboard, Image as ImageIcon, HardDrive, BarChart3, DollarSign,
   Megaphone, Users, Inbox, Building2, Share2, ScrollText,
   LineChart, PhoneCall, Presentation, Wallet, Receipt, PieChart, TrendingUp,
-  FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, Map as MapIcon, Contact, FolderKanban,
+  FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, GitBranch, Map as MapIcon, Contact, FolderKanban,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -75,6 +75,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/admin/notifications', label: 'Lead alerts', icon: BellRing, hint: 'Email the team when a lead arrives', keywords: 'email notification alert outlook microsoft 365 new lead' },
       { href: '/admin/users', label: 'Team access', icon: Users, hint: 'Who can sign in and what they can do', keywords: 'team roles permissions invite' },
       { href: '/admin/users/activity', label: 'Sign-in activity', icon: History, hint: 'Who signed in and out, and when (admins only)', keywords: 'login history audit security' },
+      { href: '/admin/versions', label: 'Version history', icon: GitBranch, hint: 'Every version of the website and its content, and how to go back', keywords: 'version control git rollback restore undo backup release deploy vc' },
       { href: '/admin/account', label: 'My account', icon: UserCog, hint: 'Your name and password', keywords: 'profile password' },
     ],
   },
@@ -95,7 +96,7 @@ export function visibleGroups(role: string): NavGroup[] {
       items = items.filter((i) => i.href === '/admin' || i.href === '/admin/account' || i.href.startsWith('/admin/analytics/') || isLeads(i.href))
     } else {
       // applicants are personal details: admins and editors only
-      items = items.filter((i) => !i.href.startsWith('/admin/users') && !isFinance(i.href) && (role === 'editor' || i.href !== '/admin/careers/applicants'))
+      items = items.filter((i) => !i.href.startsWith('/admin/users') && i.href !== '/admin/versions' && !isFinance(i.href) && (role === 'editor' || i.href !== '/admin/careers/applicants'))
     }
     return { ...g, items }
   }).filter((g) => g.items.length > 0)
