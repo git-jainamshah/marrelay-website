@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation'
 const HIDDEN_ON = ['/contact', '/lp', '/privacy', '/terms', '/cookies']
 
 /**
- * Phones only (CSS hides it from 761px up). A slim bar that slides up once
+ * Phones only (CSS hides it from 761px up). A floating button that rises once
  * the hero has scrolled away, and steps aside whenever a form or the footer
  * is on screen, so it never covers the thing it is pointing at.
  */
@@ -47,7 +47,6 @@ export default function MobileCta() {
 
   return (
     <div className={`v-mcta${show ? ' on' : ''}`} aria-hidden={!show}>
-      <span className="t">Free 30-minute call</span>
       <Link
         href={href}
         className="go"
@@ -55,7 +54,7 @@ export default function MobileCta() {
         data-dl-event="cta_click"
         data-dl-location="sticky_bar"
       >
-        Book a call <span aria-hidden="true">→</span>
+        Book a free call <span aria-hidden="true">→</span>
       </Link>
     </div>
   )
