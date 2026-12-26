@@ -715,11 +715,11 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .svc-hero h1, .v3 .v-sprint h2, .v3 .v-ct .top h1, .v3 .v-tiles .nm { text-shadow: 0 2px 28px rgba(8, 20, 26, .32); }
 
 /* careers: pick your field */
-.v3 #join { scroll-margin-top: 40px; }
+.v3 #join, .v3 #roles { scroll-margin-top: 40px; }
 .v3 .v-join { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v-ink); }
-.v3 .v-join a { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding: clamp(18px, 1.9vw, 28px) 48px clamp(18px, 1.9vw, 28px) 0; border-bottom: 1px solid var(--v-line); transition: padding .5s var(--v-ease), background .4s; }
-.v3 .v-join b { font-size: clamp(25px, 3.1vw, 46px); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
-.v3 .v-join span, .v3 .v-join small { font-size: 16px; color: var(--v-mut); }
+.v3 .v-join a { position: relative; display: grid; gap: 4px; padding: clamp(18px, 1.9vw, 28px) 48px clamp(18px, 1.9vw, 28px) 0; border-bottom: 1px solid var(--v-line); transition: padding .5s var(--v-ease), background .4s; }
+.v3 .v-join b { margin-bottom: 4px; font-size: clamp(24px, 2.5vw, 38px); font-weight: 500; letter-spacing: -.045em; line-height: 1.1; }
+.v3 .v-join .mt { font-size: 16px; color: var(--v-mut); }
 .v3 .v-join i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 24px; transition: right .5s var(--v-ease); }
 @media (hover: hover) { .v3 .v-join a:hover { padding-left: clamp(14px, 1.6vw, 24px); background: #ECE9F3; } .v3 .v-join a:hover i { right: 20px; } }
 
@@ -736,3 +736,83 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
   .v3 .v-valley .inner { padding-top: clamp(150px, 19vh, 210px); }
 }
 .v3 .v-field .foot p { text-wrap: balance; }
+
+/* moving backdrops: the video shows only while it is really playing; the still drifts for everyone else */
+.v3 .sky .vid { display: contents; }
+.v3 .sky .vid video { pointer-events: none; transition: none; }
+.v3 .sky .vid video.on { transition: opacity 1.4s; }
+.v3 .sky video::-webkit-media-controls, .v3 .sky video::-webkit-media-controls-start-playback-button, .v3 .sky video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes vStill { from { scale: 1; translate: 0 0; } to { scale: 1.09; translate: -2% 1%; } }
+  .v3 .v-valley .sky img, .v3 .v-field .sky img, .v3 .v-ct .sky img { animation: vStill 24s ease-in-out infinite alternate; }
+}
+
+/* careers: filters, a role, the apply steps, the interest form */
+.v3 .v-jf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+.v3 .v-jf select { -webkit-appearance: none; appearance: none; min-width: 0; height: 46px; padding: 0 38px 0 18px; border: 1px solid var(--v-line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230E0E0D' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; color: var(--v-ink); font: 400 16px var(--v-sans); text-overflow: ellipsis; cursor: pointer; }
+.v3 .v-jf select.on { border-color: var(--v-ink); }
+.v3 .v-jf select:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
+.v3 .v-jf p { margin-left: auto; font-size: 15px; color: var(--v-mut); }
+.v3 .v-jf button, .v3 .v-jnone button { margin-left: 12px; padding: 8px 0; border: 0; background: none; color: var(--v-ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.v3 .v-jnone { padding: 32px 0; border-top: 1px solid var(--v-ink); color: var(--v-mut); }
+
+.v3 .v-role { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 4vw, 64px) clamp(32px, 7vw, 120px); padding-top: clamp(170px, 14vw, 220px); padding-bottom: var(--v-gap); align-items: start; }
+.v3 .v-role header { grid-column: 1 / -1; display: grid; justify-items: start; gap: 18px; }
+.v3 .v-role h1 { font-size: clamp(38px, 5.6vw, 84px); line-height: .98; font-weight: 500; letter-spacing: -.05em; text-wrap: balance; }
+.v3 .v-role .ex { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: var(--v-mut); }
+.v3 .v-role .test { padding: 8px 14px; background: #F3DEDC; font-size: 14px; }
+.v3 .v-role aside { grid-column: 2; grid-row: 2; position: sticky; top: 130px; }
+.v3 .v-role .bd { grid-column: 1; grid-row: 2; display: grid; gap: clamp(32px, 3.4vw, 52px); font-size: 17px; line-height: 1.6; }
+.v3 .v-role dl { margin: 0 0 24px; border-top: 1px solid var(--v-ink); }
+.v3 .v-role dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--v-line); font-size: 15px; }
+.v3 .v-role dt { color: var(--v-mut); }
+.v3 .v-role dd { margin: 0; text-align: right; }
+.v3 .v-role h2 { margin-bottom: 12px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -.035em; }
+.v3 .v-role .bd p { max-width: 38em; color: var(--v-mut); text-wrap: pretty; }
+.v3 .v-role .bd p + p { margin-top: 12px; }
+.v3 .v-role .bd .pay { font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -.03em; color: var(--v-ink); }
+.v3 .v-role ul { list-style: none; margin: 0; padding: 0; }
+.v3 .v-role li { padding: 11px 0; border-bottom: 1px solid var(--v-line); }
+.v3 .v-role .bd .btn { margin-top: 24px; }
+
+.v3 .v-apply { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 0; background: #fff; color: var(--v-ink); overflow: auto; box-shadow: 0 40px 90px -20px rgba(14, 24, 28, .5); }
+.v3 .v-apply::backdrop { background: rgba(14, 24, 28, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.v3 .v-apply .in { padding: clamp(22px, 4vw, 36px); }
+.v3 .v-apply .hd { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.v3 .v-apply h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 500; letter-spacing: -.04em; }
+.v3 .v-apply .x, .v3 .v-apply .cp button { min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--v-ink); font: 400 15px var(--v-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.v3 .v-apply ol { list-style: none; margin: 16px 0 26px; padding: 0; border-top: 1px solid var(--v-ink); }
+.v3 .v-apply li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--v-line); font-size: 16px; line-height: 1.45; }
+.v3 .v-apply li b { font-weight: 400; font-size: 15px; color: var(--v-mut); }
+.v3 .v-apply .cp { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.v3 .v-apply .cp > span { min-width: 0; overflow-wrap: anywhere; user-select: all; }
+
+.v3 .v-wi { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.v3 .v-wi .v-muted { margin-top: 14px; font-size: 17px; line-height: 1.5; max-width: 24em; }
+.v3 .v-wif { position: relative; padding: 0; border: 0; background: none; box-shadow: none; }
+.v3 .v-wif fieldset { min-width: 0; margin: 0 0 26px; padding: 0; border: 0; }
+.v3 .v-wif legend { padding: 0; margin-bottom: 10px; font-size: 13px; color: var(--v-mut-2); }
+.v3 .v-wif legend .req { color: var(--v-red); }
+.v3 .v-wif .chips { display: flex; flex-wrap: wrap; }
+.v3 .v-wif .chips label { position: relative; cursor: pointer; }
+.v3 .v-wif .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.v3 .v-wif .field .ok-box { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; line-height: 1.5; cursor: pointer; }
+.v3 .v-wif .ok-box input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--v-ink); }
+.v3 .v-wif-no { margin-bottom: 18px; color: var(--v-red); }
+.v3 .v-wif-no a { text-decoration: underline; }
+.v3 .v-wif h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -.045em; }
+
+@media (max-width: 860px) {
+  .v3 .v-role, .v3 .v-wi { grid-template-columns: minmax(0, 1fr); }
+  .v3 .v-role { padding-top: 150px; }
+  .v3 .v-role aside, .v3 .v-role .bd { grid-column: 1; grid-row: auto; }
+  .v3 .v-role aside { position: static; }
+}
+@media (max-width: 560px) {
+  .v3 .v-jf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v3 .v-jf select { padding: 0 26px 0 14px; background-position: right 12px center; }
+  .v3 .v-jf p { grid-column: 1 / -1; margin: 6px 0 0; }
+  .v3 .v-role .btn, .v3 .v-apply .btn, .v3 .v-wif .btn { width: 100%; justify-content: center; }
+}
+.v3 .v-join .nb { white-space: nowrap; }
+html:has(.v-apply[open]) { overflow: hidden; }

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { POSTS } from '@/lib/blog'
+import { openRoles } from '@/lib/careers'
 import { SITE_URL } from '@/lib/env'
 
 const baseUrl = SITE_URL
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/careers', changeFrequency: 'monthly', priority: 0.4 },
     { path: '/pricing', changeFrequency: 'monthly', priority: 0.5 },
     { path: '/blogs', changeFrequency: 'weekly', priority: 0.8 },
+    ...openRoles().filter((r) => !r.sample).map((r) => ({ path: `/careers/${r.id.toLowerCase()}`, changeFrequency: 'weekly' as const, priority: 0.5 })),
     ...POSTS.map((post) => ({
       path: `/blogs/${post.slug}`,
       changeFrequency: 'monthly' as const,

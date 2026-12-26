@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import SkyVideo from '@/components/v3/SkyVideo'
 import HeroMotion from '@/components/v3/HeroMotion'
 import { getSlots } from '@/lib/media-slots-server'
-import { getCompany } from '@/lib/site-config'
-import { FIELDS, ROLES } from '@/lib/careers'
+import RoleList from '@/components/careers/RoleList'
+import InterestForm from '@/components/careers/InterestForm'
+import { CAREERS_EMAIL, FIELDS, TYPES, openRoles, payOf, placeOf } from '@/lib/careers'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -19,15 +20,14 @@ const HOW = [
   { t: 'The scope is settled first.', b: 'Price and scope are agreed in writing before anyone starts.' },
 ]
 
-/** An email with the subject and the four things we need already laid out. */
-const introMail = (to: string, about: string) =>
-  `mailto:${to}?subject=${encodeURIComponent(`Working with Marrelay: ${about}`)}&body=${encodeURIComponent(
-    'Hi Marrelay,\n\nWhat I do:\n\nTwo or three pieces of work (links):\n\nMy part in each:\n\nWhere I am based:\n'
-  )}`
+export const revalidate = 3600
 
 export default async function CareersPage() {
-  const [slots, company] = await Promise.all([getSlots(), getCompany()])
-  const email = company.email || 'hello@marrelay.com'
+  const slots = await getSlots()
+  const roles = openRoles().map((r) => ({
+    id: r.id, title: r.title, field: r.field, type: r.type, setup: r.setup, province: r.province,
+    place: placeOf(r), pay: payOf(r), summary: r.summary,
+  }))
   return (
     <>
       <section className="v-phero v-field">
@@ -37,10 +37,17 @@ export default async function CareersPage() {
           <h1 data-reveal="focus">Small studio. Room to do it well.</h1>
           <div className="foot" data-reveal data-delay="3">
             <p>We build websites, tracking, campaigns and drawings, for one fixed price.</p>
-            <div className="ctas"><a href="#join" className="btn btn-light">Introduce yourself <span aria-hidden="true">↓</span></a></div>
+            <div className="ctas"><a href={roles.length ? '#roles' : '#join'} className="btn btn-light">{roles.length ? 'See open roles' : 'Introduce yourself'} <span aria-hidden="true">↓</span></a></div>
           </div>
         </div>
       </section>
+
+      {roles.length > 0 && (
+        <section className="v-wrap v-sec" id="roles">
+          <div className="v-head" data-reveal><h2 className="v-h2">Open roles.</h2></div>
+          <RoleList roles={roles} />
+        </section>
+      )}
 
       <section className="v-wrap v-sec">
         <div className="v-head" data-reveal><h2 className="v-h2">How we work.</h2></div>
@@ -50,25 +57,13 @@ export default async function CareersPage() {
       </section>
 
       <section className="v-wrap v-sec v-sec-b" id="join">
-        <div className="v-head" data-reveal>
-          <h2 className="v-h2">{ROLES.length ? 'Open roles.' : 'What do you do?'}</h2>
-          <span className="v-note">{ROLES.length ? 'Pick one to write to us about it.' : 'No open roles right now. Pick your field and say hello anyway.'}</span>
+        <div className="v-wi">
+          <div data-reveal>
+            <h2 className="v-h2">Interested in working with us?</h2>
+            <p className="v-muted">{roles.length ? 'If none of the roles fit, tell us what you do.' : 'No open roles right now. Tell us what you do, and we will write if something fits.'}</p>
+          </div>
+          <InterestForm fields={FIELDS} types={TYPES} email={CAREERS_EMAIL} />
         </div>
-        <ul className="v-join" data-reveal>
-          {ROLES.length
-            ? ROLES.map((r) => (
-                <li key={r.title}><a href={introMail(email, r.title)} data-dl-event="careers_intro" data-dl-field={r.title}>
-                  <b>{r.title}</b><span>{r.about}</span><small>{r.type}, {r.place}</small><i aria-hidden="true">→</i>
-                </a></li>
-              ))
-            : FIELDS.map((f) => (
-                <li key={f}><a href={introMail(email, f)} data-dl-event="careers_intro" data-dl-field={f}><b>{f}</b><i aria-hidden="true">→</i></a></li>
-              ))}
-        </ul>
-        <p className="v-aside" data-reveal>
-          Send two or three pieces of work and tell us your part in each. No cover letter. It opens an email to{' '}
-          <a href={`mailto:${email}`}>{email}</a>.
-        </p>
       </section>
     </>
   )
