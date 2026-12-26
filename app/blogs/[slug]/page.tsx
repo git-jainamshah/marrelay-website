@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { postPhotoKey } from '@/lib/media-slots'
@@ -111,6 +112,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   }
 
   const faqBlock = post.blocks.find((b) => b.t === 'faq')
+  // Most articles write their own FAQ heading; the rest get the standard one.
+  const hasFaqHeading = toc.some((h) => h.id === 'faq')
   const faqLd =
     faqBlock && faqBlock.t === 'faq'
       ? {
@@ -118,8 +121,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           '@type': 'FAQPage',
           mainEntity: faqBlock.items.map((i) => ({
             '@type': 'Question',
-            name: i.q,
-            acceptedAnswer: { '@type': 'Answer', text: i.a },
+            name: plainText(i.q),
+            acceptedAnswer: { '@type': 'Answer', text: plainText(i.a) },
           })),
         }
       : null
@@ -161,7 +164,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         <div className="v-wrap v-art-layout" style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
           {toc.length > 0 && (
             <ArticleToc
-              items={[...toc.map((h) => ({ id: h.id, text: h.text })), ...(faqBlock ? [{ id: 'faq', text: 'Questions' }] : [])]}
+              items={[...toc.map((h) => ({ id: h.id, text: plainText(h.text) })), ...(faqBlock && !hasFaqHeading ? [{ id: 'faq', text: 'Questions' }] : [])]}
               minutes={post.readMinutes}
             />
           )}
@@ -170,7 +173,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <MoneyProvider rates={rates}>
               {hasPrices && <CurrencySwitcher />}
               {post.blocks.map((b, i) =>
-                b.t === 'faq' ? <div key={i} id="faq" style={{ scrollMarginTop: 110 }}><BlockView b={b} /></div> : <BlockView key={i} b={b} />
+                b.t === 'faq' && !hasFaqHeading
+                  ? <Fragment key={i}><h2 id="faq" className="bp-h2">Questions we get asked</h2><BlockView b={b} /></Fragment>
+                  : <BlockView key={i} b={b} />
               )}
             </MoneyProvider>
 

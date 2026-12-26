@@ -1,18 +1,27 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
-import { LINK_RE, MONEY_RE } from '@/lib/blog/richtext'
+import { CODE_RE, LINK_RE, MONEY_RE } from '@/lib/blog/richtext'
 import { Money } from './Money'
 
 /**
- * Renders the inline markup described in lib/blog/richtext.ts: links and
- * prices, and nothing else.
+ * Renders the inline markup described in lib/blog/richtext.ts: links,
+ * prices and `code`, and nothing else.
  *
  * Internal links use next/link so navigation stays client-side; external links
  * get rel="noopener noreferrer". Labels and hrefs are both treated as text and
  * escaped by React, so authored copy can never inject markup.
  */
 
-/** Split on {{1500}} price tokens, leaving everything else untouched. */
+/** `code` spans first, then prices in whatever is left. */
 function withMoney(text: string, keyPrefix: string): React.ReactNode {
+  if (!text.includes('`')) return prices(text, keyPrefix)
+  return text.split(CODE_RE).map((part, i) =>
+    i % 2 ? <code key={`${keyPrefix}c${i}`} className="bp-ic">{part}</code> : <Fragment key={`${keyPrefix}t${i}`}>{prices(part, `${keyPrefix}${i}`)}</Fragment>
+  )
+}
+
+/** Split on {{1500}} price tokens, leaving everything else untouched. */
+function prices(text: string, keyPrefix: string): React.ReactNode {
   if (!text.includes('{{')) return text
   const out: React.ReactNode[] = []
   let last = 0

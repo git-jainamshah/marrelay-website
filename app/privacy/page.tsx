@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { PRIVACY_DEFAULT_HTML } from '@/lib/admin/legal-defaults'
+import { PRIVACY_DEFAULT_HTML, LEGAL_DEFAULT_DATE } from '@/lib/admin/legal-defaults'
 import LegalPage from '@/components/v3/LegalPage'
 import { OG_IMAGES } from '@/lib/og'
 
@@ -18,7 +18,7 @@ async function getDoc() {
     const doc = await getSetting<{ html: string; updatedAt: string }>('legal_privacy')
     if (doc?.html) return doc
   } catch { /* fall back */ }
-  return { html: PRIVACY_DEFAULT_HTML, updatedAt: new Date().toISOString() }
+  return { html: PRIVACY_DEFAULT_HTML, updatedAt: LEGAL_DEFAULT_DATE }
 }
 
 export default async function PrivacyPage() {

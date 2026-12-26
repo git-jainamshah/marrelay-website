@@ -657,3 +657,4 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 @media (min-width: 861px) and (max-width: 1100px) { .v3 .v-lp .sky img { object-position: 30% 26%; } }
 @media (max-width: 359px) { .v3 .v-lp .top h1 { font-size: 34px; } .v3 .v-lp .sky img { object-position: 0 100%; } }
 .v3 .v-muted.v-nb { white-space: nowrap; }
+.v3 .v-art-body .bp-ic { padding: .1em .35em; background: #F1F1F1; font-family: var(--mono, ui-monospace, monospace); font-size: .88em; overflow-wrap: anywhere; }

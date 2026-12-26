@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { TERMS_DEFAULT_HTML } from '@/lib/admin/legal-defaults'
+import { TERMS_DEFAULT_HTML, LEGAL_DEFAULT_DATE } from '@/lib/admin/legal-defaults'
 import LegalPage from '@/components/v3/LegalPage'
 import { OG_IMAGES } from '@/lib/og'
 
@@ -18,7 +18,7 @@ async function getDoc() {
     const doc = await getSetting<{ html: string; updatedAt: string }>('legal_terms')
     if (doc?.html) return doc
   } catch { /* fall back */ }
-  return { html: TERMS_DEFAULT_HTML, updatedAt: new Date().toISOString() }
+  return { html: TERMS_DEFAULT_HTML, updatedAt: LEGAL_DEFAULT_DATE }
 }
 
 export default async function TermsPage() {

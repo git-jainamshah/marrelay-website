@@ -6,7 +6,7 @@
  * internal links are how search engines work out which pages relate to each
  * other, so the gap was worth closing, but not worth a full markdown parser.
  *
- * Supported, deliberately, is exactly one construct:
+ * Supported, deliberately, is links, plus prices and `code` below:
  *
  *   [visible label](/blogs/some-slug)    internal
  *   [visible label](https://example.com) external
@@ -29,9 +29,13 @@ export const LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g
  */
 export const MONEY_RE = /\{\{(\d+(?:\.\d+)?)\}\}/g
 
+/** `name` for a setting or parameter mentioned in a sentence. */
+export const CODE_RE = /`([^`]+)`/g
+
 /** Strip the markup so word counts, reading time and search snippets see prose. */
 export function plainText(text: string): string {
   return text
     .replace(LINK_RE, '$1')
+    .replace(CODE_RE, '$1')
     .replace(MONEY_RE, (_m, n) => `CA$${Number(n).toLocaleString('en-CA')}`)
 }

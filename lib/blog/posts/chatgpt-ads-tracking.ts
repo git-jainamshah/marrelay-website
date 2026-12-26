@@ -35,8 +35,8 @@ export const chatgptAdsTracking: Post = {
     {
       t: 'callout',
       kind: 'warn',
-      title: 'Time-sensitive: 17 August 2026',
-      text: 'Automatic advanced matching is already the default for new web pixels. On 17 August 2026 OpenAI also enables it for existing web pixels. If you have a pixel installed and have not reviewed what that means for your consent setup, look at it before that date rather than after.',
+      title: 'Automatic advanced matching is on by default',
+      text: 'OpenAI turns it on by default for web pixels outside Japan, and announced 17 August 2026 as the date for pixels that already existed. If you installed yours before then and have not reviewed what that means for your consent setup, do it now.',
     },
 
     {
@@ -315,11 +315,11 @@ oaiq("measure", "order_created", {
         },
         {
           q: 'What is automatic advanced matching, in plain terms?',
-          a: 'When the click identifier is missing, the Pixel looks for customer information already being entered in your forms, hashes it in the browser with SHA-256, and sends the hash so the conversion can still be matched. Raw information is not sent. It is on by default for new pixels, and OpenAI enables it for existing web pixels on 17 August 2026. You can opt out under Tools, Conversions, Data Source, Edit pixel.',
+          a: 'When the click identifier is missing, the Pixel looks for customer information already being entered in your forms, hashes it in the browser with SHA-256, and sends the hash so the conversion can still be matched. Raw information is not sent. It is on by default for web pixels outside Japan. To see what applies to your account, look under Tools, Conversions, Data Source, Edit pixel.',
         },
         {
           q: 'Should I turn automatic advanced matching off?',
-          a: 'For most businesses, no. It improves measurement without sending raw data. But if you operate under strict consent requirements, or your legal position on hashed identifiers is unsettled, review it with whoever owns privacy for you before the date rather than discovering it afterwards.',
+          a: 'For most businesses, no. It improves measurement without sending raw data. But if you operate under strict consent requirements, or your legal position on hashed identifiers is unsettled, review it with whoever owns privacy for you before you run the pixel.',
         },
         {
           q: 'Why is my conversion count zero when I know there were sales?',

@@ -40,6 +40,8 @@ export const PRIVACY_DEFAULT_HTML = `
 `.trim()
 
 /** Shown under the live list of cookies on /cookies, which comes from lib/consent.ts. */
+/** When the built-in terms and privacy text last changed. Update with the text. */
+export const LEGAL_DEFAULT_DATE = '2026-12-26T12:00:00.000Z'
 export const COOKIES_DEFAULT_DATE = '2026-12-26T12:00:00.000Z'
 export const COOKIES_DEFAULT_HTML = `
 <h2>What a cookie is</h2>

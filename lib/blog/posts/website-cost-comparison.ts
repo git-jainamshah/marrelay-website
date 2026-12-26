@@ -176,7 +176,7 @@ export const websiteCostComparison: Post = {
     },
     {
       t: 'quote',
-      text: 'The right budget is the one where a modest improvement in results pays it back within a year. If your site drives {{10000}} of business annually, a {{30000}} build is not ambitious, it is a mistake. If it drives {{500000}} spending {{3000}} is leaving money on the table.',
+      text: 'The right budget is the one where a modest improvement in results pays it back within a year. If your site drives {{10000}} of business annually, a {{30000}} build is not ambitious, it is a mistake. If it drives {{500000}}, spending {{3000}} is leaving money on the table.',
     },
 
     { t: 'h2', id: 'faq', text: 'Questions we get asked' },

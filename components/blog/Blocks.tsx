@@ -8,9 +8,9 @@ import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, Plat
 export function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'h2':
-      return <h2 id={b.id} className="bp-h2">{b.text}</h2>
+      return <h2 id={b.id} className="bp-h2">{richText(b.text)}</h2>
     case 'h3':
-      return <h3 className="bp-h3">{b.text}</h3>
+      return <h3 className="bp-h3">{richText(b.text)}</h3>
     case 'lead':
       return <p className="bp-lead">{richText(b.text)}</p>
     case 'p':
@@ -26,7 +26,7 @@ export function BlockView({ b }: { b: Block }) {
             <li key={n}>
               <span className="bp-step-n">{n + 1}</span>
               <div>
-                <b>{s.title}</b>
+                <b>{richText(s.title)}</b>
                 <span>{richText(s.body)}</span>
               </div>
             </li>
@@ -38,12 +38,12 @@ export function BlockView({ b }: { b: Block }) {
     case 'callout':
       return (
         <aside className={`bp-callout ${b.kind}`}>
-          {b.title && <b>{b.title}</b>}
+          {b.title && <b>{richText(b.title)}</b>}
           <span>{richText(b.text)}</span>
         </aside>
       )
     case 'quote':
-      return <blockquote className="bp-quote">{b.text}</blockquote>
+      return <blockquote className="bp-quote">{richText(b.text)}</blockquote>
     case 'table':
       return (
         <figure className="bp-tablewrap">
@@ -69,7 +69,7 @@ export function BlockView({ b }: { b: Block }) {
           {b.kind === 'platform-tradeoff' && <PlatformTradeoff />}
           {b.kind === 'oai-measure-flow' && <OaiMeasureFlow />}
           {b.kind === 'cpm-vs-cpc' && <CpmVsCpc />}
-          <figcaption>{b.caption}</figcaption>
+          <figcaption>{richText(b.caption)}</figcaption>
         </figure>
       )
     case 'faq':
@@ -77,7 +77,7 @@ export function BlockView({ b }: { b: Block }) {
         <div className="bp-faq">
           {b.items.map((f, n) => (
             <details key={n}>
-              <summary>{richText(f.q)}</summary>
+              <summary><span>{richText(f.q)}</span></summary>
               <p>{richText(f.a)}</p>
             </details>
           ))}
@@ -91,7 +91,7 @@ export function BlockView({ b }: { b: Block }) {
             {b.items.map((s, n) => (
               <li key={n}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
-                {s.note && <span className="bp-sources-note">{s.note}</span>}
+                {s.note && <span className="bp-sources-note">{richText(s.note)}</span>}
               </li>
             ))}
           </ul>
