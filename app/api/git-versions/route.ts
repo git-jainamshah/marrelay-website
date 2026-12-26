@@ -1,22 +1,36 @@
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
+import { timingSafeEqual } from 'crypto';
 import { promisify } from 'util';
 import { NextResponse } from 'next/server';
 
 const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
-// Get password from environment variable
-const ADMIN_PASSWORD = process.env.VC_ADMIN_PASSWORD || 'martek2024!secure';
+// No fallback on purpose: with VC_ADMIN_PASSWORD unset, this endpoint is off.
+const ADMIN_PASSWORD = process.env.VC_ADMIN_PASSWORD || '';
+
+function passwordOk(given: unknown) {
+  if (!ADMIN_PASSWORD || typeof given !== 'string') return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(ADMIN_PASSWORD);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 export async function POST(request: Request) {
   try {
     const { password, action, commitHash } = await request.json();
 
     // Verify password
-    if (password !== ADMIN_PASSWORD) {
+    if (!passwordOk(password)) {
       return NextResponse.json(
         { error: 'Invalid password' },
         { status: 401 }
       );
+    }
+
+    // Only a plain commit hash may reach git.
+    if (commitHash !== undefined && !(typeof commitHash === 'string' && /^[0-9a-f]{7,40}$/i.test(commitHash))) {
+      return NextResponse.json({ error: 'Invalid commit hash' }, { status: 400 });
     }
 
     // Handle different actions
@@ -61,13 +75,13 @@ export async function POST(request: Request) {
         }
 
         // Get commit details
-        const { stdout: details } = await execAsync(
-          `git show --stat ${commitHash}`
+        const { stdout: details } = await execFileAsync(
+          'git', ['show', '--stat', commitHash]
         );
 
         // Get files changed
-        const { stdout: files } = await execAsync(
-          `git show --name-status ${commitHash}`
+        const { stdout: files } = await execFileAsync(
+          'git', ['show', '--name-status', commitHash]
         );
 
         return NextResponse.json({
@@ -89,7 +103,7 @@ export async function POST(request: Request) {
         await execAsync(`git branch backup-${timestamp}`);
 
         // Perform rollback
-        const { stdout } = await execAsync(`git reset --hard ${commitHash}`);
+        const { stdout } = await execFileAsync('git', ['reset', '--hard', commitHash]);
 
         return NextResponse.json({
           success: true,

@@ -512,7 +512,7 @@ http://localhost:3000/site-vc
 - 💾 **Auto Backup** - Creates backup branch before rollback
 
 ### Default Login
-- **Password:** `martek2024!secure`
+- **Password:** `(the value of VC_ADMIN_PASSWORD, no default)`
 - ⚠️ **Change this before production!**
 
 ### Documentation

@@ -10,14 +10,14 @@ Or in production: **https://yourdomain.com/site-vc**
 
 ## 🔑 Login Credentials
 
-**Default Password:** `martek2024!secure`
+**Default Password:** `(the value of VC_ADMIN_PASSWORD, no default)`
 
 ⚠️ **IMPORTANT:** Change this password before deploying to production!
 
 ### How to Change the Password
 
 1. Open `app/api/git-versions/route.ts`
-2. Find the line: `const ADMIN_PASSWORD = 'martek2024!secure';`
+2. Find the line: `const ADMIN_PASSWORD = process.env.VC_ADMIN_PASSWORD || '';`
 3. Change it to your own secure password
 4. Save the file
 
@@ -190,7 +190,7 @@ If rollback goes wrong:
 ### "Invalid Password" Error
 - Check you're using correct password
 - Password is case-sensitive
-- Default: `martek2024!secure`
+- Default: `(the value of VC_ADMIN_PASSWORD, no default)`
 
 ### "Failed to fetch versions" Error
 - Ensure dev server is running

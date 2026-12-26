@@ -13,7 +13,7 @@ http://localhost:3000/site-vc
 ### Step 2: Login
 Enter the password:
 ```
-martek2024!secure
+(the value of VC_ADMIN_PASSWORD, no default)
 ```
 
 ### Step 3: Enjoy! 🎉
@@ -178,7 +178,7 @@ Type in the search box:
 
 ## 🛡️ Security Reminders
 
-- ✅ Password is: `martek2024!secure`
+- ✅ Password is: `(the value of VC_ADMIN_PASSWORD, no default)`
 - ⚠️ Change it in production!
 - 🔒 Never share the password publicly
 - 📝 Keep backup branch names
@@ -206,7 +206,7 @@ Open your browser right now and visit:
 
 # **[http://localhost:3000/site-vc](http://localhost:3000/site-vc)**
 
-Password: `martek2024!secure`
+Password: `(the value of VC_ADMIN_PASSWORD, no default)`
 
 Enjoy your new version control dashboard! 🚀
 

@@ -368,7 +368,7 @@ npm run dev
 http://localhost:3000/site-vc
 ```
 
-**Default Password:** `martek2024!secure`
+**Default Password:** `(the value of VC_ADMIN_PASSWORD, no default)`
 
 **Features:**
 - 📊 Visual table of all versions
