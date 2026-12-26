@@ -435,7 +435,12 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .v-foot-base nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .v3 .v-foot-base nav > * { min-height: 32px; display: inline-flex; align-items: center; text-align: left; }
 .v3 .v-foot-base, .v3 .v-foot-base a, .v3 .v-foot-base button { color: var(--v-on-dark-2); }
-@media (max-width: 760px) { .v3 .v-foot-base { flex-direction: column; align-items: flex-start; gap: 16px; } }
+.v3 .v-foot-base nav > * { text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .v3 .v-foot-base { flex-direction: column; gap: 16px; text-align: center; }
+  .v3 .v-foot-base .mk { flex-direction: column; }
+  .v3 .v-foot-base nav { justify-content: center; }
+}
 @media (max-width: 860px) { .v3 .v-split > .l.sticky { position: static; } }
 
 @media (min-width: 1280px) { .v3 .v-ck:not(.open) .tx { flex-direction: row; align-items: center; gap: 28px; } }
