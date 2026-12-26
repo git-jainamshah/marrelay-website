@@ -13,7 +13,7 @@ export const SETTING_LABELS: Record<SettingKey, string> = {
   seo: 'SEO settings',
   company: 'Company profile',
   socials: 'Social links',
-  legal_terms: 'Terms of Service',
+  legal_terms: 'Terms & Conditions',
   legal_privacy: 'Privacy Policy',
   legal_cookies: 'Cookie Policy',
   media_slots: 'Media slots',

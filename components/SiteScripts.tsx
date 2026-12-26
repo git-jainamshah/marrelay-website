@@ -51,12 +51,12 @@ async function load(): Promise<{ scripts: ScriptRow[]; tagManagers: TagManagerRo
 }
 
 /**
- * Tag managers load once the visitor has allowed analytics or marketing, and at
- * that very moment: the landing page (with its ad click id) is still open, so
+ * Tag managers load as soon as analytics or marketing is allowed: at once where
+ * cookies are on by default, at the yes elsewhere. On a yes the landing page (with its ad click id) is still open, so
  * page views and conversions are counted from the first page. See lib/consent.ts.
  */
 function afterConsent(loader: string): string {
-  return `(function(w){w.mrTags=w.mrTags||[];w.mrTags.push(function(){${loader}});if(${CONSENT_GIVEN}.test(document.cookie))w.mrTags.splice(0).forEach(function(f){f()})})(window);`
+  return `(function(w){w.mrTags=w.mrTags||[];w.mrTags.push(function(){${loader}});if(${CONSENT_GIVEN})w.mrTags.splice(0).forEach(function(f){f()})})(window);`
 }
 
 function gtmLoader(id: string): string {

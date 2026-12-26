@@ -34,7 +34,7 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'service-web-hero', page: 'Service: Web Development', pageUrl: '/services/web-development', section: 'Studio loop video (plays behind the Launch Sprint band)', kind: 'video', defaultPath: '/assets/web-dev-bg.mp4' },
   { key: 'service-data-hero', page: 'Service: Data & Analytics', pageUrl: '/services/data-analytics', section: 'Studio loop video (plays behind the Launch Sprint band)', kind: 'video', defaultPath: '/assets/analytics-bg.mp4' },
   { key: 'service-eng-hero', page: 'Service: Engineering & CAD', pageUrl: '/services/engineering', section: 'Studio loop video (plays behind the Launch Sprint band)', kind: 'video', defaultPath: '/assets/engineering-drawings-bg.mp4' },
-  { key: 'service-web-photo', page: 'Service: Web Development', pageUrl: '/services/web-development', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/desk-quiet.jpg' },
+  { key: 'service-web-photo', page: 'Service: Web Development', pageUrl: '/services/web-development', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/desk-window.jpg' },
   { key: 'service-data-photo', page: 'Service: Data & Analytics', pageUrl: '/services/data-analytics', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/sand-dusk.jpg' },
   { key: 'service-seo-photo', page: 'Service: SEO & Ads', pageUrl: '/services/seo-ads', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/road-fields.jpg' },
   { key: 'service-social-photo', page: 'Service: Social', pageUrl: '/services/social', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/friends-pink-sky.jpg' },
@@ -51,6 +51,8 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'about-image', page: 'About page', pageUrl: '/about', section: 'Full-width photo', kind: 'photo', defaultPath: '/assets/crowd.jpg' },
   // ---- Contact ----
   { key: 'contact-form-image', page: 'Contact page', pageUrl: '/contact', section: 'Form side photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
+  { key: 'contact-sky-video', page: 'Contact page', pageUrl: '/contact', section: 'Moving sky behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-pink.mp4' },
+  { key: 'contact-sky-photo', page: 'Contact page', pageUrl: '/contact', section: 'Still shown before the sky plays', kind: 'photo', defaultPath: '/assets/scenes/clouds-pink.jpg' },
   // ---- Pricing ----
   { key: 'pricing-photo', page: 'Pricing page', pageUrl: '/pricing', section: 'Any project - photo', kind: 'photo', defaultPath: '/assets/scenes/white-wall-sky.jpg' },
   // ---- Services overview ----

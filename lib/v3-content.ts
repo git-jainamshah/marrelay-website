@@ -89,7 +89,7 @@ export const SERVICES_V3: ServiceV3[] = [
     posterSlot: 'service-web-photo',
     detailSlot: 'service-web-detail',
     facts: [['2 weeks', 'for a landing page'], ['4 to 6 weeks', 'for a full site'], ['Yours to keep', 'code, design files, accounts']],
-    tint: '#EFE6D6',
+    tint: '#EDEAF4',
   },
   {
     key: 'data', param: 'data', pricingKey: 'data-analytics', url: '/services/data-analytics',
@@ -131,7 +131,7 @@ export const SERVICES_V3: ServiceV3[] = [
     posterSlot: 'service-seo-photo',
     detailSlot: 'service-seo-detail',
     facts: [['1 week', 'for an audit'], ['Every week', 'a note on what changed'], ['Yours to keep', 'ad accounts and content']],
-    tint: '#E4E9D8',
+    tint: '#E1EDE6',
   },
   {
     key: 'social', param: 'social', pricingKey: 'social', url: '/services/social',

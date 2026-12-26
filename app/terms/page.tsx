@@ -4,10 +4,10 @@ import LegalPage from '@/components/v3/LegalPage'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
+  title: 'Terms & Conditions',
   alternates: { canonical: '/terms' },
-  openGraph: { title: 'Marrelay - Terms of Service', url: '/terms', images: OG_IMAGES },
-  description: 'Terms of Service for Marrelay.',
+  openGraph: { title: 'Marrelay - Terms & Conditions', url: '/terms', images: OG_IMAGES },
+  description: 'Terms & Conditions for Marrelay.',
 }
 
 export const revalidate = 60
@@ -25,7 +25,7 @@ export default async function TermsPage() {
   const doc = await getDoc()
   return (
     <LegalPage
-      title="Terms of Service"
+      title="Terms & Conditions"
       active="terms"
       intro="The terms that apply when you use this website. Project work is covered by a separate agreement that we sign together before we start."
       doc={doc}

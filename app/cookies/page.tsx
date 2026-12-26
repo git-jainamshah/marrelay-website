@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { COOKIES_DEFAULT_HTML, COOKIES_DEFAULT_DATE } from '@/lib/admin/legal-defaults'
 import LegalPage from '@/components/v3/LegalPage'
-import { ConsentChoices } from '@/components/consent/Consent'
+import { ConsentChoices, ConsentRule } from '@/components/consent/Consent'
 import { CONSENT_GROUPS } from '@/lib/consent'
 import { OG_IMAGES } from '@/lib/og'
 
@@ -29,11 +29,12 @@ export default async function CookiesPage() {
     <LegalPage
       title="Cookie Policy"
       active="cookies"
-      intro="What we store on your device, why, and for how long. Nothing optional is saved until you say yes."
+      intro="What we store on your device, why, and for how long."
       doc={doc}
     >
       <div className="v-ck-panel" id="choices">
         <h2>Your choice</h2>
+        <ConsentRule />
         <ConsentChoices />
       </div>
       {CONSENT_GROUPS.map((g) => (

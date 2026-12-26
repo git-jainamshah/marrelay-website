@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { X } from 'lucide-react'
-import { readConsent } from '@/lib/consent'
+import { getConsent } from '@/lib/consent'
 import { getTrafficData } from '@/analytics/traffic-identification'
 import { trackFormView, trackFormStart, trackLead } from '@/analytics/events'
 import { createFormTracker } from '@/lib/form-funnel'
@@ -41,7 +41,7 @@ export default function PromoBanner() {
   // one question at a time: the pop-up waits for the cookie choice
   const [asked, setAsked] = useState(false)
   useEffect(() => {
-    if (readConsent()) { setAsked(true); return }
+    if (getConsent().decided) { setAsked(true); return }
     const done = () => setAsked(true)
     window.addEventListener('mr:consent', done)
     return () => window.removeEventListener('mr:consent', done)
@@ -197,7 +197,7 @@ const overlay: React.CSSProperties = {
   display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
 }
 const card: React.CSSProperties = {
-  position: 'relative', background: '#F2F1EC', color: '#0E0E0D', borderRadius: 0,
+  position: 'relative', background: '#fff', color: '#0E0E0D', borderRadius: 0,
   padding: 32, width: '100%', maxWidth: 440, boxShadow: '0 24px 80px rgba(0,0,0,.35)',
 }
 const closeBtn: React.CSSProperties = {
@@ -208,7 +208,7 @@ const inputStyle: React.CSSProperties = {
   border: 0, borderBottom: '1px solid #0E0E0D', borderRadius: 0, padding: '10px 0', fontSize: 16, background: 'transparent', outline: 'none',
 }
 const primaryBtn: React.CSSProperties = {
-  background: '#0E0E0D', color: '#F2F1EC', borderRadius: 999, padding: '13px 22px',
+  background: '#0E0E0D', color: '#fff', borderRadius: 999, padding: '13px 22px',
   fontSize: 14, fontWeight: 400, border: 0, cursor: 'pointer', textDecoration: 'none', display: 'inline-block',
 }
 const secondaryBtn: React.CSSProperties = {

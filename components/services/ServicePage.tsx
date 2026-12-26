@@ -118,17 +118,10 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       {/* HERO */}
-      <section className="v-phero svc-hero">
+      <section className="v-phero svc-hero slim">
         <img {...rimg(poster)} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <div className="v-wrap inner">
-          <nav className="v-tabs" aria-label="Services">
-            {SERVICES_V3.map((s) => (
-              <Link key={s.key} href={s.url} className={s.key === v3.key ? 'on' : undefined} aria-current={s.key === v3.key ? 'page' : undefined}>
-                {s.full}
-              </Link>
-            ))}
-          </nav>
           <h1 data-reveal data-delay="1">{v3.h1}</h1>
           <div className="foot" data-reveal data-delay="2">
             <p>{v3.intro}</p>
@@ -139,6 +132,16 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
           </div>
         </div>
       </section>
+
+      {/* THE OTHER FOUR: a photograph, a name and one reason to look */}
+      <nav className="v-wrap v-more" aria-label="Other services">
+        {SERVICES_V3.filter((s) => s.key !== v3.key).map((s) => (
+          <Link key={s.key} href={s.url} data-dl-event="cta_click" data-dl-location="service_rail">
+            <span className="m"><img {...rimg(slots[s.posterSlot], '(max-width: 760px) 44vw, 140px')} alt="" decoding="async" /></span>
+            <span className="tx"><b>{s.full}</b><span>{s.hook}</span></span>
+          </Link>
+        ))}
+      </nav>
 
       <BriefProvider>
         {/* WHAT DO YOU NEED: the examples of work double as the start of a brief */}

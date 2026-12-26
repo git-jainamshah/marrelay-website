@@ -339,7 +339,7 @@ export default function LeadForm({
             />
             <span>
               I consent to sharing my personal details and agree to the{' '}
-              <a href="/terms" target="_blank" style={{ textDecoration: 'underline' }}>Terms of Service</a> and{' '}
+              <a href="/terms" target="_blank" style={{ textDecoration: 'underline' }}>Terms &amp; Conditions</a> and{' '}
               <a href="/privacy" target="_blank" style={{ textDecoration: 'underline' }}>Privacy Policy</a>. <span className="req">*</span>
             </span>
           </label>

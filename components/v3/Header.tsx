@@ -79,7 +79,7 @@ const MOBILE = [
 ]
 
 /** Pages that open on a full-bleed dark hero, where the header starts transparent. */
-const hasDarkHero = (p: string) => p === '/' || p.startsWith('/services/') || p.startsWith('/projects/') || p.startsWith('/lp/')
+const hasDarkHero = (p: string) => p === '/' || p === '/contact' || p.startsWith('/services/') || p.startsWith('/projects/') || p.startsWith('/lp/')
 
 export default function Header() {
   const pathname = usePathname() || '/'

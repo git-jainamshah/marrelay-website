@@ -230,15 +230,40 @@ settings table (`instagram_token`). Setting a new value in Vercel replaces it.
 
 ## Cookie consent (replaces Cookiebot)
 
-- Code: `lib/consent.ts` (choice, cookie list), `components/consent/Consent.tsx`
+| Region | Who | Before a choice | Banner |
+|---|---|---|---|
+| `global` | US, Canada and the rest of the world | on | Opt out / OK / Settings |
+| `california` | California | on | Do Not Sell or Share / OK / Settings |
+| `quebec` | Quebec | off | Reject / Accept / Choose (French if the browser is) |
+| `gdpr` | EU, EEA, UK, Switzerland, or location unknown | off | Reject / Accept / Choose |
+
+- Code: `lib/consent-region.ts` (countries), `middleware.ts` (sets `mr_region`),
+  `lib/consent.ts` (rules, choice, cookie list), `components/consent/Consent.tsx`
   (banner), `analytics/storage.js` (our own analytics keys), `/cookies` (policy).
+- **Preview a region** anywhere except production: add `?consent_region=quebec`
+  (or `california`, `gdpr`, `global`) to any address; `&gpc=1` adds the privacy
+  signal. `?consent_region=auto` goes back to your real location.
+- Global Privacy Control turns marketing off in every region. Only a yes given
+  while the signal is on overrides it.
+- Switching something off reloads the page, because a script that has already
+  loaded cannot be unloaded. Switching on does not reload.
+- Tag Manager loads at once where cookies are on by default, at the yes elsewhere.
 - The text on `/cookies` is edited in Admin > Legal. The list of cookies is in
   `CONSENT_GROUPS`; update it whenever a new tag is added in Tag Manager.
-- Tag Manager itself only loads once a visitor allows analytics or marketing,
-  at that moment, so the landing page and its ad click are still measured.
 - Every tag in GTM-TSWKGPH9 already has "Require additional consent" set (checked
   2026-12-26). Set it on every new tag too: `ad_storage` for ads,
   `analytics_storage` for analytics. It is what separates the two switches.
+
+Data layer, for triggers and variables in Tag Manager:
+
+| Event | When | Fields |
+|---|---|---|
+| `consent_loaded` | every page, before Tag Manager | `consent_region`, `consent_model` (`opt_in`/`opt_out`), `consent_gpc`, `consent_decided`, `consent_analytics`, `consent_marketing`, `consent_groups` |
+| `consent_update` | each choice | the same choice fields plus `consent_source` (`accept`, `reject`, `settings`, `do_not_sell`, `notice`) |
+
+`consent_groups` uses OneTrust's codes, e.g. `,C0001,C0002,C0004,`: necessary,
+analytics, marketing. Google Consent Mode v2 gets the same state through
+`consent default` and `consent update`.
 
 Tag Manager change for leaving Cookiebot (one container for all environments):
 

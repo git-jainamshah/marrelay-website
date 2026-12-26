@@ -132,7 +132,7 @@ export const SEARCH_INDEX: SearchDoc[] = [
   },
   // Legal
   {
-    title: 'Terms of Service', url: '/terms', section: 'Legal',
+    title: 'Terms & Conditions', url: '/terms', section: 'Legal',
     description: 'The terms that apply to using this site and our services.',
     keywords: ['terms', 'terms of service', 'legal', 'conditions'],
   },

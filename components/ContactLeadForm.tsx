@@ -279,8 +279,7 @@ export default function ContactLeadForm() {
           </div>
         </div>
 
-        <div className="form-row">
-          <div className="field">
+        <div className="field">
             <label htmlFor="c-company">
               Company <span className="opt">(optional)</span>
             </label>
@@ -295,6 +294,8 @@ export default function ContactLeadForm() {
             />
           </div>
 
+        <details className="more">
+          <summary>Add company details <span className="opt">(optional)</span></summary>
           <div className="field">
             <label htmlFor="c-company-url">
               Company website <span className="opt">(optional)</span>
@@ -309,8 +310,6 @@ export default function ContactLeadForm() {
               onChange={(e) => setCompanyUrl(e.target.value)}
             />
           </div>
-        </div>
-
         <div className="form-row fluid">
           <div className="field">
             <label htmlFor="c-country">
@@ -366,6 +365,7 @@ export default function ContactLeadForm() {
             />
           </div>
         </div>
+        </details>
 
         <div className={`field${invalid.services ? ' invalid' : ''}`}>
           <label>
@@ -504,7 +504,7 @@ export default function ContactLeadForm() {
             />
             <span>
               I consent to sharing my personal details and agree to the{' '}
-              <a href="/terms" target="_blank" style={{ textDecoration: 'underline' }}>Terms of Service</a> and{' '}
+              <a href="/terms" target="_blank" style={{ textDecoration: 'underline' }}>Terms &amp; Conditions</a> and{' '}
               <a href="/privacy" target="_blank" style={{ textDecoration: 'underline' }}>Privacy Policy</a>. <span className="req">*</span>
             </span>
           </label>

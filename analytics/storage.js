@@ -1,7 +1,7 @@
 /**
  * Consent-aware storage for everything the site's own analytics remembers.
  *
- * Until a visitor allows analytics, values live in memory only: they last while
+ * While analytics is not allowed, values live in memory only: they last while
  * the tab is open and nothing is written to the device. On "yes" they are saved;
  * on "no" anything saved earlier is removed. Consent itself: lib/consent.ts.
  */
@@ -12,7 +12,7 @@ const OWN_SESSION = ['mk_session_touch', 'mk_session_id', 'mk_session_last_seen'
 const OWN_COOKIES = ['mk_sid', 'mk_first_touch', 'mk_session_touch', 'mk_cid', 'mk_last_sess', 'mk_sessions', 'mk_first_ts', 'mk_user_type', 'mk_uid']
 
 export function analyticsAllowed() {
-  return typeof document !== 'undefined' && /(?:^|; )mr_consent=1\.1/.test(document.cookie)
+  return typeof window !== 'undefined' && !!window.mrConsent?.analytics
 }
 
 function area(kind) {

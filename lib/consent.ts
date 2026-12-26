@@ -1,54 +1,83 @@
 /**
  * Cookie consent, Marrelay's own. Replaces Cookiebot.
  *
- * One cookie, `mr_consent` = "1.<analytics><marketing>" (1 = allowed), kept six
- * months. Raise CONSENT_VERSION to ask everyone again; the pattern in
- * analytics/storage.js and CONSENT_HEAD both read the same value.
+ * 1. middleware.ts sets `mr_region`: which rules apply, and the GPC signal.
+ * 2. CONSENT_HEAD, the first script in <head>, turns that plus any saved choice
+ *    into window.mrConsent. Everything else reads that one object: Google
+ *    Consent Mode, the Tag Manager loader, our own analytics and the banner.
+ * 3. saveConsent() records a choice and tells them all.
  *
- * Tag Manager is not loaded until something optional is allowed (SiteScripts
- * queues it in window.mrTags). Consent Mode v2 then tells it what: everything
- * starts denied in CONSENT_HEAD, the first script in <head>.
+ * The choice cookie: `mr_consent` = "2.<analytics><marketing>.<model><gpc>", e.g.
+ * "2.10.i0". model: i = asked first (opt-in rules), o = on until refused.
  */
 import { dropCookies, forgetAnalytics, saveMemory } from '@/analytics/storage'
+import { REGION_COOKIE, type ConsentRegion } from '@/lib/consent-region'
 
 export const CONSENT_COOKIE = 'mr_consent'
-export const CONSENT_VERSION = '1'
-export const CONSENT_MAX_AGE = 60 * 60 * 24 * 182
-/** Pattern source: the cookie allows analytics, marketing or both. */
-export const CONSENT_GIVEN = `/(?:^|; )${CONSENT_COOKIE}=${CONSENT_VERSION}\\.(1[01]|01)/`
+export const CONSENT_PATTERN = /^2\.[01]{2}\.[io][01]$/
+/** Six months where we ask first; a year where we may not ask again sooner (California). */
+export const consentMaxAge = (value: string) => 60 * 60 * 24 * (value[5] === 'o' ? 365 : 182)
+/** Script source: something optional is allowed, so Tag Manager may load. */
+export const CONSENT_GIVEN = '(w.mrConsent&&(w.mrConsent.analytics||w.mrConsent.marketing))'
+
 export type Consent = { analytics: boolean; marketing: boolean }
+export type ConsentState = Consent & {
+  region: ConsentRegion
+  /** true where the law wants a yes first: Quebec, EU, UK */
+  optIn: boolean
+  /** the browser sends Global Privacy Control */
+  gpc: boolean
+  /** the visitor has made a choice that still counts here */
+  decided: boolean
+}
+export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell' | 'notice'
 
-export const CONSENT_HEAD = `(function(w,d){w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};var m=d.cookie.match(/(?:^|; )${CONSENT_COOKIE}=${CONSENT_VERSION}\\.([01])([01])/),a=m&&m[1]==='1'?'granted':'denied',k=m&&m[2]==='1'?'granted':'denied';w.gtag('consent','default',{analytics_storage:a,ad_storage:k,ad_user_data:k,ad_personalization:k,personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({consent_manager:'marrelay',consent_analytics:a,consent_marketing:k})})(window,document);`
+/*
+ * Notes on the rules below:
+ * - "OK" on a notice is not the yes that Quebec and the EU ask for, so a choice made
+ *   under "on until refused" rules only counts there when it was a no.
+ * - GPC switches marketing off everywhere, also over an older yes. Only a yes given
+ *   while the signal was on (last digit 1) stands.
+ */
+export const CONSENT_HEAD = `(function(w,d,n){var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=r[2]==='1'||n.globalPrivacyControl===true,optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{analytics_storage:G(a),ad_storage:G(m),ad_user_data:G(m),ad_personalization:G(m),personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator);`
 
-export function readConsent(): Consent | null {
-  if (typeof document === 'undefined') return null
-  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=${CONSENT_VERSION}\\.([01])([01])`))
-  return m ? { analytics: m[1] === '1', marketing: m[2] === '1' } : null
+const STRICT: ConsentState = { region: 'gdpr', optIn: true, gpc: false, decided: false, analytics: false, marketing: false }
+
+/** What applies right now on this page. */
+export function getConsent(): ConsentState {
+  return (typeof window !== 'undefined' && (window as any).mrConsent) || STRICT
 }
 
 const word = (b: boolean) => (b ? 'granted' : 'denied')
 
-/** Tell Tag Manager. The event names match the ones Cookiebot used to send. */
-export function announceConsent(c: Consent) {
-  const w = window as any
-  w.dataLayer = w.dataLayer || []
-  const state = { consent_analytics: word(c.analytics), consent_marketing: word(c.marketing) }
-  w.dataLayer.push({ event: 'cookie_consent_update', ...state })
-  if (c.analytics) w.dataLayer.push({ event: 'cookie_consent_statistics' })
-  if (c.marketing) w.dataLayer.push({ event: 'cookie_consent_marketing' })
+/** Remove what is not allowed, including anything saved on an earlier visit. */
+export function clearRefused(c: Consent = getConsent()) {
+  if (!c.analytics) forgetAnalytics()
+  if (!c.marketing) dropCookies((n: string) => /^_gcl_|^_fbp$|^_fbc$|^__opp/.test(n))
 }
 
-export function saveConsent(c: Consent) {
-  const value = `${CONSENT_VERSION}.${c.analytics ? 1 : 0}${c.marketing ? 1 : 0}`
-  const secure = location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${secure}`
-  // Safari shortens cookies set by scripts to a week, so the server sets it again.
-  fetch('/api/public/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c), keepalive: true }).catch(() => {})
-
+/**
+ * Record a choice. Returns nothing; the page reloads when something that was
+ * already running is switched off, because a loaded script cannot be unloaded.
+ */
+export function saveConsent(c: Consent, source: ConsentSource) {
   const w = window as any
+  const before = getConsent()
+  const value = `2.${c.analytics ? 1 : 0}${c.marketing ? 1 : 0}.${before.optIn ? 'i' : 'o'}${before.gpc ? 1 : 0}`
+  const secure = location.protocol === 'https:' ? '; Secure' : ''
+  document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${consentMaxAge(value)}; SameSite=Lax${secure}`
+  // Safari shortens cookies set by scripts to a week, so the server sets it again.
+  fetch('/api/public/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value }), keepalive: true }).catch(() => {})
+  w.mrConsent = { ...before, ...c, decided: true }
+
   const state = {
     analytics_storage: word(c.analytics), ad_storage: word(c.marketing),
     ad_user_data: word(c.marketing), ad_personalization: word(c.marketing),
+  }
+  const details = {
+    consent_source: source, consent_decided: true,
+    consent_analytics: word(c.analytics), consent_marketing: word(c.marketing),
+    consent_groups: `,C0001,${c.analytics ? 'C0002,' : ''}${c.marketing ? 'C0004,' : ''}`,
   }
   if ((c.analytics || c.marketing) && w.mrTags?.length) {
     // Tag Manager has not loaded yet: start it with this choice already in place,
@@ -59,10 +88,15 @@ export function saveConsent(c: Consent) {
   } else {
     w.gtag?.('consent', 'update', state)
   }
+  w.dataLayer?.push({ event: 'consent_update', ...details })
   if (c.analytics) saveMemory()
-  else forgetAnalytics()
-  if (!c.marketing) dropCookies((n: string) => /^_gcl_|^_fbp$|^_fbc$|^__opp/.test(n))
-  announceConsent(c)
+  clearRefused(c)
+
+  if ((before.analytics && !c.analytics) || (before.marketing && !c.marketing)) {
+    // a moment for the update to reach the tags that are still running
+    setTimeout(() => location.reload(), 150)
+    return
+  }
   window.dispatchEvent(new CustomEvent('mr:consent', { detail: c }))
 }
 
@@ -76,7 +110,8 @@ export const CONSENT_GROUPS: {
   {
     key: 'necessary', name: 'Necessary', short: 'Remembers this choice and keeps the site working.',
     items: [
-      ['mr_consent', 'Marrelay', 'Remembers your cookie choice', '6 months'],
+      ['mr_consent', 'Marrelay', 'Remembers your cookie choice', '6 months, or 12 where cookies are on by default'],
+      ['mr_region', 'Marrelay', 'Which privacy rules apply where you are, and whether your browser asks not to be tracked', 'Until you close the browser'],
       ['marrelay_promo_seen', 'Marrelay', 'Stops an offer showing twice in one visit', 'Until you close the tab'],
       ['Currency choice', 'Marrelay', 'Remembers the currency you picked in an article', 'Until you clear it'],
     ],

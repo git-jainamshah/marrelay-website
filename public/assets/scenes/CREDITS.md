@@ -14,7 +14,6 @@ of every photo is known.
 | white-wall-sky.jpg | https://www.pexels.com/photo/10966471/ | see source page |
 | white-teal-sky.jpg | https://www.pexels.com/photo/5259713/ | see source page |
 | white-alley.jpg | https://www.pexels.com/photo/31740844/ | see source page |
-| desk-quiet.jpg | https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-laptop-and-candle-31145641/ | see source page |
 | sand-dusk.jpg | https://www.pexels.com/photo/desert-sand-dune-ripples-in-soft-light-36076391/ | see source page |
 | road-fields.jpg | https://www.pexels.com/photo/aerial-view-of-an-asphalt-road-among-green-fields-23857944/ | see source page |
 | house-field.jpg | https://www.pexels.com/photo/rustic-cabin-on-a-vast-green-meadow-under-blue-sky-33233436/ | Çiğdem Bilgin |
@@ -27,3 +26,5 @@ of every photo is known.
 | sea-pastel.jpg | https://www.pexels.com/photo/3540807/ | see source page |
 | tree-hill.jpg | https://www.pexels.com/photo/25338283/ | see source page |
 | stairs-wood.jpg | https://www.pexels.com/photo/6334866/ | see source page |
+| clouds-pink.mp4, clouds-pink.jpg | https://www.pexels.com/video/time-lapse-video-of-the-sky-6772133/ | Miguel Á. Padriñán (slowed, looped) |
+| desk-window.jpg | https://www.pexels.com/photo/minimalist-home-office-desk-setup-with-natural-light-37365487/ | see source page |

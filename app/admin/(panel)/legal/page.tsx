@@ -76,7 +76,7 @@ export default function LegalPage() {
         description="Edit the copy of the legal pages. Every save refreshes the “Last Updated” date on the live page and keeps the previous wording in History, so you can always go back." />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <Section kicker="/terms" title="Terms of Service" defaultOpen>
+        <Section kicker="/terms" title="Terms & Conditions" defaultOpen>
           <LegalEditor settingKey="legal_terms" title="Terms" pagePath="/terms" />
         </Section>
         <Section kicker="/privacy" title="Privacy Policy" defaultOpen={false}>

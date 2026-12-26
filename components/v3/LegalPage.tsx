@@ -31,7 +31,7 @@ export default function LegalPage({
       <section className="v-wrap v-top-sm">
         <nav className="v-legal-tabs" aria-label="Legal pages">
           <Link href="/privacy" className={active === 'privacy' ? 'on' : undefined}>Privacy Policy</Link>
-          <Link href="/terms" className={active === 'terms' ? 'on' : undefined}>Terms of Service</Link>
+          <Link href="/terms" className={active === 'terms' ? 'on' : undefined}>Terms &amp; Conditions</Link>
           <Link href="/cookies" className={active === 'cookies' ? 'on' : undefined}>Cookie Policy</Link>
         </nav>
         <div className="v-legal-title">
