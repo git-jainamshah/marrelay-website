@@ -71,7 +71,7 @@
   .v3 .d-only { display: none; }
   .v3 .v-hero h1 { font-size: clamp(34px, 11vw, 64px); }
   .v3 .v-hero .inner { padding-top: 140px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
-  .v3 .v-hero .ctas { width: 100%; }
+  .v3 .v-hero .ctas { width: 100%; justify-content: center; }
   .v3 .v-intro, .v3 .v-jr { grid-template-columns: minmax(0, 1fr); }
   .v3 .v-work-grid .m { aspect-ratio: 3 / 2; }
 
@@ -221,7 +221,7 @@
 
 .v3 .v-head .v-h2 > .it, .v3 .v-head .v-h2 > .hl { display: inline; }
 @media (max-width: 760px) {
-  .v3 .svc-hero .foot .ctas { width: 100%; }
+  .v3 .svc-hero .foot .ctas { width: 100%; justify-content: center; }
   /* worked examples: small photo beside the title, so three fit on one screen */
   .v3 .v-work-grid.light { gap: 0; border-top: 1px solid var(--v-ink); }
   .v3 .v-work-grid.light .v-mcard { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; gap: 0 18px; padding: 14px 0; border-bottom: 1px solid var(--v-line); }
