@@ -2,6 +2,7 @@ import HeroMotion from '@/components/v3/HeroMotion'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import ContactLeadForm from '@/components/ContactLeadForm'
+import SocialIcons, { hasMark } from '@/components/v3/SocialIcons'
 import SkyVideo from '@/components/v3/SkyVideo'
 import { getSlots } from '@/lib/media-slots-server'
 import { getCompany, getEnabledSocials } from '@/lib/site-config'
@@ -34,6 +35,7 @@ export default async function ContactPage() {
           <h1 data-reveal="focus">Tell us what you&apos;re building.</h1>
           <p data-reveal data-delay="1">We reply within one business day.</p>
           <a href={`mailto:${email}`} className="v-link" data-reveal data-delay="2">{email}</a>
+          <div data-reveal data-delay="3"><SocialIcons items={enabledSocials} /></div>
         </div>
         <div className="fm">
           <Suspense fallback={null}>
@@ -48,7 +50,7 @@ export default async function ContactPage() {
           <div className="info">
             <span>{where}</span>
             {company.phone && <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>{company.phone}</a>}
-            {enabledSocials.map((s) => (
+            {enabledSocials.filter((s) => !hasMark(s.platform)).map((s) => (
               <a key={s.platform} href={s.href} target="_blank" rel="noopener noreferrer"
                 data-social={s.platform.toLowerCase().replace(/[^a-z]/g, '')}>{s.platform} ↗</a>
             ))}

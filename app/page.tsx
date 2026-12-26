@@ -55,16 +55,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* STATEMENT */}
-      <section className="v-wrap v-sec">
-        <div className="v-intro">
-          <p data-reveal>
-            The person who answers your first email is the person who builds your project.
-          </p>
-          <div className="ph" data-reveal><img {...rimg(slots['home-intro-photo'], '(max-width: 760px) 100vw, 50vw')} alt="" loading="lazy" decoding="async" /></div>
-        </div>
-      </section>
-
       {/* SERVICES */}
       <section id="what" className="v-wrap v-sec">
         <div className="v-head" data-reveal>

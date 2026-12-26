@@ -1,8 +1,8 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useMemo, useState } from 'react'
-import { Plus, Trash2, ExternalLink, Eye } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ExternalLink, Eye } from 'lucide-react'
 import PageHeader from '@/components/admin/PageHeader'
 import SaveBar from '@/components/admin/SaveBar'
 import { HistoryButton } from '@/components/admin/HistoryDrawer'
@@ -11,7 +11,7 @@ import { loadSetting, saveSetting } from '@/lib/admin/client'
 import { MediaField } from '@/components/admin/MediaPicker'
 
 type Bar = { pill: string; text: string; ctaLabel: string; ctaHref: string; contactHref: string }
-type Announcement = { enabled?: boolean; default: Bar; overrides: (Bar & { path: string })[] }
+type Announcement = { enabled?: boolean; default: Bar; pages?: string[] }
 type Promo = {
   enabled: boolean; template: 'copy' | 'picture' | 'signup'
   title: string; body: string; imageUrl: string
@@ -19,7 +19,8 @@ type Promo = {
   delaySeconds: number; frequency: 'once-per-session' | 'every-visit'
 }
 
-const EMPTY_BAR: Bar & { path: string } = { path: '', pill: '', text: '', ctaLabel: '', ctaHref: '', contactHref: '' }
+/** Mirrors STRIP_PAGES in the site header. */
+const DEFAULT_PAGES = ['/', '/services', '/services/web-development']
 
 /* ---------- previews: same type, colours and spacing as the live components ---------- */
 
@@ -29,13 +30,12 @@ function renderBold(text: string) {
   )
 }
 
-function BarPreview({ bar, enabled, path }: { bar: Bar; enabled: boolean; path?: string }) {
+function BarPreview({ bar, enabled }: { bar: Bar; enabled: boolean }) {
   return (
     <div className={`ad-prev ad-prev-bar${enabled ? '' : ' off'}`} aria-label="Preview of the top bar">
-      <div className="ad-prev-chrome"><i /><i /><i /><span>{path ? `marrelay.com${path}` : 'marrelay.com'}</span></div>
+      <div className="ad-prev-chrome"><i /><i /><i /><span>marrelay.com</span></div>
       <div className="bar">
         <span className="l">
-          {bar.pill && <span className="pill">{bar.pill}</span>}
           <span>{renderBold(bar.text || 'Your message will appear here.')}</span>
         </span>
         {bar.ctaLabel && <span className="cta">{bar.ctaLabel} →</span>}
@@ -94,7 +94,6 @@ export default function AnnouncementsPage() {
   const [savedAnn, setSavedAnn] = useState('')
   const [savedPromo, setSavedPromo] = useState('')
   const [busy, setBusy] = useState(false)
-  const [previewPath, setPreviewPath] = useState<string>('')
 
   useEffect(() => {
     loadSetting<Announcement>('announcement').then((v) => { if (v) { setAnn(v); setSavedAnn(JSON.stringify(v)) } })
@@ -116,24 +115,15 @@ export default function AnnouncementsPage() {
     if (savedPromo) setPromo(JSON.parse(savedPromo))
   }
 
-  const previewBar = useMemo<Bar | null>(() => {
-    if (!ann) return null
-    return ann.overrides.find((o) => o.path && o.path === previewPath) || ann.default
-  }, [ann, previewPath])
-
   const input = 'ad-input'
   const barFields = (bar: Bar, set: (patch: Partial<Bar>) => void) => (
     <div className="ad-grid2">
-      <div><label className="ad-label">Small label (pill)</label>
-        <input className={input} value={bar.pill} placeholder="New" onChange={(e) => set({ pill: e.target.value })} /></div>
       <div><label className="ad-label">Button text</label>
         <input className={input} value={bar.ctaLabel} placeholder="See pricing" onChange={(e) => set({ ctaLabel: e.target.value })} /></div>
       <div className="span2"><label className="ad-label">Message · wrap words in **double asterisks** to make them bold</label>
         <input className={input} value={bar.text} onChange={(e) => set({ text: e.target.value })} /></div>
       <div><label className="ad-label">Button link</label>
         <input className={`${input} mono`} value={bar.ctaHref} placeholder="/pricing" onChange={(e) => set({ ctaHref: e.target.value })} /></div>
-      <div><label className="ad-label">Contact link</label>
-        <input className={`${input} mono`} value={bar.contactHref} placeholder="/contact" onChange={(e) => set({ contactHref: e.target.value })} /></div>
     </div>
   )
 
@@ -142,7 +132,7 @@ export default function AnnouncementsPage() {
       <PageHeader
         kicker="Site Content"
         title="Announcements & Pop-up"
-        description="Two ways to put a message in front of visitors: the thin bar at the very top of every page, and the pop-up that appears a few seconds after a page opens. Both switch on and off here. What you see in the previews is what visitors see."
+        description="Two ways to put a message in front of visitors: the thin line at the very top of the pages you choose, and the pop-up that appears a few seconds after a page opens. Both switch on and off here. What you see in the previews is what visitors see."
         actions={<a href="/" target="_blank" className="ad-btn-ghost sm"><ExternalLink size={14} /> Open site</a>}
       />
 
@@ -152,7 +142,7 @@ export default function AnnouncementsPage() {
           <header className="ad-block-head">
             <div>
               <h2>Top announcement bar</h2>
-              <p>The thin black strip above the menu. Good for an offer, a launch, or a short notice.</p>
+              <p>The single line above the menu. Good for an offer, a launch, or a short notice.</p>
             </div>
             <div className="ad-block-tools">
               <HistoryButton settingKey="announcement" onRestored={(v) => { setAnn(v); setSavedAnn(JSON.stringify(v)) }} />
@@ -169,43 +159,23 @@ export default function AnnouncementsPage() {
           <div className="ad-split">
             <div className="ad-split-form">
               <div className="ad-card">
-                <div className="ad-kicker" style={{ marginBottom: 12 }}>Default · every page</div>
+                <div className="ad-kicker" style={{ marginBottom: 12 }}>The message</div>
                 {barFields(ann.default, (p) => setAnn({ ...ann, default: { ...ann.default, ...p } }))}
               </div>
 
-              {ann.overrides.map((o, i) => (
-                <div key={i} className="ad-card">
-                  <div className="ad-row-between" style={{ marginBottom: 12 }}>
-                    <div className="ad-kicker">Different message on one page</div>
-                    <button className="ad-icon-btn danger" title="Remove this page's message"
-                      onClick={() => setAnn({ ...ann, overrides: ann.overrides.filter((_, j) => j !== i) })}><Trash2 size={14} /></button>
-                  </div>
-                  <div style={{ marginBottom: 12 }}>
-                    <label className="ad-label">Page address (for example /services/social)</label>
-                    <input className={`${input} mono`} value={o.path} placeholder="/pricing"
-                      onChange={(e) => setAnn({ ...ann, overrides: ann.overrides.map((x, j) => (j === i ? { ...x, path: e.target.value } : x)) })} />
-                  </div>
-                  {barFields(o, (p) => setAnn({ ...ann, overrides: ann.overrides.map((x, j) => (j === i ? { ...x, ...p } : x)) }))}
-                </div>
-              ))}
-
-              <button className="ad-btn-ghost sm" onClick={() => setAnn({ ...ann, overrides: [...ann.overrides, { ...EMPTY_BAR }] })}>
-                <Plus size={14} /> Show a different message on one page
-              </button>
+              <div className="ad-card">
+                <label className="ad-label" htmlFor="ann-pages">Show it on these pages, one address per line (the home page is /)</label>
+                <textarea id="ann-pages" rows={4} className={`${input} mono`} value={(ann.pages ?? DEFAULT_PAGES).join('\n')}
+                  onChange={(e) => setAnn({ ...ann, pages: e.target.value.split('\n').map((x) => x.trim()) })} />
+              </div>
             </div>
 
             <aside className="ad-split-preview">
               <div className="ad-prev-head">
                 <span><Eye size={14} /> Live preview</span>
-                {ann.overrides.some((o) => o.path) && (
-                  <select className="ad-select-sm" value={previewPath} onChange={(e) => setPreviewPath(e.target.value)} aria-label="Preview which page">
-                    <option value="">Default (most pages)</option>
-                    {ann.overrides.filter((o) => o.path).map((o) => <option key={o.path} value={o.path}>{o.path}</option>)}
-                  </select>
-                )}
               </div>
-              {previewBar && <BarPreview bar={previewBar} enabled={ann.enabled !== false} path={previewPath} />}
-              <p className="ad-prev-note">Updates as you type. On phones the button is hidden and only the message shows.</p>
+              <BarPreview bar={ann.default} enabled={ann.enabled !== false} />
+              <p className="ad-prev-note">Updates as you type. On phones only the bold words show, and the whole line is the link.</p>
             </aside>
           </div>
         </section>

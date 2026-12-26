@@ -26,7 +26,6 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'home-minicta-image', page: 'Home page', pageUrl: '/', section: 'Lead form section - photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
   { key: 'home-sky-video', page: 'Home page', pageUrl: '/', section: 'Moving clouds behind the headline', kind: 'video', defaultPath: '/assets/scenes/hills-hd.mp4' },
   { key: 'home-sky-photo', page: 'Home page', pageUrl: '/', section: 'Still shown before the clouds play', kind: 'photo', defaultPath: '/assets/scenes/hills-hd.jpg' },
-  { key: 'home-intro-photo', page: 'Home page', pageUrl: '/', section: 'Statement photo', kind: 'photo', defaultPath: '/assets/scenes/pink-wall-curve.jpg' },
   { key: 'home-sprint-video', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background video', kind: 'video', defaultPath: '/assets/scenes/oia-hd.mp4' },
   { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint still shown before the video plays', kind: 'photo', defaultPath: '/assets/scenes/oia-hd.jpg' },
   // ---- Campaign landing pages ----

@@ -7,7 +7,7 @@
 .v3 .v-hero .v-link, .v3 .v-sprint .v-link { color: var(--v-bg); }
 
 .v3 .v-h2 > .v-nb { display: inline; white-space: nowrap; }
-.v3 .v-hero .foot p, .v3 .v-intro p, .v3 .v-sprint p, .v3 .v-start p { text-wrap: pretty; }
+.v3 .v-hero .foot p, .v3 .v-sprint p, .v3 .v-start p { text-wrap: pretty; }
 
 /* hero */
 .v3 .v-phero.v-hero { min-height: 90vh; min-height: 90svh; }
@@ -26,10 +26,6 @@
 .v3 .v-head { margin-bottom: clamp(24px, 3vw, 40px); gap: 12px 48px; }
 
 /* statement + photograph */
-.v3 .v-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); align-items: center; }
-.v3 .v-intro p { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.14; letter-spacing: -.035em; }
-.v3 .v-intro .ph { aspect-ratio: 4 / 3; overflow: hidden; background: var(--v-line); }
-.v3 .v-intro .ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 
 
 /* worked examples, journal: one card style */
@@ -71,13 +67,11 @@
   .v3 .v-hero h1 { font-size: clamp(34px, 11vw, 64px); }
   .v3 .v-hero .inner { padding-top: 140px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .v3 .v-hero .ctas { width: 100%; justify-content: center; }
-  .v3 .v-intro, .v3 .v-jr { grid-template-columns: minmax(0, 1fr); }
+  .v3 .v-jr { grid-template-columns: minmax(0, 1fr); }
   .v3 .v-work-grid .m { aspect-ratio: 3 / 2; }
 
   /* announcement: one quiet line */
-  .v3 .v-ann-row { flex-wrap: nowrap; font-size: 12px; }
-  .v3 .v-ann-row > span { min-width: 0; }
-  .v3 .v-ann-row > a { display: none; }
+  .v3 .v-ann-row { gap: 6px; }
   .v3 .v-ann-row .v-ann-short { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* floating call button: clear of the screen's rounded corners and the browser bar */
@@ -214,7 +208,7 @@
   .v3 .svc-hero > img { animation: vSettle 3.2s var(--v-ease) both; }
   @supports (animation-timeline: view()) {
     @keyframes vDrift { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.14) translateY(4%); } }
-    .v3 .v-intro .ph img, .v3 .v-duo .ph img { animation: vDrift linear both; animation-timeline: view(); }
+    .v3 .v-duo .ph img { animation: vDrift linear both; animation-timeline: view(); }
   }
 }
 
@@ -410,9 +404,9 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .v-ct .after { padding-top: clamp(32px, 4vw, 56px); }
 .v3 .v-ct .after h2 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -.035em; }
 .v3 .v-ct ol { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--v-ink); }
-.v3 .v-ct li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--v-line); font-size: 15px; line-height: 1.5; }
-.v3 .v-ct li b { font-weight: 500; font-size: 17px; letter-spacing: -.02em; }
-.v3 .v-ct li span { color: var(--v-mut); }
+.v3 .v-ct ol li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--v-line); font-size: 15px; line-height: 1.5; }
+.v3 .v-ct ol li b { font-weight: 500; font-size: 17px; letter-spacing: -.02em; }
+.v3 .v-ct ol li span { color: var(--v-mut); }
 .v3 .v-ct .info { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: 15px; }
 .v3 .v-ct .info span { color: var(--v-mut); }
 .v3 .lead-form details.more { margin-bottom: 26px; border-bottom: 1px solid var(--v-line); }
@@ -907,3 +901,9 @@ html:has(.v-apply[open]) { overflow: hidden; }
 .v3 .v-wif .form-row { grid-template-rows: auto auto auto; }
 .v3 .v-wif .form-row > .field { grid-row: span 3; }
 .v3 .v-wif .form-row > .field > .err { margin-top: 6px; }
+
+/* contact: social profiles under the email */
+.v3 .v-marks { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.v3 .v-marks a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background .25s, color .25s; }
+@media (hover: hover) { .v3 .v-marks a:hover { background: #fff; color: var(--v-ink); } }
+@media (max-width: 860px) { .v3 .v-ct:not(.v-lp) { --sky: 500px; } }

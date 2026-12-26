@@ -8,11 +8,11 @@ import SiteSearch from '@/components/SiteSearch'
 
 /* ------------------------------------------------------------------
    Announcement bar. Copy is admin-managed (Admin → Announcements):
-   a default plus per-path overrides, **bold** segments rendered as <b>.
-   The per-page copy below is only the fallback when the DB is unreachable.
+   one message, on the pages listed there, **bold** segments rendered as <b>.
+   The copy below is only the fallback when the DB is unreachable.
    ------------------------------------------------------------------ */
 type BarCfg = { pill: string; text: string; ctaLabel: string; ctaHref: string; contactHref: string }
-type AnnouncementCfg = { enabled?: boolean; default: BarCfg; overrides: (BarCfg & { path: string })[] }
+type AnnouncementCfg = { enabled?: boolean; default: BarCfg; pages?: string[] }
 
 /** The **bold** phrase of an announcement, capitalised; the whole text if it has none. */
 function annShort(text: string) {
@@ -28,14 +28,8 @@ const FALLBACK_DEFAULT: BarCfg = {
   ctaHref: '/pricing',
   contactHref: '/contact',
 }
-const FALLBACK_BY_PATH: Record<string, BarCfg> = {
-  '/services/web-development': { pill: 'Web', text: 'Most launch sites go live in **4–6 weeks**. Landing-page sprints in 14 days.', ctaLabel: 'Start yours', ctaHref: '/contact?service=web', contactHref: '/contact?service=web' },
-  '/services/data-analytics': { pill: 'Data', text: 'Most teams get a **clean dashboard + weekly report** within two weeks of kickoff.', ctaLabel: 'Get set up', ctaHref: '/contact?service=data', contactHref: '/contact?service=data' },
-  '/services/social': { pill: 'Social', text: 'We become your **in-house content team**, strategy, posts, replies, and creator deals.', ctaLabel: "Let's talk", ctaHref: '/contact?service=social', contactHref: '/contact?service=social' },
-  '/services/seo-ads': { pill: 'SEO & Ads', text: 'We move your **cost-per-acquisition down**, week by week, with receipts.', ctaLabel: 'Get a plan', ctaHref: '/contact?service=seo', contactHref: '/contact?service=seo' },
-  '/services/engineering': { pill: 'Engineering', text: 'The side of the studio we built **first**, 4 years of CAD, drafting & 3D modelling.', ctaLabel: 'Send a brief', ctaHref: '/contact?service=engineering', contactHref: '/contact?service=engineering' },
-  '/contact': { pill: 'Open', text: 'Currently taking on **new projects** - we keep slots limited to stay hands-on.', ctaLabel: 'Grab a slot', ctaHref: '/contact#form', contactHref: '/contact#form' },
-}
+/** Where the strip shows unless the admin says otherwise: only pages the offer belongs on. */
+export const STRIP_PAGES = ['/', '/services', '/services/web-development']
 
 const renderBold = (s: string) =>
   s.split('**').map((part, i) => (i % 2 === 1 ? <b key={i}>{part}</b> : <span key={i}>{part}</span>))
@@ -127,10 +121,8 @@ export default function Header() {
     return () => document.body.classList.remove('m-open')
   }, [menu])
 
-  const managed = announcement
-    ? announcement.overrides?.find((o) => o.path === pathname) || announcement.default
-    : null
-  const bar = managed || FALLBACK_BY_PATH[pathname] || FALLBACK_DEFAULT
+  const bar = announcement?.default || FALLBACK_DEFAULT
+  const showBar = announcement?.enabled !== false && (announcement?.pages ?? STRIP_PAGES).includes(pathname)
 
   const brandName = company?.name || 'Marrelay'
   const logo = company?.logoIcon || '/assets/marrelay-mark.png'
@@ -145,17 +137,14 @@ export default function Header() {
 
   return (
     <header className={`v-hdr ${tone}${scrolled ? ' scrolled' : ''}`} onMouseLeave={() => setDrop(null)}>
-      {announcement?.enabled !== false && (
+      {showBar && (
         <div className="v-ann">
-          <div className="v-wrap v-ann-row">
-            <span>
-              {bar.pill && <span className="v-pill">{bar.pill}</span>}
-              <span className="d-only">{renderBold(bar.text)}</span>
-              {/* phones: one line. The **bold** phrase, or the button text on service pages, where the phrase means little alone */}
-              <Link href={bar.ctaHref || '/pricing'} className="m-only v-ann-short">{pathname.startsWith('/services/') && bar.ctaLabel ? bar.ctaLabel : annShort(bar.text)} <span aria-hidden="true">→</span></Link>
-            </span>
-            {bar.ctaLabel && <Link href={bar.ctaHref || '/pricing'}>{bar.ctaLabel} →</Link>}
-          </div>
+          <Link href={bar.ctaHref || '/pricing'} className="v-wrap v-ann-row">
+            <span className="d-only">{renderBold(bar.text)}</span>
+            {/* phones: one line, the **bold** phrase alone */}
+            <span className="m-only v-ann-short">{annShort(bar.text)}</span>
+            {bar.ctaLabel && <span className="go"><span className="d-only">{bar.ctaLabel} </span><span aria-hidden="true">→</span></span>}
+          </Link>
         </div>
       )}
 
