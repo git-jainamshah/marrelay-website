@@ -24,7 +24,7 @@ function splitSections(html: string) {
 
 export default function LegalPage({
   title, active, intro, doc, children,
-}: { title: string; active: 'privacy' | 'terms' | 'cookies'; intro: string; doc: Doc; children?: React.ReactNode }) {
+}: { title: string; active?: 'privacy' | 'terms' | 'cookies'; intro: string; doc: Doc; children?: React.ReactNode }) {
   const { intro: introHtml, sections } = splitSections(doc.html)
   return (
     <>
@@ -69,6 +69,7 @@ export default function LegalPage({
             <span>
               <b>Questions about this page?</b>
               <span>Write to us and we will reply within one business day.</span>
+              {active === 'privacy' && <span><Link href="/data-deletion" style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}>How to have your data deleted</Link></span>}
             </span>
             <a href="mailto:hello@marrelay.com" className="btn btn-dark">hello@marrelay.com</a>
           </div>

@@ -225,6 +225,9 @@ and link to the profile. Adding the token is the only step: no code change.
 3. In Vercel > Settings > Environment Variables add it as
    `INSTAGRAM_ACCESS_TOKEN` (mark it Sensitive), then redeploy.
 
+If Meta asks for a data deletion address: choose "Data deletion instructions URL"
+and give `https://www.marrelay.com/data-deletion`.
+
 Tokens last 60 days. The site renews its own weekly and keeps the newest in the
 settings table (`instagram_token`). Setting a new value in Vercel replaces it.
 
