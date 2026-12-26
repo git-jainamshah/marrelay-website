@@ -231,6 +231,10 @@ and link to the profile. Adding the token is the only step: no code change.
 If Meta asks for a data deletion address: choose "Data deletion instructions URL"
 and give `https://www.marrelay.com/data-deletion`.
 
+Visitors never call Instagram: the server asks about twice an hour and shares the
+answer. If Instagram fails, the last good posts (`instagram_last` in the settings
+table) stay up until their file addresses expire.
+
 Unified login tokens expire only if the configuration says so; if one stops
 working, generate a new one. Older "Instagram login" tokens (starting `IG`) last
 60 days: the site renews those weekly and keeps the newest in the settings table
