@@ -26,10 +26,10 @@ export default function PitchesPage() {
           <span className="dot" />{toast}
         </div>
       )}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Pitches</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
+          <p className="ad-page-desc">
             Leads we created by pitching client work - cold outreach, proposals, events.
             Track every pitch from new to qualified, won, or lost, all in one place.
           </p>
@@ -49,7 +49,7 @@ export default function PitchesPage() {
       {tab === 'manage' ? (
         <LeadKindTable kind="pitch" reloadKey={reloadKey} />
       ) : (
-        <div className="ad-card" style={{ padding: 22 }}>
+        <div className="ad-card" style={{ }}>
           <OfflineLeadForm
             kind="pitch"
             onAdded={(name) => {

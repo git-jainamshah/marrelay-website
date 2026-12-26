@@ -47,10 +47,10 @@ export default function LeadKindTable({ kind, reloadKey = 0 }: { kind: 'offline'
     <div>
       {/* Status summary */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        <button className={statusFilter === '' ? 'ad-btn' : 'ad-btn-ghost'} style={{ padding: '6px 12px', fontSize: 12.5 }}
+        <button className={statusFilter === '' ? 'ad-btn' : 'ad-btn-ghost'} style={{ padding: '6px 12px', fontSize: 13 }}
           onClick={() => setStatusFilter('')}>All ({leads.length === 0 && loading ? '…' : Object.values(counts).reduce((a, b) => a + b, 0)})</button>
         {STATUSES.map((s) => (
-          <button key={s} className={statusFilter === s ? 'ad-btn' : 'ad-btn-ghost'} style={{ padding: '6px 12px', fontSize: 12.5 }}
+          <button key={s} className={statusFilter === s ? 'ad-btn' : 'ad-btn-ghost'} style={{ padding: '6px 12px', fontSize: 13 }}
             onClick={() => setStatusFilter(statusFilter === s ? '' : s)}>
             {STATUS_LABELS[s]} ({counts[s] ?? 0})
           </button>
@@ -76,16 +76,16 @@ export default function LeadKindTable({ kind, reloadKey = 0 }: { kind: 'offline'
                 <tr key={l.id} className="clickable" onClick={() => setSelected(l)}>
                   <SelectRowCell show={canEdit} id={l.id} selected={sel.selected} toggle={sel.toggle} />
                   <td>
-                    <div style={{ fontWeight: 600 }}>{l.name || '-'}</div>
-                    <div className="ad-soft" style={{ fontSize: 12 }}>{l.public_id || `#${l.id}`}{l.company ? ` · ${l.company}` : ''}{l.email ? ` · ${l.email}` : ''}</div>
+                    <div style={{ fontWeight: 500 }}>{l.name || '-'}</div>
+                    <div className="ad-soft" style={{ fontSize: 13 }}>{l.public_id || `#${l.id}`}{l.company ? ` · ${l.company}` : ''}{l.email ? ` · ${l.email}` : ''}</div>
                   </td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{l.contact_method || '-'}</td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{serviceNames(ex.services) || '-'}</td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{ex.budget || '-'}</td>
-                  <td style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{l.contact_method || '-'}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{serviceNames(ex.services) || '-'}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{ex.budget || '-'}</td>
+                  <td style={{ fontSize: 13, whiteSpace: 'nowrap' }}>
                     {l.owner_name || <span className="ad-soft">Unassigned</span>}
                   </td>
-                  <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
+                  <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     {canEdit ? (
                       <select value={l.status} onChange={(e) => setStatus(l.id, e.target.value)}

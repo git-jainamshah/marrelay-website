@@ -119,7 +119,7 @@ export function LeadDrawer({ lead, onClose, onSaved, canEdit = true }: { lead: L
   }
 
   const Row = ({ k, v }: { k: string; v: React.ReactNode }) => (
-    <div style={{ display: 'flex', gap: 10, fontSize: 13 }}>
+    <div style={{ display: 'flex', gap: 10, fontSize: 13.5 }}>
       <span className="ad-soft" style={{ width: 118, flexShrink: 0 }}>{k}</span>
       <span style={{ minWidth: 0, wordBreak: 'break-word' }}>{v || '-'}</span>
     </div>
@@ -138,7 +138,7 @@ export function LeadDrawer({ lead, onClose, onSaved, canEdit = true }: { lead: L
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
             <div>
               <h2 style={{ margin: 0 }}>{lead.name || lead.email}</h2>
-              <span className="ad-soft" style={{ fontSize: 12 }}>Lead ID: {lead.public_id || `#${lead.id}`}</span>
+              <span className="ad-soft" style={{ fontSize: 13 }}>Lead ID: {lead.public_id || `#${lead.id}`}</span>
             </div>
             <button onClick={tryClose} className="ad-icon-btn" aria-label="Close"><X size={16} /></button>
           </div>
@@ -218,8 +218,8 @@ export function LeadDrawer({ lead, onClose, onSaved, canEdit = true }: { lead: L
             {lead.contact_method && <Row k="Contact method" v={lead.contact_method} />}
             {lead.added_by && <Row k="Added by" v={lead.added_by} />}
           </div>
-          <p style={{ fontSize: 13.5, whiteSpace: 'pre-wrap', background: '#fff', border: '1px solid var(--rule)', padding: 12, margin: 0 }}>{lead.message || '-'}</p>
-          <p className="ad-soft" style={{ fontSize: 11.5, margin: '6px 0 0' }}>
+          <p style={{ fontSize: 14, whiteSpace: 'pre-wrap', background: '#fff', border: '1px solid var(--rule)', padding: 12, margin: 0 }}>{lead.message || '-'}</p>
+          <p className="ad-soft" style={{ fontSize: 12.5, margin: '6px 0 0' }}>
             Their original message and the acquisition data below are kept as sent, so the record stays true. Use the activity thread for updates.
           </p>
 
@@ -366,15 +366,15 @@ export function BulkDeleteBar({
 
   return (
     <>
-      <div className="ad-card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 18px', marginTop: 12, flexWrap: 'wrap' }}>
-        <b style={{ fontSize: 13.5 }}>{selected.size} selected</b>
+      <div className="ad-card" style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 12, flexWrap: 'wrap' }}>
+        <b style={{ fontSize: 14 }}>{selected.size} selected</b>
         {selected.size < visibleIds.length && (
-          <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => selectAll(visibleIds)}>
+          <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 13 }} onClick={() => selectAll(visibleIds)}>
             <CheckSquare size={13} /> Select all {visibleIds.length} in this view
           </button>
         )}
-        <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={clear}>Clear selection</button>
-        <button className="ad-btn-danger" style={{ padding: '8px 16px', fontSize: 12.5, marginLeft: 'auto' }} onClick={() => setConfirming(true)}>
+        <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 13 }} onClick={clear}>Clear selection</button>
+        <button className="ad-btn-danger" style={{ padding: '8px 16px', fontSize: 13, marginLeft: 'auto' }} onClick={() => setConfirming(true)}>
           <Trash2 size={13} style={{ marginRight: 6, verticalAlign: -2 }} />Delete selected
         </button>
       </div>
@@ -383,7 +383,7 @@ export function BulkDeleteBar({
         <div className="ad-overlay" onClick={() => !busy && setConfirming(false)}>
           <div className="ad-modal" onClick={(e) => e.stopPropagation()}>
             <h3>Delete {selected.size} record{selected.size === 1 ? '' : 's'}?</h3>
-            <p className="ad-mut" style={{ fontSize: 13.5, margin: '8px 0 18px' }}>
+            <p className="ad-mut" style={{ fontSize: 14, margin: '8px 0 18px' }}>
               They will move to Deleted leads, where you can recover them for 60 days.
               After that they are removed permanently.
             </p>

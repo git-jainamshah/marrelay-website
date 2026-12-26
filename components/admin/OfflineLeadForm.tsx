@@ -14,7 +14,7 @@ const Field = ({ label, children, hint }: { label: string; children: React.React
   <div>
     <label className="ad-label">{label}</label>
     {children}
-    {hint && <p className="ad-soft" style={{ fontSize: 11.5, margin: '4px 0 0' }}>{hint}</p>}
+    {hint && <p className="ad-soft" style={{ fontSize: 12.5, margin: '4px 0 0' }}>{hint}</p>}
   </div>
 )
 
@@ -132,7 +132,7 @@ export default function OfflineLeadForm({ kind, onAdded }: { kind: 'offline' | '
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {Object.entries(SERVICE_LABELS).map(([key, label]) => (
             <button key={key} type="button" className={services.includes(key) ? 'ad-btn' : 'ad-btn-ghost'}
-              style={{ padding: '7px 13px', fontSize: 12.5 }}
+              style={{ padding: '7px 13px', fontSize: 13 }}
               onClick={() => setServices((s) => s.includes(key) ? s.filter((x) => x !== key) : [...s, key])}>
               {label}
             </button>

@@ -50,7 +50,7 @@ export default function FormFunnelPage() {
             {s.forms.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
           </select>
         )}
-        {s && <span className="ad-soft" style={{ fontSize: 12 }}>{s.formLabel}</span>}
+        {s && <span className="ad-soft" style={{ fontSize: 13 }}>{s.formLabel}</span>}
       </div>
 
       {empty && (
@@ -92,7 +92,7 @@ export default function FormFunnelPage() {
           ) : (
             <>
               <Breakdown data={s.errorsByField} top={6} />
-              <p className="ad-soft" style={{ fontSize: 12, marginTop: 10, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+              <p className="ad-soft" style={{ fontSize: 13, marginTop: 10, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
                 <AlertTriangle size={14} style={{ marginTop: 1, flexShrink: 0 }} />
                 A field high on this list is worth rewording, or making optional, before anything else.
               </p>
@@ -109,12 +109,12 @@ export default function FormFunnelPage() {
             <div><dt>Pressed send, then converted</dt><dd>{k ? `${k.submitSuccessRate}%` : '–'}</dd></div>
             <div><dt>Saw it, then converted</dt><dd>{k ? `${k.overallRate}%` : '–'}</dd></div>
           </dl>
-          <p className="ad-soft" style={{ fontSize: 12, marginTop: 10, lineHeight: 1.55 }}>
+          <p className="ad-soft" style={{ fontSize: 13, marginTop: 10, lineHeight: 1.55 }}>
             If &ldquo;pressed send, then converted&rdquo; is below 100%, some submissions are failing after the button, which is a bug rather than friction.
           </p>
         </Panel>
         <Panel title="How this is counted">
-          <p className="ad-soft" style={{ fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
+          <p className="ad-soft" style={{ fontSize: 13, lineHeight: 1.6, margin: 0 }}>
             Counted per visit, first-party, with no cookies and no field contents: only that a field was filled, never what was typed.
             Optional fields are shown in grey and never counted as drop-off. A visit that fills a field, leaves, and comes back the next day counts twice, once per visit.
           </p>

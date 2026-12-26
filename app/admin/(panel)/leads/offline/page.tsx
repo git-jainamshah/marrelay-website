@@ -33,10 +33,10 @@ export default function OfflineLeadsPage() {
 
   return (
     <div style={{ maxWidth: 1040 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Offline leads</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
+          <p className="ad-page-desc">
             Leads that reached us by phone, email, walk-in, or events. Track each one&apos;s
             status here; they also join the main pipeline and dashboard.
           </p>
@@ -59,16 +59,16 @@ export default function OfflineLeadsPage() {
       {tab === 'manage' && <LeadKindTable kind="offline" reloadKey={reloadKey} />}
 
       {tab === 'single' && (
-        <div className="ad-card" style={{ padding: 22 }}>
+        <div className="ad-card" style={{ }}>
           <OfflineLeadForm kind="offline" onAdded={bump} />
         </div>
       )}
 
       {tab === 'batch' && (
-        <div className="ad-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="ad-card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <div className="ad-kicker" style={{ marginBottom: 8 }}>Before you upload</div>
-            <p className="ad-mut" style={{ fontSize: 13.5, margin: 0, maxWidth: 620 }}>
+            <p className="ad-mut" style={{ fontSize: 14, margin: 0, maxWidth: 620 }}>
               Fill your data into the framework format below. Values are cleaned automatically
               (spaces trimmed, emails lowercased, casing fixed), invalid rows are skipped and
               reported, and the CSV itself is parsed in memory only - it is never stored on the system.
@@ -86,7 +86,7 @@ export default function OfflineLeadsPage() {
             <label className="ad-label">CSV File</label>
             <input ref={fileRef} type="file" accept=".csv,text/csv" className="ad-input" disabled={busy}
               onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
-            {busy && <p className="ad-mut" style={{ fontSize: 13, marginTop: 8 }}>Importing…</p>}
+            {busy && <p className="ad-mut" style={{ fontSize: 13.5, marginTop: 8 }}>Importing…</p>}
           </div>
 
           {err && <div className="ad-alert err">{err}</div>}
@@ -96,7 +96,7 @@ export default function OfflineLeadsPage() {
               {result.skipped.length > 0 && (
                 <>
                   {' '}{result.skipped.length} row{result.skipped.length === 1 ? '' : 's'} skipped:
-                  <ul style={{ margin: '8px 0 0 18px', fontSize: 12.5 }}>
+                  <ul style={{ margin: '8px 0 0 18px', fontSize: 13 }}>
                     {result.skipped.slice(0, 10).map((s) => <li key={s.row}>Row {s.row}: {s.reason}</li>)}
                     {result.skipped.length > 10 && <li>…and {result.skipped.length - 10} more</li>}
                   </ul>

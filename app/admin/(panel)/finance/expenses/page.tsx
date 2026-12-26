@@ -70,13 +70,14 @@ export default function ExpensesPage() {
 
   return (
     <div className="max-w-6xl">
+      <div className="ad-page-head"><div className="ad-page-head-main">
       <h1>Expenses</h1>
-      <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Recurring subscriptions and one-off company expenses in one place. Amounts convert to CAD for totals.</p>
+      <p className="ad-page-desc">Recurring subscriptions and one-off company expenses in one place. Amounts convert to CAD for totals.</p>
+      </div></div>
 
-      <div style={{ display: 'flex', gap: 8, marginTop: 16, borderBottom: '1px solid var(--rule)' }}>
+      <div className="ad-chips">
         {([['list', 'All Expenses'], ['recurring', 'Add Recurring'], ['oneoff', 'Add One-off']] as [Tab, string][]).map(([t, l]) => (
-          <button key={t} onClick={() => setTab(t)}
-            style={{ padding: '8px 14px', border: 0, background: 'none', cursor: 'pointer', fontWeight: tab === t ? 700 : 400, color: tab === t ? 'var(--ink)' : 'var(--ink-mut)', borderBottom: tab === t ? '2px solid var(--brand)' : '2px solid transparent' }}>{l}</button>
+          <button key={t} type="button" className={tab === t ? 'on' : ''} aria-pressed={tab === t} onClick={() => setTab(t)}>{l}</button>
         ))}
       </div>
 
@@ -88,7 +89,7 @@ export default function ExpensesPage() {
       {tab === 'list' && (
         <>
           {/* filters */}
-          <div className="ad-card" style={{ marginTop: 16, padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
+          <div className="ad-card" style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
             <input className="ad-input" placeholder="Search vendor, tool, id…" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} />
             <select className="ad-input" value={filters.kind} onChange={(e) => setFilters({ ...filters, kind: e.target.value })}><option value="all">All types</option><option value="recurring">Recurring</option><option value="one_off">One-off</option></select>
             <select className="ad-input" value={filters.currency} onChange={(e) => setFilters({ ...filters, currency: e.target.value })}><option value="all">All currencies</option>{CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}</select>
@@ -118,22 +119,22 @@ export default function ExpensesPage() {
                   return (
                     <tr key={e.id}>
                       <td>
-                        <div style={{ fontWeight: 600 }}>{e.marketing_platform || e.tool_name || e.vendor || e.description || '-'}</div>
-                        <div className="ad-soft" style={{ fontSize: 12 }}>{e.expense_id}{e.category ? ` · ${e.category}` : ''}{e.marketing_type ? ` · ${e.marketing_type}` : ''}{e.marketing_platform && (e.tool_name || e.vendor) ? ` · ${e.vendor || e.tool_name}` : ''}</div>
+                        <div style={{ fontWeight: 500 }}>{e.marketing_platform || e.tool_name || e.vendor || e.description || '-'}</div>
+                        <div className="ad-soft" style={{ fontSize: 13 }}>{e.expense_id}{e.category ? ` · ${e.category}` : ''}{e.marketing_type ? ` · ${e.marketing_type}` : ''}{e.marketing_platform && (e.tool_name || e.vendor) ? ` · ${e.vendor || e.tool_name}` : ''}</div>
                       </td>
-                      <td style={{ fontSize: 12 }}>{e.kind === 'recurring'
+                      <td style={{ fontSize: 13 }}>{e.kind === 'recurring'
                         ? <span className="ad-badge grey">Recurring · {e.frequency}</span>
                         : <span className="ad-badge grey">One-off</span>}</td>
-                      <td style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>{fmtMoney(Number(e.amount), e.currency)}</td>
-                      <td style={{ fontSize: 12.5, whiteSpace: 'nowrap', fontWeight: 600 }}>{fmtMoney(perPeriodCAD(e), 'CAD')}{e.kind === 'one_off' && <span className="ad-soft" style={{ fontWeight: 400, fontSize: 10.5 }}> (one-off)</span>}</td>
-                      <td className="ad-mut" style={{ fontSize: 12 }}>{e.account_name ? `${e.account_name}${e.account_last4 ? ` ····${e.account_last4}` : ''}` : '-'}</td>
-                      <td className="ad-soft" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
+                      <td style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtMoney(Number(e.amount), e.currency)}</td>
+                      <td style={{ fontSize: 13, whiteSpace: 'nowrap', fontWeight: 500 }}>{fmtMoney(perPeriodCAD(e), 'CAD')}{e.kind === 'one_off' && <span className="ad-soft" style={{ fontWeight: 400, fontSize: 12 }}> (one-off)</span>}</td>
+                      <td className="ad-mut" style={{ fontSize: 13 }}>{e.account_name ? `${e.account_name}${e.account_last4 ? ` ····${e.account_last4}` : ''}` : '-'}</td>
+                      <td className="ad-soft" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>
                         {e.kind === 'recurring'
                           ? <>Since {fmtDate(e.start_date)}{renew ? <><br />Renews {fmtDate(renew)}</> : ''}{e.expiry_date ? <><br />Expires {fmtDate(e.expiry_date)}</> : ''}</>
                           : e.expense_date}
                       </td>
-                      <td className="ad-soft" style={{ fontSize: 11.5 }}>{e.receipt_id || '-'}</td>
-                      <td className="ad-soft" style={{ fontSize: 11.5 }} title={e.created_by || ''}>{(e.creator_first || e.creator_last) ? `${e.creator_first || ''} ${e.creator_last || ''}`.trim() : (e.created_by ? String(e.created_by).split('@')[0] : '-')}</td>
+                      <td className="ad-soft" style={{ fontSize: 12.5 }}>{e.receipt_id || '-'}</td>
+                      <td className="ad-soft" style={{ fontSize: 12.5 }} title={e.created_by || ''}>{(e.creator_first || e.creator_last) ? `${e.creator_first || ''} ${e.creator_last || ''}`.trim() : (e.created_by ? String(e.created_by).split('@')[0] : '-')}</td>
                       <td style={{ textAlign: 'right' }}><button className="ad-icon-btn" title="Delete" onClick={() => remove(e.id)}><Trash2 size={14} /></button></td>
                     </tr>
                   )
@@ -149,10 +150,10 @@ export default function ExpensesPage() {
 }
 
 function Summary({ label, value }: { label: string; value: string }) {
-  return <div className="ad-card" style={{ padding: '12px 16px', minWidth: 180 }}><div style={{ fontSize: 20, fontWeight: 700, fontFamily: 'var(--serif)' }}>{value}</div><div className="ad-soft" style={{ fontSize: 11.5 }}>{label}</div></div>
+  return <div className="ad-card" style={{ minWidth: 180 }}><div style={{ fontSize: 20, fontWeight: 500 }}>{value}</div><div className="ad-soft" style={{ fontSize: 12.5 }}>{label}</div></div>
 }
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 12 }}>{label}</span>{children}</label>
+  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 13 }}>{label}</span>{children}</label>
 }
 function AccountSelect({ accounts, value, onChange }: { accounts: Account[]; value: string; onChange: (v: string) => void }) {
   return (
@@ -176,7 +177,7 @@ function RecurringForm({ accounts, onDone }: { accounts: Account[]; onDone: () =
     if (!res.ok) return setErr(d.error || 'Could not save.'); onDone()
   }
   return (
-    <div className="ad-card" style={{ marginTop: 16, padding: 20 }}>
+    <div className="ad-card" style={{ marginTop: 16, }}>
       <div className="ad-kicker" style={{ marginBottom: 12 }}>Add recurring expense</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 14 }}>
         <Field label="What kind *"><select className="ad-input" value={f.category} onChange={(e) => set({ category: e.target.value })}>{RECURRING_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></Field>
@@ -211,7 +212,7 @@ function OneOffForm({ accounts, onDone }: { accounts: Account[]; onDone: () => v
     if (!res.ok) return setErr(d.error || 'Could not save.'); onDone()
   }
   return (
-    <div className="ad-card" style={{ marginTop: 16, padding: 20 }}>
+    <div className="ad-card" style={{ marginTop: 16, }}>
       <div className="ad-kicker" style={{ marginBottom: 12 }}>Add one-off expense</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 14 }}>
         <Field label="Category *"><select className="ad-input" value={f.category} onChange={(e) => set({ category: e.target.value })}>{EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}</select></Field>

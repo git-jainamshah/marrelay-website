@@ -117,7 +117,7 @@ export default function SiteAnalyticsPage() {
         </div>
       </div>
 
-      <p className="ad-soft" style={{ fontSize: 12, lineHeight: 1.6 }}>
+      <p className="ad-soft" style={{ fontSize: 13, lineHeight: 1.6 }}>
         Counted first-party: a random id in the visitor&rsquo;s own browser storage, no cookies and no personal details.
         Known bots are discarded. Figures will not match GA4 exactly, and are usually a little higher, because nothing is blocked.
       </p>

@@ -45,15 +45,17 @@ export default function AccountPage() {
 
   return (
     <div className="max-w-2xl">
+      <div className="ad-page-head"><div className="ad-page-head-main">
       <h1>My account</h1>
-      <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Update your name and password. Your email is managed by an admin.</p>
+      <p className="ad-page-desc">Update your name and password. Your email is managed by an admin.</p>
+      </div></div>
 
       {/* profile */}
-      <div className="ad-card" style={{ padding: 22, marginTop: 18 }}>
+      <div className="ad-card" style={{ marginTop: 18 }}>
         <div className="ad-kicker" style={{ marginBottom: 14 }}>Profile</div>
         <Field label="Email / username">
           <input className="ad-input" value={me?.email || ''} disabled title="Only an admin can change your email" style={{ opacity: 0.65, cursor: 'not-allowed' }} />
-          <span className="ad-soft" style={{ fontSize: 11 }}>Only an admin can change your email. Role: {ROLE_LABELS[me?.role || ''] || me?.role || ' - '}</span>
+          <span className="ad-soft" style={{ fontSize: 12.5 }}>Only an admin can change your email. Role: {ROLE_LABELS[me?.role || ''] || me?.role || ' - '}</span>
         </Field>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 }}>
           <Field label="First name"><input className="ad-input" value={firstName} onChange={(e) => setFirstName(e.target.value)} /></Field>
@@ -65,7 +67,7 @@ export default function AccountPage() {
       </div>
 
       {/* password */}
-      <div className="ad-card" style={{ padding: 22, marginTop: 16 }}>
+      <div className="ad-card" style={{ marginTop: 16 }}>
         <div className="ad-kicker" style={{ marginBottom: 14 }}>Change password</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 380 }}>
           <Field label="Current password"><input className="ad-input" type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} /></Field>
@@ -81,5 +83,5 @@ export default function AccountPage() {
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 12 }}>{label}</span>{children}</label>
+  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 13 }}>{label}</span>{children}</label>
 }

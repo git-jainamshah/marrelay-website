@@ -40,14 +40,16 @@ export default function BillingAccountsPage() {
 
   return (
     <div className="max-w-5xl">
+      <div className="ad-page-head"><div className="ad-page-head-main">
       <h1>Billing accounts</h1>
-      <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>The bank accounts and cards the company pays with. Expenses are linked to these.</p>
+      <p className="ad-page-desc">The bank accounts and cards the company pays with. Expenses are linked to these.</p>
+      </div></div>
 
       {msg && <div className="ad-alert ok" style={{ marginTop: 14 }}>{msg}</div>}
       {err && <div className="ad-alert" style={{ marginTop: 14, color: 'var(--brand-ink)' }}>{err}</div>}
 
       {/* add form */}
-      <div className="ad-card" style={{ marginTop: 16, padding: 20 }}>
+      <div className="ad-card" style={{ marginTop: 16, }}>
         <div className="ad-kicker" style={{ marginBottom: 12 }}>Add account</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 14 }}>
           <Field label="Bank / account name *"><input className="ad-input" value={f.bankName} onChange={(e) => set({ bankName: e.target.value })} placeholder="e.g. RBC, Amex Business" /></Field>
@@ -83,14 +85,14 @@ export default function BillingAccountsPage() {
             {accounts.map((a) => (
               <tr key={a.id} style={{ opacity: a.active ? 1 : 0.5 }}>
                 <td>
-                  <div style={{ fontWeight: 600 }}>{a.bank_name}</div>
-                  <div className="ad-soft" style={{ fontSize: 12 }}>{a.account_type}{a.last4 ? ` ···· ${a.last4}` : ''} · {a.public_id}</div>
+                  <div style={{ fontWeight: 500 }}>{a.bank_name}</div>
+                  <div className="ad-soft" style={{ fontSize: 13 }}>{a.account_type}{a.last4 ? ` ···· ${a.last4}` : ''} · {a.public_id}</div>
                 </td>
                 <td><span className="ad-badge grey">{CURRENCY_SYMBOL[a.currency] || ''} {a.currency}</span></td>
-                <td className="ad-mut" style={{ fontSize: 12.5 }}>{a.owner_type === 'individual' ? (a.owner_name || 'Individual') : 'Marrelay (Company)'}</td>
-                <td className="ad-mut" style={{ fontSize: 12.5 }}>{a.expense_count}</td>
+                <td className="ad-mut" style={{ fontSize: 13 }}>{a.owner_type === 'individual' ? (a.owner_name || 'Individual') : 'Marrelay (Company)'}</td>
+                <td className="ad-mut" style={{ fontSize: 13 }}>{a.expense_count}</td>
                 <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
-                  <button className="ad-btn-ghost" style={{ fontSize: 12 }} onClick={() => toggleActive(a)}>{a.active ? 'Deactivate' : 'Activate'}</button>
+                  <button className="ad-btn-ghost" style={{ fontSize: 13 }} onClick={() => toggleActive(a)}>{a.active ? 'Deactivate' : 'Activate'}</button>
                   <button className="ad-icon-btn" title="Delete" onClick={() => remove(a.id)} style={{ marginLeft: 6 }}><Trash2 size={14} /></button>
                 </td>
               </tr>
@@ -106,7 +108,7 @@ export default function BillingAccountsPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-      <span className="ad-soft" style={{ fontSize: 12 }}>{label}</span>
+      <span className="ad-soft" style={{ fontSize: 13 }}>{label}</span>
       {children}
     </label>
   )

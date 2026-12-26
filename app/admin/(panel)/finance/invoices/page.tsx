@@ -31,12 +31,14 @@ export default function InvoicesPage() {
 
   return (
     <div className="max-w-6xl">
+      <div className="ad-page-head"><div className="ad-page-head-main">
       <h1>Invoices & receipts</h1>
-      <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Bill clients per project. Each invoice generates a live branded receipt you can print to PDF and email. Track payment and balance here.</p>
+      <p className="ad-page-desc">Bill clients per project. Each invoice generates a live branded receipt you can print to PDF and email. Track payment and balance here.</p>
+      </div></div>
 
-      <div style={{ display: 'flex', gap: 8, marginTop: 16, borderBottom: '1px solid var(--rule)' }}>
+      <div className="ad-chips">
         {([['list', 'All Invoices'], ['new', 'New Invoice']] as [Tab, string][]).map(([t, l]) => (
-          <button key={t} onClick={() => setTab(t)} style={{ padding: '8px 14px', border: 0, background: 'none', cursor: 'pointer', fontWeight: tab === t ? 700 : 400, color: tab === t ? 'var(--ink)' : 'var(--ink-mut)', borderBottom: tab === t ? '2px solid var(--brand)' : '2px solid transparent' }}>{l}</button>
+          <button key={t} type="button" className={tab === t ? 'on' : ''} aria-pressed={tab === t} onClick={() => setTab(t)}>{l}</button>
         ))}
       </div>
       {msg && <div className="ad-alert ok" style={{ marginTop: 14 }}>{msg}</div>}
@@ -45,7 +47,7 @@ export default function InvoicesPage() {
 
       {tab === 'list' && (
         <>
-          <div className="ad-card" style={{ marginTop: 16, padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
+          <div className="ad-card" style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12 }}>
             <input className="ad-input" placeholder="Search number, client…" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} />
             <select className="ad-input" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}><option value="all">All statuses</option>{INVOICE_STATUSES.map((s) => <option key={s} value={s}>{INVOICE_STATUS_LABELS[s]}</option>)}</select>
             <select className="ad-input" value={filters.client} onChange={(e) => setFilters({ ...filters, client: e.target.value })}><option value="all">All clients</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
@@ -63,16 +65,16 @@ export default function InvoicesPage() {
                   return (
                     <>
                       <tr key={inv.id}>
-                        <td><div style={{ fontWeight: 600 }}>{inv.invoice_number}</div><div className="ad-soft" style={{ fontSize: 11 }}>{fmtDate(inv.issue_date)}{inv.due_date ? ` · due ${fmtDate(inv.due_date)}` : ''}</div></td>
-                        <td className="ad-mut" style={{ fontSize: 12.5 }}>{inv.client_name}{inv.project_name ? <div className="ad-soft" style={{ fontSize: 11 }}>{inv.project_name}</div> : null}</td>
-                        <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{fmtDate(inv.issue_date)}</td>
+                        <td><div style={{ fontWeight: 500 }}>{inv.invoice_number}</div><div className="ad-soft" style={{ fontSize: 12.5 }}>{fmtDate(inv.issue_date)}{inv.due_date ? ` · due ${fmtDate(inv.due_date)}` : ''}</div></td>
+                        <td className="ad-mut" style={{ fontSize: 13 }}>{inv.client_name}{inv.project_name ? <div className="ad-soft" style={{ fontSize: 12.5 }}>{inv.project_name}</div> : null}</td>
+                        <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDate(inv.issue_date)}</td>
                         <td><span className={`ad-badge ${badge[INVOICE_STATUS_COLOR[st]] || 'grey'}`}>{INVOICE_STATUS_LABELS[st] || st}</span></td>
-                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap', fontWeight: 600 }}>{fmtMoney(Number(inv.total), inv.currency)}</td>
+                        <td style={{ textAlign: 'right', whiteSpace: 'nowrap', fontWeight: 500 }}>{fmtMoney(Number(inv.total), inv.currency)}</td>
                         <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{fmtMoney(Number(inv.amount_paid), inv.currency)}</td>
                         <td style={{ textAlign: 'right', whiteSpace: 'nowrap', color: bal > 0.005 ? 'var(--brand-ink)' : 'var(--ink-mut)' }}>{fmtMoney(bal, inv.currency)}</td>
                         <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
-                          <a href={`/admin/receipt/${inv.id}`} target="_blank" className="ad-btn-ghost" style={{ fontSize: 12 }}>Receipt <ExternalLink size={11} /></a>
-                          <button className="ad-btn-ghost" style={{ fontSize: 12, marginLeft: 6 }} onClick={() => setEditId(editId === inv.id ? null : inv.id)}>Payment</button>
+                          <a href={`/admin/receipt/${inv.id}`} target="_blank" className="ad-btn-ghost" style={{ fontSize: 13 }}>Receipt <ExternalLink size={11} /></a>
+                          <button className="ad-btn-ghost" style={{ fontSize: 13, marginLeft: 6 }} onClick={() => setEditId(editId === inv.id ? null : inv.id)}>Payment</button>
                           <button className="ad-icon-btn" title="Delete" onClick={() => del(inv.id)} style={{ marginLeft: 6 }}><Trash2 size={14} /></button>
                         </td>
                       </tr>
@@ -102,11 +104,11 @@ function PaymentRow({ inv, onSaved }: { inv: Invoice; onSaved: () => void }) {
   return (
     <tr><td colSpan={8} style={{ background: 'var(--paper-2)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '4px 2px' }}>
-        <span className="ad-soft" style={{ fontSize: 12 }}>Record payment for {inv.invoice_number}:</span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>Amount paid ({inv.currency})
+        <span className="ad-soft" style={{ fontSize: 13 }}>Record payment for {inv.invoice_number}:</span>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>Amount paid ({inv.currency})
           <input className="ad-input" style={{ width: 120 }} inputMode="decimal" value={paid} onChange={(e) => setPaid(e.target.value.replace(/[^\d.]/g, ''))} /></label>
-        <button className="ad-btn-ghost" style={{ fontSize: 12 }} onClick={() => setPaid(String(inv.total))}>Mark full</button>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>Status
+        <button className="ad-btn-ghost" style={{ fontSize: 13 }} onClick={() => setPaid(String(inv.total))}>Mark full</button>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>Status
           <select className="ad-input" style={{ width: 150 }} value={status} onChange={(e) => setStatus(e.target.value)}>{INVOICE_STATUSES.map((s) => <option key={s} value={s}>{INVOICE_STATUS_LABELS[s]}</option>)}</select></label>
         <button className="ad-btn" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save'}</button>
       </div>
@@ -157,7 +159,7 @@ function InvoiceBuilder({ clients, onDone }: { clients: Client[]; onDone: () => 
   }
 
   return (
-    <div className="ad-card" style={{ marginTop: 16, padding: 22 }}>
+    <div className="ad-card" style={{ marginTop: 16, }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 14 }}>
         <L label="Client *"><select className="ad-input" value={clientId} onChange={(e) => { setClientId(e.target.value); setProjectId('') }}><option value="">Select client</option>{clients.map((c) => <option key={c.id} value={c.id}>{c.name}{c.company ? ` (${c.company})` : ''}</option>)}</select></L>
         <L label="Project"><select className="ad-input" value={projectId} onChange={(e) => { setProjectId(e.target.value); const p = projects.find((x) => String(x.id) === e.target.value); if (p) setCurrency(p.currency) }}><option value="">No project</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></L>
@@ -169,7 +171,7 @@ function InvoiceBuilder({ clients, onDone }: { clients: Client[]; onDone: () => 
       {/* line items */}
       <div className="ad-kicker" style={{ marginTop: 20, marginBottom: 8 }}>Work items</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 90px 130px 120px 34px', gap: 8, fontSize: 11, color: 'var(--ink-mut)', fontFamily: 'var(--mono)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 90px 130px 120px 34px', gap: 8, fontSize: 12.5, color: 'var(--ink-mut)' }}>
           <span>DESCRIPTION</span><span>QTY</span><span>UNIT PRICE</span><span style={{ textAlign: 'right' }}>AMOUNT</span><span></span>
         </div>
         {items.map((it, i) => (
@@ -177,11 +179,11 @@ function InvoiceBuilder({ clients, onDone }: { clients: Client[]; onDone: () => 
             <input className="ad-input" placeholder="e.g. Landing page design" value={it.description} onChange={(e) => setItem(i, { description: e.target.value })} />
             <input className="ad-input" inputMode="decimal" value={String(it.quantity)} onChange={(e) => setItem(i, { quantity: Number(e.target.value.replace(/[^\d.]/g, '')) || 0 })} />
             <input className="ad-input" inputMode="decimal" value={String(it.unit_price)} onChange={(e) => setItem(i, { unit_price: Number(e.target.value.replace(/[^\d.]/g, '')) || 0 })} />
-            <div style={{ textAlign: 'right', fontSize: 13 }}>{fmtMoney((it.quantity || 0) * (it.unit_price || 0), currency)}</div>
+            <div style={{ textAlign: 'right', fontSize: 13.5 }}>{fmtMoney((it.quantity || 0) * (it.unit_price || 0), currency)}</div>
             <button className="ad-icon-btn" title="Remove" onClick={() => setItems((p) => p.filter((_, idx) => idx !== i))} disabled={items.length === 1}><Trash2 size={13} /></button>
           </div>
         ))}
-        <button className="ad-btn-ghost" style={{ alignSelf: 'flex-start', fontSize: 12 }} onClick={() => setItems((p) => [...p, { description: '', quantity: 1, unit_price: 0 }])}><Plus size={13} /> Add item</button>
+        <button className="ad-btn-ghost" style={{ alignSelf: 'flex-start', fontSize: 13 }} onClick={() => setItems((p) => [...p, { description: '', quantity: 1, unit_price: 0 }])}><Plus size={13} /> Add item</button>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 24, marginTop: 18, alignItems: 'start' }}>
@@ -193,7 +195,7 @@ function InvoiceBuilder({ clients, onDone }: { clients: Client[]; onDone: () => 
           <L label="Amount paid"><input className="ad-input" inputMode="decimal" value={amountPaid} onChange={(e) => setAmountPaid(e.target.value.replace(/[^\d.]/g, ''))} /></L>
           <L label="Notes (shown on receipt)"><input className="ad-input" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Thanks for your business" /></L>
         </div>
-        <div className="ad-card" style={{ padding: 16, background: 'var(--paper-2)' }}>
+        <div className="ad-card" style={{ background: 'var(--paper-2)' }}>
           <Row k="Subtotal" v={fmtMoney(totals.subtotal, currency)} />
           {totals.discount > 0 && <Row k="Discount" v={'- ' + fmtMoney(totals.discount, currency)} />}
           <Row k={`Tax (${taxRate || 0}%)`} v={fmtMoney(totals.tax, currency)} />
@@ -211,7 +213,7 @@ function InvoiceBuilder({ clients, onDone }: { clients: Client[]; onDone: () => 
 }
 
 function L({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 12 }}>{label}</span>{children}</label>
+  return <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}><span className="ad-soft" style={{ fontSize: 13 }}>{label}</span>{children}</label>
 }
 function Row({ k, v, big }: { k: string; v: string; big?: boolean }) {
   return <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: big ? 15 : 12.5, fontWeight: big ? 700 : 400, padding: '3px 0' }}><span className="ad-mut">{k}</span><span>{v}</span></div>

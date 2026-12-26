@@ -93,8 +93,8 @@ export default function RevenueDashboard() {
               {s.recent.length ? s.recent.map((r) => (
                 <tr key={r.id}>
                   <td style={{ fontWeight: 500 }}>{r.invoice_number}</td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{r.client_name}</td>
-                  <td className="ad-soft" style={{ fontSize: 12 }}>{fmtDate(r.issue_date)}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{r.client_name}</td>
+                  <td className="ad-soft" style={{ fontSize: 13 }}>{fmtDate(r.issue_date)}</td>
                   <td><span className={`ad-badge ${badge[INVOICE_STATUS_COLOR[r.status]] || 'grey'}`}>{INVOICE_STATUS_LABELS[r.status] || r.status}</span></td>
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{fmtMoney(r.total, r.currency)}</td>
                   <td style={{ textAlign: 'right' }}><a href={`/admin/receipt/${r.id}`} target="_blank" className="ad-more">Receipt <ArrowRight size={12} /></a></td>

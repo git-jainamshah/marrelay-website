@@ -55,10 +55,10 @@ export default function DeleteFolderPage() {
 
   return (
     <div style={{ maxWidth: 980 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Deleted leads</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
+          <p className="ad-page-desc">
             Deleted lead records live here for 60 days and can be recovered at any time.
             After 60 days they are removed permanently and automatically.
           </p>
@@ -69,19 +69,19 @@ export default function DeleteFolderPage() {
       {msg && <div className={`ad-alert ${msg.kind}`} style={{ marginBottom: 14 }}>{msg.text}</div>}
 
       {sel.selected.size > 0 && (
-        <div className="ad-card" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 18px', marginBottom: 14, flexWrap: 'wrap' }}>
-          <b style={{ fontSize: 13.5 }}>{sel.selected.size} selected</b>
+        <div className="ad-card" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14, flexWrap: 'wrap' }}>
+          <b style={{ fontSize: 14 }}>{sel.selected.size} selected</b>
           {sel.selected.size < visibleIds.length && (
-            <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={() => sel.selectAll(visibleIds)}>
+            <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 13 }} onClick={() => sel.selectAll(visibleIds)}>
               <CheckSquare size={13} /> Select all {visibleIds.length}
             </button>
           )}
-          <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 12.5 }} onClick={sel.clear}>Clear</button>
+          <button className="ad-btn-ghost" style={{ padding: '6px 12px', fontSize: 13 }} onClick={sel.clear}>Clear</button>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
-            <button disabled={busy} className="ad-btn" style={{ padding: '8px 16px', fontSize: 12.5 }} onClick={() => bulk('restore')}>
+            <button disabled={busy} className="ad-btn" style={{ padding: '8px 16px', fontSize: 13 }} onClick={() => bulk('restore')}>
               <RotateCcw size={13} /> Recover selected
             </button>
-            <button disabled={busy} className="ad-btn-danger" style={{ padding: '8px 16px', fontSize: 12.5 }} onClick={() => setConfirmDestroy(true)}>
+            <button disabled={busy} className="ad-btn-danger" style={{ padding: '8px 16px', fontSize: 13 }} onClick={() => setConfirmDestroy(true)}>
               <Trash2 size={13} style={{ marginRight: 6, verticalAlign: -2 }} />Delete permanently
             </button>
           </div>
@@ -112,11 +112,11 @@ export default function DeleteFolderPage() {
                       style={{ width: 15, height: 15, accentColor: 'var(--brand)', cursor: 'pointer' }} />
                   </td>
                   <td>
-                    <div style={{ fontWeight: 600 }}>{l.name || '-'}</div>
-                    <div className="ad-soft" style={{ fontSize: 12 }}>{l.public_id || `#${l.id}`} · {l.email}{l.company ? ` · ${l.company}` : ''}</div>
+                    <div style={{ fontWeight: 500 }}>{l.name || '-'}</div>
+                    <div className="ad-soft" style={{ fontSize: 13 }}>{l.public_id || `#${l.id}`} · {l.email}{l.company ? ` · ${l.company}` : ''}</div>
                   </td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{serviceNames(ex.services) || '-'}</td>
-                  <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{fmtDateTime(l.deleted_at)}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{serviceNames(ex.services) || '-'}</td>
+                  <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDateTime(l.deleted_at)}</td>
                   <td>
                     <span className={`ad-badge ${left <= 7 ? 'red' : 'grey'}`}>{left} day{left === 1 ? '' : 's'}</span>
                   </td>
@@ -137,11 +137,11 @@ export default function DeleteFolderPage() {
               <AlertTriangle size={20} style={{ color: 'var(--brand-ink)', flexShrink: 0 }} />
               <h3 style={{ margin: 0, color: 'var(--brand-ink)' }}>Permanently delete {sel.selected.size} record{sel.selected.size === 1 ? '' : 's'}?</h3>
             </div>
-            <p style={{ fontSize: 13.5, margin: '4px 0 8px' }}>
+            <p style={{ fontSize: 14, margin: '4px 0 8px' }}>
               You are attempting to <b>permanently delete</b> {sel.selected.size === 1 ? 'this record' : 'these records'},
               including all marketing and consent data.
             </p>
-            <p className="ad-mut" style={{ fontSize: 13.5, marginBottom: 18 }}>
+            <p className="ad-mut" style={{ fontSize: 14, marginBottom: 18 }}>
               This cannot be undone. You will <b>never</b> be able to recover {sel.selected.size === 1 ? 'it' : 'them'}.
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>

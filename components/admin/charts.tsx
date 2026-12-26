@@ -13,10 +13,10 @@ export function HBarChart({ data, maxBars = 8 }: { data: { label: string; value:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {rows.map((r, i) => (
-        <div key={r.label} style={{ display: 'grid', gridTemplateColumns: '130px 1fr 34px', gap: 10, alignItems: 'center', fontSize: 12.5 }}>
+        <div key={r.label} style={{ display: 'grid', gridTemplateColumns: '130px 1fr 34px', gap: 10, alignItems: 'center', fontSize: 13 }}>
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={r.label}>{r.label}</span>
-          <div style={{ background: 'var(--paper-3)', borderRadius: 6, height: 18, overflow: 'hidden' }}>
-            <div style={{ width: `${(r.value / max) * 100}%`, height: '100%', background: PALETTE[i % PALETTE.length], borderRadius: 6, transition: 'width .4s' }} />
+          <div style={{ background: 'var(--paper-3)', borderRadius: 0, height: 18, overflow: 'hidden' }}>
+            <div style={{ width: `${(r.value / max) * 100}%`, height: '100%', background: PALETTE[i % PALETTE.length], borderRadius: 0, transition: 'width .4s' }} />
           </div>
           <b style={{ textAlign: 'right' }}>{r.value}</b>
         </div>
@@ -45,13 +45,13 @@ export function Donut({ data, size = 168 }: { data: { label: string; value: numb
         {arcs.map((a) => (
           <path key={a.d.label} d={a.path} fill="none" stroke={PALETTE[a.i % PALETTE.length]} strokeWidth={thick} />
         ))}
-        <text x={cx} y={cy - 2} textAnchor="middle" style={{ fontSize: 26, fontWeight: 700, fill: 'var(--ink)' }}>{total}</text>
+        <text x={cx} y={cy - 2} textAnchor="middle" style={{ fontSize: 26, fontWeight: 500, fill: 'var(--ink)' }}>{total}</text>
         <text x={cx} y={cy + 16} textAnchor="middle" style={{ fontSize: 10, fill: 'var(--ink-mut)' }}>leads</text>
       </svg>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12.5 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 13 }}>
         {data.slice(0, 8).map((d, i) => (
           <span key={d.label} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-            <i style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE[i % PALETTE.length], display: 'inline-block' }} />
+            <i style={{ width: 10, height: 10, borderRadius: 0, background: PALETTE[i % PALETTE.length], display: 'inline-block' }} />
             {d.label} <b style={{ marginLeft: 'auto', paddingLeft: 10 }}>{d.value}</b>
           </span>
         ))}
@@ -95,10 +95,10 @@ export function StatCard({
   exact?: string
 }) {
   return (
-    <div className="ad-card" style={{ padding: 18, minWidth: 0 }}>
+    <div className="ad-card" style={{ minWidth: 0 }}>
       <div
         style={{
-          fontSize: 30, fontWeight: 700, fontFamily: 'var(--serif)', lineHeight: 1.12,
+          fontSize: 30, fontWeight: 500, lineHeight: 1.12,
           // Headline figures must never spill out of the card.
           minWidth: 0, overflowWrap: 'anywhere',
         }}
@@ -107,18 +107,18 @@ export function StatCard({
         {value}
       </div>
       {exact && (
-        <div className="ad-soft" style={{ fontSize: 11.5, marginTop: 3, fontFamily: 'var(--mono)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div className="ad-soft" style={{ fontSize: 12.5, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {exact}
         </div>
       )}
-      <div className="ad-mut" style={{ fontSize: 13, marginTop: exact ? 4 : 2 }}>{label}</div>
-      {sub && <div className="ad-soft" style={{ fontSize: 11.5, marginTop: 2 }}>{sub}</div>}
+      <div className="ad-mut" style={{ fontSize: 13.5, marginTop: exact ? 4 : 2 }}>{label}</div>
+      {sub && <div className="ad-soft" style={{ fontSize: 12.5, marginTop: 2 }}>{sub}</div>}
     </div>
   )
 }
 
 function Empty() {
-  return <p className="ad-soft" style={{ fontSize: 13 }}>No data yet.</p>
+  return <p className="ad-soft" style={{ fontSize: 13.5 }}>No data yet.</p>
 }
 
 /* ============================================================
@@ -141,19 +141,19 @@ export function TrendCard({
   const up = (delta ?? 0) > 0
   const flat = delta === 0 || delta === null || delta === undefined
   const body = (
-    <div className="ad-card" style={{ padding: 18, height: '100%' }}>
+    <div className="ad-card" style={{ height: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 30, fontWeight: 700, fontFamily: 'var(--serif)', lineHeight: 1.1, overflowWrap: 'anywhere' }} title={exact}>{value}</div>
+          <div style={{ fontSize: 30, fontWeight: 500, lineHeight: 1.1, overflowWrap: 'anywhere' }} title={exact}>{value}</div>
           {exact && (
-            <div className="ad-soft" style={{ fontSize: 11.5, marginTop: 3, fontFamily: 'var(--mono)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{exact}</div>
+            <div className="ad-soft" style={{ fontSize: 12.5, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{exact}</div>
           )}
-          <div className="ad-mut" style={{ fontSize: 13, marginTop: exact ? 4 : 2 }}>{label}</div>
+          <div className="ad-mut" style={{ fontSize: 13.5, marginTop: exact ? 4 : 2 }}>{label}</div>
         </div>
         {!flat && (
           <span
             style={{
-              fontSize: 11.5, fontWeight: 700, padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap',
+              fontSize: 12.5, fontWeight: 500, padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap',
               background: up ? '#E7F3EC' : '#FCEEEF',
               color: up ? '#2F6B4F' : '#D7262C',
             }}
@@ -164,7 +164,7 @@ export function TrendCard({
         )}
       </div>
       {spark && spark.length > 1 && <Sparkline data={spark} />}
-      {sub && <div className="ad-soft" style={{ fontSize: 11.5, marginTop: 6 }}>{sub}</div>}
+      {sub && <div className="ad-soft" style={{ fontSize: 12.5, marginTop: 6 }}>{sub}</div>}
     </div>
   )
   return href ? <a href={href} style={{ display: 'block', height: '100%' }}>{body}</a> : body
@@ -254,7 +254,7 @@ export function ShareBar({ data }: { data: { label: string; value: number }[] })
   const rows = data.slice(0, 6)
   return (
     <div>
-      <div style={{ display: 'flex', height: 26, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--rule, #E4E6E8)' }}>
+      <div style={{ display: 'flex', height: 26, borderRadius: 0, overflow: 'hidden', border: '1px solid var(--rule, #E4E6E8)' }}>
         {rows.map((r, i) => (
           <div key={r.label}
             style={{ width: `${(r.value / total) * 100}%`, background: PALETTE[i % PALETTE.length] }}
@@ -263,8 +263,8 @@ export function ShareBar({ data }: { data: { label: string; value: number }[] })
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', marginTop: 12 }}>
         {rows.map((r, i) => (
-          <span key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5 }}>
-            <i style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE[i % PALETTE.length], display: 'inline-block' }} />
+          <span key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13 }}>
+            <i style={{ width: 10, height: 10, borderRadius: 0, background: PALETTE[i % PALETTE.length], display: 'inline-block' }} />
             {r.label}
             <b>{Math.round((r.value / total) * 100)}%</b>
           </span>
@@ -284,11 +284,11 @@ export function Panel({
   children: React.ReactNode
 }) {
   return (
-    <div className="ad-card" style={{ padding: 20 }}>
+    <div className="ad-card" style={{ }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
         <div>
-          <h3 style={{ fontSize: 15, fontWeight: 700 }}>{title}</h3>
-          {subtitle && <p className="ad-soft" style={{ fontSize: 12, marginTop: 2 }}>{subtitle}</p>}
+          <h3 style={{ fontSize: 15, fontWeight: 500 }}>{title}</h3>
+          {subtitle && <p className="ad-soft" style={{ fontSize: 13, marginTop: 2 }}>{subtitle}</p>}
         </div>
         {action}
       </div>

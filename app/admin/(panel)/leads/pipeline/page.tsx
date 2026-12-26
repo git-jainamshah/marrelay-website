@@ -103,15 +103,15 @@ export default function PipelinePage() {
       onClick={onClick}
       className="ad-card"
       style={{
-        padding: '16px 18px', textAlign: 'left', cursor: onClick ? 'pointer' : 'default',
-        border: active ? '1.5px solid var(--ink)' : undefined, minWidth: 0,
+        textAlign: 'left', color: 'var(--ink)', cursor: onClick ? 'pointer' : 'default',
+        borderTopColor: active ? 'var(--ink)' : undefined, boxShadow: active ? '0 -1px 0 0 var(--ink)' : undefined, minWidth: 0,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: tone, marginBottom: 6 }}>
         <Icon size={15} />
         <span className="ad-kicker" style={{ color: 'inherit' }}>{label}</span>
       </div>
-      <div style={{ fontFamily: 'var(--serif)', fontSize: 28, fontWeight: 600, lineHeight: 1 }}>{value}</div>
+      <div style={{ fontSize: 36, fontWeight: 500, lineHeight: 1.05, letterSpacing: '-.05em' }}>{value}</div>
     </button>
   )
 
@@ -120,22 +120,24 @@ export default function PipelinePage() {
       {toast && <div className="ad-toast" role="status"><span className="dot" />{toast}</div>}
 
       <div style={{ marginBottom: 20 }}>
+        <div className="ad-page-head"><div className="ad-page-head-main">
         <h1>Pipeline</h1>
-        <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 640 }}>
+        <p className="ad-page-desc">
           Who owns what, what is overdue, and what is going cold. Sorted by how long
           each lead has been sitting - longest first.
         </p>
+        </div></div>
       </div>
 
       {isAdmin && (
-        <div className="ad-card" style={{ padding: '14px 18px', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div className="ad-card" style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <Settings2 size={15} className="ad-mut" />
-          <span style={{ fontSize: 13 }}>New leads are assigned to</span>
+          <span style={{ fontSize: 13.5 }}>New leads are assigned to</span>
           <select className="ad-input ad-select-sm" value={defaultOwnerId ?? 'none'} onChange={(e) => saveDefaultOwner(e.target.value)}>
             <option value="none">Nobody (leave unassigned)</option>
             {owners.map((o) => <option key={o.id} value={o.id}>{o.first_name} {o.last_name}</option>)}
           </select>
-          <span className="ad-soft" style={{ fontSize: 11.5 }}>
+          <span className="ad-soft" style={{ fontSize: 12.5 }}>
             Applies to new leads only. Existing leads keep their current owner.
           </span>
           {/* Bulk assign is non-production only - the API refuses it on
@@ -158,7 +160,7 @@ export default function PipelinePage() {
 
       {summary && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 18 }}>
-          <Stat icon={AlarmClock} label="Needs action" value={summary.needsAction} tone="#b3541e"
+          <Stat icon={AlarmClock} label="Needs action" value={summary.needsAction} tone="var(--brand)"
             onClick={() => setView('action')} active={view === 'action'} />
           <Stat icon={Flame} label="Hot" value={summary.hot} tone="var(--brand-ink)"
             onClick={() => setView('hot')} active={view === 'hot'} />
@@ -172,33 +174,31 @@ export default function PipelinePage() {
       )}
 
       {byOwner.length > 0 && (
-        <div className="ad-card" style={{ padding: 0, marginBottom: 18, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--rule)' }}>
-            <b style={{ fontSize: 13.5 }}>By owner</b>
-          </div>
-          <table className="w-full" style={{ width: '100%', fontSize: 13 }}>
+        <div className="ad-card" style={{ marginBottom: 18, overflowX: 'auto' }}>
+          <h2 style={{ marginBottom: 8 }}>By owner</h2>
+          <table className="ad-table">
             <thead>
-              <tr className="ad-soft" style={{ textAlign: 'left', fontSize: 11 }}>
-                <th style={{ padding: '9px 18px' }}>OWNER</th>
-                <th style={{ padding: '9px 10px' }}>OPEN</th>
-                <th style={{ padding: '9px 10px' }}>NEEDS ACTION</th>
-                <th style={{ padding: '9px 10px' }}>HOT</th>
-                <th style={{ padding: '9px 10px' }}>COLD</th>
-                <th style={{ padding: '9px 18px' }}>OLDEST</th>
+              <tr>
+                <th>Owner</th>
+                <th>Open</th>
+                <th>Needs action</th>
+                <th>Hot</th>
+                <th>Cold</th>
+                <th>Oldest</th>
               </tr>
             </thead>
             <tbody>
               {byOwner.map((o) => (
-                <tr key={String(o.ownerId ?? 'none')} style={{ borderTop: '1px solid var(--rule)', cursor: 'pointer' }}
+                <tr key={String(o.ownerId ?? 'none')} className="clickable"
                   onClick={() => { setOwnerFilter(o.ownerId ? String(o.ownerId) : 'none'); setView('all') }}>
-                  <td style={{ padding: '10px 18px', fontWeight: 600 }}>{o.ownerName}</td>
-                  <td style={{ padding: '10px 10px' }}>{o.total}</td>
-                  <td style={{ padding: '10px 10px', color: o.needsAction ? '#b3541e' : undefined, fontWeight: o.needsAction ? 700 : 400 }}>
+                  <td style={{ fontWeight: 500 }}>{o.ownerName}</td>
+                  <td>{o.total}</td>
+                  <td style={{ color: o.needsAction ? 'var(--brand)' : undefined, fontWeight: 400 }}>
                     {o.needsAction}
                   </td>
-                  <td style={{ padding: '10px 10px' }}>{o.hot}</td>
-                  <td style={{ padding: '10px 10px' }}>{o.cold}</td>
-                  <td style={{ padding: '10px 18px' }} className="ad-soft">{o.oldestIdleDays}d</td>
+                  <td>{o.hot}</td>
+                  <td>{o.cold}</td>
+                  <td className="ad-soft">{o.oldestIdleDays}d</td>
                 </tr>
               ))}
             </tbody>
@@ -213,21 +213,21 @@ export default function PipelinePage() {
           <option value="none">Unassigned</option>
           {owners.map((o) => <option key={o.id} value={o.id}>{o.first_name} {o.last_name}</option>)}
         </select>
-        <span className="ad-soft" style={{ fontSize: 12, marginLeft: 'auto' }}>
+        <span className="ad-soft" style={{ fontSize: 13, marginLeft: 'auto' }}>
           {shown.length} shown · cold after {COLD_AFTER_DAYS}d idle · nudge after {STALE_AFTER_DAYS}d · hot at ${(HOT_BUDGET / 1000)}k+
         </span>
       </div>
 
       <div className="ad-table-wrap">
-        <table style={{ width: '100%', fontSize: 13 }}>
+        <table className="ad-table">
           <thead>
-            <tr className="ad-soft" style={{ textAlign: 'left', fontSize: 11, borderBottom: '1px solid var(--rule)' }}>
-              <th style={{ padding: '10px 14px' }}>LEAD</th>
-              <th style={{ padding: '10px 10px' }}>OWNER</th>
-              <th style={{ padding: '10px 10px' }}>STATUS</th>
-              <th style={{ padding: '10px 10px' }}>TEMP</th>
-              <th style={{ padding: '10px 10px' }}>IDLE</th>
-              <th style={{ padding: '10px 14px' }}></th>
+            <tr>
+              <th>Lead</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Temp</th>
+              <th>Idle</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -239,9 +239,9 @@ export default function PipelinePage() {
             )}
             {shown.map((l) => (
               <tr key={l.id} style={{ borderBottom: '1px solid var(--rule)' }}>
-                <td style={{ padding: '10px 14px' }}>
-                  <div style={{ fontWeight: 600 }}>{l.name || l.publicId}</div>
-                  <div className="ad-soft" style={{ fontSize: 11.5 }}>
+                <td>
+                  <div style={{ fontWeight: 500 }}>{l.name || l.publicId}</div>
+                  <div className="ad-soft" style={{ fontSize: 12.5 }}>
                     {[l.company, l.email].filter(Boolean).join(' · ')}
                   </div>
                   {l.openMentions > 0 && (
@@ -250,7 +250,7 @@ export default function PipelinePage() {
                     </span>
                   )}
                 </td>
-                <td style={{ padding: '10px 10px' }}>
+                <td>
                   {canAssign ? (
                     <select className="ad-input ad-select-sm" value={l.ownerId ?? 'none'}
                       onChange={(e) => reassign(l.id, e.target.value)}>
@@ -259,14 +259,14 @@ export default function PipelinePage() {
                     </select>
                   ) : (l.ownerName || <span className="ad-soft">Unassigned</span>)}
                 </td>
-                <td style={{ padding: '10px 10px' }}>{STATUS_LABELS[l.status] ?? l.status}</td>
-                <td style={{ padding: '10px 10px' }}>
+                <td>{STATUS_LABELS[l.status] ?? l.status}</td>
+                <td>
                   <span className={TEMP_BADGE[l.temperature]}>{l.temperature}</span>
                 </td>
-                <td style={{ padding: '10px 10px', fontWeight: l.needsAction ? 700 : 400, color: l.needsAction ? '#b3541e' : undefined }}>
+                <td style={{ fontWeight: l.needsAction ? 700 : 400, color: l.needsAction ? 'var(--brand)' : undefined }}>
                   {shortAge(l.lastActivityAt)}
                 </td>
-                <td style={{ padding: '10px 14px', textAlign: 'right' }}>
+                <td style={{ textAlign: 'right' }}>
                   <button className="ad-btn-ghost" onClick={() => router.push(`/admin/leads?lead=${l.id}`)}>Open</button>
                 </td>
               </tr>

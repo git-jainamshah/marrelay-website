@@ -109,8 +109,8 @@ export default function NotificationBell({ collapsed = false }: { collapsed?: bo
           </div>
 
           {waiting.length > 0 && (
-            <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--rule)', background: '#fdf3e3' }}>
-              <div className="ad-soft" style={{ fontSize: 11, marginBottom: 6, color: '#7a5a1c' }}>
+            <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--rule)', background: 'var(--paper-2)' }}>
+              <div className="ad-soft" style={{ fontSize: 12.5, marginBottom: 6, color: '#7a5a1c' }}>
                 WAITING ON YOU ({waiting.length})
               </div>
               {waiting.slice(0, 4).map((w) => (
@@ -127,7 +127,7 @@ export default function NotificationBell({ collapsed = false }: { collapsed?: bo
 
           <div className="ad-bell-list">
             {items.length === 0 && (
-              <div style={{ padding: '18px 14px', fontSize: 12.5 }} className="ad-soft">
+              <div style={{ padding: '18px 14px', fontSize: 13 }} className="ad-soft">
                 Nothing yet. You will be notified when someone tags you on a lead.
               </div>
             )}
@@ -139,11 +139,11 @@ export default function NotificationBell({ collapsed = false }: { collapsed?: bo
                   <b>{n.lead_name || n.lead_public_id || 'a lead'}</b>
                 </div>
                 {n.preview && (
-                  <div className="ad-soft" style={{ marginTop: 3, fontSize: 11.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div className="ad-soft" style={{ marginTop: 3, fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {n.preview}
                   </div>
                 )}
-                <div className="ad-soft" style={{ marginTop: 3, fontSize: 11 }}>{fmtRelative(n.created_at)}</div>
+                <div className="ad-soft" style={{ marginTop: 3, fontSize: 12.5 }}>{fmtRelative(n.created_at)}</div>
               </button>
             ))}
           </div>

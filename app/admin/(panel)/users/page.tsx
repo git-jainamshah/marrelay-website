@@ -103,10 +103,10 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Team access</h1>
-          <p className="text-sm ad-mut mt-1">Who can sign in to this admin panel. Email is the username.</p>
+          <p className="ad-page-desc">Who can sign in to this admin panel. Email is the username.</p>
         </div>
         <button onClick={() => setAdding(true)}
           className="ad-btn">
@@ -119,7 +119,7 @@ export default function UsersPage() {
       <div className="ad-table-wrap">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs ad-soft border-b border-[#E4E6E8]">
+            <tr className="text-left text-[13px] ad-soft border-b border-[#E4E6E8]">
               <th className="px-4 py-3">User</th>
               <th className="px-4 py-3">Role</th>
               <th className="px-4 py-3">Status</th>
@@ -132,7 +132,7 @@ export default function UsersPage() {
               <tr key={u.id} className="border-b border-[#E4E6E8] last:border-0">
                 <td className="px-4 py-3">
                   <div className="font-medium">{u.first_name} {u.last_name}</div>
-                  <div className="ad-soft text-xs">{u.email}</div>
+                  <div className="ad-soft text-[13px]">{u.email}</div>
                 </td>
                 <td className="px-4 py-3">
                   <select className="ad-input ad-select-sm" style={{ minWidth: 132 }}
@@ -147,7 +147,7 @@ export default function UsersPage() {
                       : <span className="ad-badge green">Active</span>
                     : <span className="ad-badge grey">Revoked</span>}
                 </td>
-                <td className="px-4 py-3 ad-soft text-xs">{u.last_login ? fmtDateTime(u.last_login) : 'Never'}</td>
+                <td className="px-4 py-3 ad-soft text-[13px]">{u.last_login ? fmtDateTime(u.last_login) : 'Never'}</td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2 justify-end">
                     <button onClick={() => openEdit(u)} title="Edit name / email" className="ad-icon-btn">
@@ -177,16 +177,16 @@ export default function UsersPage() {
       </div>
 
       {/* Access levels explained */}
-      <div className="ad-card" style={{ padding: 20 }}>
+      <div className="ad-card" style={{ }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <ShieldCheck size={16} style={{ color: 'var(--brand-ink)' }} />
           <div className="ad-kicker" style={{ margin: 0 }}>What each level can do</div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
           {ROLES.map((r) => (
-            <div key={r.value} style={{ border: '1px solid var(--rule)', borderRadius: 12, padding: '12px 14px', background: '#fff' }}>
-              <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 4 }}>{r.label}</div>
-              <p className="ad-mut" style={{ fontSize: 12.5, margin: 0, lineHeight: 1.5 }}>{r.blurb}</p>
+            <div key={r.value} style={{ border: '1px solid var(--rule)', borderRadius: 0, padding: '12px 14px', background: '#fff' }}>
+              <div style={{ fontWeight: 500, fontSize: 14, marginBottom: 4 }}>{r.label}</div>
+              <p className="ad-mut" style={{ fontSize: 13, margin: 0, lineHeight: 1.5 }}>{r.blurb}</p>
             </div>
           ))}
         </div>
@@ -196,23 +196,23 @@ export default function UsersPage() {
       {adding && (
         <div className="ad-overlay" onClick={() => setAdding(false)}>
           <div className="ad-modal p-6 w-full max-w-sm space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-lg font-bold">Add user</div>
+            <div className="text-lg font-medium">Add user</div>
             <div className="space-y-3">
-              <div className="space-y-1"><label className="text-xs ad-mut">First name</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">First name</label>
                 <input className={input} value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Last name</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">Last name</label>
                 <input className={input} value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Email (becomes their username)</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">Email (becomes their username)</label>
                 <input type="email" className={input} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Access level</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">Access level</label>
                 <select className={input} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
                   {ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
                 </select>
-                <p className="text-xs ad-soft" style={{ marginTop: 6 }}>
+                <p className="text-[13px] ad-soft" style={{ marginTop: 6 }}>
                   {ROLES.find((r) => r.value === form.role)?.blurb}
                 </p></div>
             </div>
-            <p className="text-xs ad-soft">A temporary password is generated automatically. They&apos;ll be asked to create their own password on first sign-in.</p>
+            <p className="text-[13px] ad-soft">A temporary password is generated automatically. They&apos;ll be asked to create their own password on first sign-in.</p>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setAdding(false)} className="ad-btn-ghost">Cancel</button>
               <button onClick={addUser} className="ad-btn">Add user</button>
@@ -225,9 +225,9 @@ export default function UsersPage() {
       {creds && (
         <div className="ad-overlay">
           <div className="ad-modal p-6 w-full max-w-sm space-y-4">
-            <div className="text-lg font-bold">Share these details with {creds.firstName}</div>
+            <div className="text-lg font-medium">Share these details with {creds.firstName}</div>
             <p className="text-sm ad-mut">This temporary password is shown <b>once</b> - copy it now and pass it on. {creds.firstName} will be prompted to create a new password on first sign-in, and the temporary one is discarded.</p>
-            <div className="bg-[#F6F7F8] border border-[#CDD0D4] rounded-lg p-4 space-y-2 font-mono text-sm">
+            <div className="bg-[#F7F7F7] border border-[#CCCCCC]  p-4 space-y-2 text-sm">
               <div><span className="ad-soft">Username: </span>{creds.username}</div>
               <div><span className="ad-soft">Temp password: </span>{creds.tempPassword}</div>
             </div>
@@ -252,17 +252,17 @@ export default function UsersPage() {
         <div className="ad-overlay" onClick={() => setEditUser(null)}>
           <div className="ad-modal p-6 w-full max-w-sm space-y-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">
-              <div className="text-lg font-bold">Edit details</div>
+              <div className="text-lg font-medium">Edit details</div>
               <button onClick={() => setEditUser(null)} className="ad-icon-btn" title="Close"><X className="w-4 h-4" /></button>
             </div>
             <div className="space-y-3">
-              <div className="space-y-1"><label className="text-xs ad-mut">First name</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">First name</label>
                 <input className={input} value={editForm.firstName} onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Last name</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">Last name</label>
                 <input className={input} value={editForm.lastName} onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Email (username)</label>
+              <div className="space-y-1"><label className="text-[13px] ad-mut">Email (username)</label>
                 <input type="email" className={input} value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} />
-                <p className="text-xs ad-soft" style={{ marginTop: 4 }}>Changing the email also changes how this user signs in.</p></div>
+                <p className="text-[13px] ad-soft" style={{ marginTop: 4 }}>Changing the email also changes how this user signs in.</p></div>
             </div>
             {editErr && <div className="ad-alert" style={{ color: 'var(--brand-ink)' }}>{editErr}</div>}
             <div className="flex gap-3 justify-end">

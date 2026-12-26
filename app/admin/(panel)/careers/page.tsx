@@ -171,7 +171,7 @@ function Editor({ job, canEdit, back, done }: { job?: Job; canEdit: boolean; bac
           <div className="half"><Field label="Highest pay"><input className="ad-input" inputMode="decimal" value={d.max} placeholder="85000" onChange={(e) => set('max', e.target.value)} /></Field></div>
           <div className="half"><Field label="Currency">{select('currency', CURRENCIES)}</Field></div>
           <div className="half"><Field label="Paid by the">{select('per', ['year', 'hour'], { year: 'Year', hour: 'Hour' })}</Field></div>
-          {wide && <p className="w6 h" role="status" style={{ color: '#8a6116', margin: 0 }}>This range is wider than $50,000. Ontario caps advertised ranges at that for employers with 25 or more staff.</p>}
+          {wide && <p className="w6 h" role="status" style={{ color: '#7A5A1C', margin: 0 }}>This range is wider than $50,000. Ontario caps advertised ranges at that for employers with 25 or more staff.</p>}
           <div><Field label="Posted on"><input type="date" className="ad-input" value={d.posted} onChange={(e) => set('posted', e.target.value)} /></Field></div>
           <div><Field label="Last day to apply"><input type="date" className="ad-input" value={d.deadline} onChange={(e) => set('deadline', e.target.value)} /></Field></div>
 

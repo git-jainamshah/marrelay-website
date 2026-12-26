@@ -141,7 +141,7 @@ function FxCard({ fx, onSaved }: { fx: Stats['fx']; onSaved: () => void }) {
   return (
     <div className="ad-card" style={{ marginBottom: 18 }}>
       <div className="ad-kicker" style={{ marginBottom: 6 }}>Exchange rates to CAD</div>
-      <p className="ad-soft" style={{ fontSize: 12.5, marginBottom: 12 }}>1 unit of each currency equals this many Canadian dollars.{fx.updatedAt ? ` Last updated ${fmtDate(fx.updatedAt)}.` : ''}</p>
+      <p className="ad-soft" style={{ fontSize: 13, marginBottom: 12 }}>1 unit of each currency equals this many Canadian dollars.{fx.updatedAt ? ` Last updated ${fmtDate(fx.updatedAt)}.` : ''}</p>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-end' }}>
         {CURRENCIES.map((c) => (
           <label key={c} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>

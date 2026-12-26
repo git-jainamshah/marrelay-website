@@ -104,7 +104,7 @@ export default function LeadsDashboardPage() {
           <option value="offline">Offline leads</option>
           <option value="pitch">Pitches</option>
         </select>
-        {loading && <span className="ad-soft" style={{ fontSize: 12 }}>Updating…</span>}
+        {loading && <span className="ad-soft" style={{ fontSize: 13 }}>Updating…</span>}
       </div>
 
       <div className="ad-kpis four">
@@ -146,7 +146,7 @@ export default function LeadsDashboardPage() {
                   <td style={{ fontWeight: 500 }}>{c.company}</td>
                   <td className="ad-mut">{c.name}</td>
                   <td><span className="ad-badge grey">{STATUS_LABELS[c.status] ?? c.status}</span></td>
-                  <td className="ad-soft" style={{ fontSize: 12, textAlign: 'right', whiteSpace: 'nowrap' }}>{fmtDateTime(c.created)}</td>
+                  <td className="ad-soft" style={{ fontSize: 13, textAlign: 'right', whiteSpace: 'nowrap' }}>{fmtDateTime(c.created)}</td>
                 </tr>
               ))}
             </tbody>

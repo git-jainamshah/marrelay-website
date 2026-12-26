@@ -57,7 +57,7 @@ export default function LeadFilters({
   const activeCount = Object.entries(value).filter(([k, v]) => v && k !== 'q').length
 
   return (
-    <div className="ad-card" style={{ padding: 18 }}>
+    <div className="ad-card" style={{ }}>
       {/* Row 1: search + core selects */}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
         <div style={{ flex: 2, minWidth: 220 }}>

@@ -123,7 +123,7 @@ export default function AnnouncementsPage() {
       <div className="span2"><label className="ad-label">Message · wrap words in **double asterisks** to make them bold</label>
         <input className={input} value={bar.text} onChange={(e) => set({ text: e.target.value })} /></div>
       <div><label className="ad-label">Button link</label>
-        <input className={`${input} mono`} value={bar.ctaHref} placeholder="/pricing" onChange={(e) => set({ ctaHref: e.target.value })} /></div>
+        <input className={input} value={bar.ctaHref} placeholder="/pricing" onChange={(e) => set({ ctaHref: e.target.value })} /></div>
     </div>
   )
 
@@ -164,7 +164,7 @@ export default function AnnouncementsPage() {
 
               <div className="ad-card">
                 <label className="ad-label" htmlFor="ann-pages">Show it on these pages, one address per line (the home page is /)</label>
-                <textarea id="ann-pages" rows={4} className={`${input} mono`} value={(ann.pages ?? DEFAULT_PAGES).join('\n')}
+                <textarea id="ann-pages" rows={4} className={input} value={(ann.pages ?? DEFAULT_PAGES).join('\n')}
                   onChange={(e) => setAnn({ ...ann, pages: e.target.value.split('\n').map((x) => x.trim()) })} />
               </div>
             </div>
@@ -231,14 +231,14 @@ export default function AnnouncementsPage() {
                     <input className={input} value={promo.primaryLabel} onChange={(e) => setPromo({ ...promo, primaryLabel: e.target.value })} /></div>
                   {promo.template !== 'signup' && (
                     <div><label className="ad-label">Main button link</label>
-                      <input className={`${input} mono`} value={promo.primaryHref} placeholder="/contact" onChange={(e) => setPromo({ ...promo, primaryHref: e.target.value })} /></div>
+                      <input className={input} value={promo.primaryHref} placeholder="/contact" onChange={(e) => setPromo({ ...promo, primaryHref: e.target.value })} /></div>
                   )}
                   {promo.template !== 'signup' && (
                     <>
                       <div><label className="ad-label">Second button (optional)</label>
                         <input className={input} value={promo.secondaryLabel} onChange={(e) => setPromo({ ...promo, secondaryLabel: e.target.value })} /></div>
                       <div><label className="ad-label">Second button link</label>
-                        <input className={`${input} mono`} value={promo.secondaryHref} onChange={(e) => setPromo({ ...promo, secondaryHref: e.target.value })} /></div>
+                        <input className={input} value={promo.secondaryHref} onChange={(e) => setPromo({ ...promo, secondaryHref: e.target.value })} /></div>
                     </>
                   )}
                   <div><label className="ad-label">Show after (seconds)</label>

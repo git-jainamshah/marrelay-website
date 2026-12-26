@@ -81,7 +81,7 @@ export default function ApplicantsPage() {
           </div>
           <dl style={{ display: 'grid', gap: 12, fontSize: 14.5, margin: 0 }}>
             {[['Areas', open.areas], ['Hours', open.hours], ['Fine with fully remote', open.remote], ['Note', open.note]].filter(([, v]) => v).map(([k, v]) => (
-              <div key={k}><dt className="ad-soft" style={{ fontSize: 13 }}>{k}</dt><dd style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{v}</dd></div>
+              <div key={k}><dt className="ad-soft" style={{ fontSize: 13.5 }}>{k}</dt><dd style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{v}</dd></div>
             ))}
           </dl>
           <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', margin: '16px 0' }}>

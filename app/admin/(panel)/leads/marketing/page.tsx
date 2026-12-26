@@ -25,14 +25,14 @@ export default function LeadsMarketingPage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Lead sources</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
+          <p className="ad-page-desc">
             The same leads with their full acquisition story: channels, sources, campaigns, click IDs, and analytics identifiers.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="ad-page-actions">
           <Link href="/admin/leads" className="ad-btn-ghost"><ArrowLeft size={14} /> Simple view</Link>
           <Link href="/admin/leads/dashboard" className="ad-btn-ghost"><BarChart3 size={14} /> Dashboard</Link>
           {(['csv', 'xls', 'pdf'] as const).map((f) => (
@@ -61,26 +61,26 @@ export default function LeadsMarketingPage() {
               <tr key={l.id} className="clickable" onClick={() => setSelected(l)}>
                 <SelectRowCell show={canEdit} id={l.id} selected={sel.selected} toggle={sel.toggle} />
                 <td>
-                  <div style={{ fontWeight: 600 }}>{l.name || '-'}</div>
-                  <div className="ad-soft" style={{ fontSize: 12 }}>{l.public_id || `#${l.id}`} · {l.email}</div>
+                  <div style={{ fontWeight: 500 }}>{l.name || '-'}</div>
+                  <div className="ad-soft" style={{ fontSize: 13 }}>{l.public_id || `#${l.id}`} · {l.email}</div>
                 </td>
                 <td>{l.session_channel_group ? <span className="ad-badge blue">{l.session_channel_group}</span> : '-'}</td>
-                <td className="ad-mut" style={{ fontSize: 12.5 }}>{l.session_source ? `${l.session_source} / ${l.session_medium}` : '-'}</td>
-                <td className="ad-mut" style={{ fontSize: 12.5 }}>{l.session_campaign || '-'}</td>
-                <td className="ad-mut" style={{ fontSize: 12 }}>{[l.session_term, l.session_content].filter(Boolean).join(' / ') || '-'}</td>
-                <td className="ad-mut" style={{ fontSize: 12 }}>
-                  {l.first_channel_group ? <>{l.first_channel_group}<div className="ad-soft" style={{ fontSize: 11 }}>{l.first_source} / {l.first_medium}</div></> : '-'}
+                <td className="ad-mut" style={{ fontSize: 13 }}>{l.session_source ? `${l.session_source} / ${l.session_medium}` : '-'}</td>
+                <td className="ad-mut" style={{ fontSize: 13 }}>{l.session_campaign || '-'}</td>
+                <td className="ad-mut" style={{ fontSize: 13 }}>{[l.session_term, l.session_content].filter(Boolean).join(' / ') || '-'}</td>
+                <td className="ad-mut" style={{ fontSize: 13 }}>
+                  {l.first_channel_group ? <>{l.first_channel_group}<div className="ad-soft" style={{ fontSize: 12.5 }}>{l.first_source} / {l.first_medium}</div></> : '-'}
                 </td>
                 <td>
                   <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                    {clickBadges(l).map((b) => <span key={b} className="ad-chip" style={{ fontSize: 11 }}>{b}</span>)}
+                    {clickBadges(l).map((b) => <span key={b} className="ad-chip" style={{ fontSize: 12.5 }}>{b}</span>)}
                     {clickBadges(l).length === 0 && <span className="ad-soft">-</span>}
                   </div>
                 </td>
-                <td className="ad-mut" style={{ fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.landing_page}>{l.landing_page || '-'}</td>
-                <td className="ad-mut" style={{ fontSize: 12, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.referrer_url}>{l.referrer_url || '-'}</td>
-                <td className="ad-soft" style={{ fontSize: 11.5 }}>{l.ga_client_id || '-'}</td>
-                <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
+                <td className="ad-mut" style={{ fontSize: 13, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.landing_page}>{l.landing_page || '-'}</td>
+                <td className="ad-mut" style={{ fontSize: 13, maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={l.referrer_url}>{l.referrer_url || '-'}</td>
+                <td className="ad-soft" style={{ fontSize: 12.5 }}>{l.ga_client_id || '-'}</td>
+                <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
               </tr>
             ))}
             {leads.length === 0 && !loading && (

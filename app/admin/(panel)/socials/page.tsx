@@ -56,7 +56,7 @@ export default function SocialsPage() {
               <input className="ad-input" placeholder="@handle" value={s.label} onChange={(e) => set(i, { label: e.target.value })} />
             </div>
             <div style={{ flex: 1, minWidth: 220 }}>
-              <input className="ad-input mono" placeholder="https://…" value={s.href} onChange={(e) => set(i, { href: e.target.value })} />
+              <input className="ad-input" placeholder="https://…" value={s.href} onChange={(e) => set(i, { href: e.target.value })} />
             </div>
             <span className={`ad-badge ${s.enabled ? 'green' : 'grey'}`}>{s.enabled ? 'On site' : 'Hidden'}</span>
             <button className="ad-icon-btn danger" title="Remove"

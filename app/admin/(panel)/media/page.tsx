@@ -111,10 +111,10 @@ export default function ManageMediaPage() {
 
   return (
     <div style={{ maxWidth: 980 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 22 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>Photos & videos</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 8, maxWidth: 580 }}>
+          <p className="ad-page-desc">
             Swap any photo or video on the site. A change shows within a minute.
           </p>
         </div>
@@ -143,12 +143,12 @@ export default function ManageMediaPage() {
                           <b style={{ fontSize: 14 }}>{def.section}</b>
                           <span className="ad-badge grey">{def.kind === 'video' ? 'Video' : 'Picture'}</span>
                         </div>
-                        <div className="ad-soft" style={{ fontSize: 12, marginTop: 3 }}>
+                        <div className="ad-soft" style={{ fontSize: 13, marginTop: 3 }}>
                           {current.split('/').pop()}
                           {uses > 1 && <span> · this file also serves {uses - 1} other spot{uses > 2 ? 's' : ''}</span>}
                         </div>
                       </div>
-                      <button className="ad-btn" style={{ padding: '8px 16px', fontSize: 12.5 }}
+                      <button className="ad-btn" style={{ padding: '8px 16px', fontSize: 13 }}
                         onClick={() => { setChanging(def); setMode('library'); setChosenPath(null) }}>
                         <Replace size={14} /> Change
                       </button>
@@ -159,7 +159,7 @@ export default function ManageMediaPage() {
             </Section>
           )
         })}
-        <p className="ad-soft" style={{ fontSize: 12.5 }}>
+        <p className="ad-soft" style={{ fontSize: 13 }}>
           Site logos and the social sharing image are managed in Company Profile.
         </p>
       </div>
@@ -167,7 +167,7 @@ export default function ManageMediaPage() {
       {changing && (
         <Modal wide onClose={() => !busy && setChanging(null)}>
           <h3>{changing.page} - {changing.section}</h3>
-          <p className="ad-mut" style={{ fontSize: 13, marginBottom: 12 }}>
+          <p className="ad-mut" style={{ fontSize: 13.5, marginBottom: 12 }}>
             Currently: <b>{(slots[changing.key] ?? changing.defaultPath).split('/').pop()}</b>.
             Pick any {changing.kind === 'video' ? 'video' : 'picture'} - reuse is fine, a file can live in many spots.
           </p>
@@ -190,8 +190,8 @@ export default function ManageMediaPage() {
                           ? <video src={`${c.relPath}?v=${c.size}`} muted playsInline preload="metadata" />
                           : <img src={`${c.relPath}?v=${c.size}`} alt={c.filename} loading="lazy" style={{ objectFit: 'contain' }} />}
                       </div>
-                      <div style={{ padding: '6px 8px', fontSize: 11, textAlign: 'left' }}>
-                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600 }}>{c.filename}</div>
+                      <div style={{ padding: '6px 8px', fontSize: 12.5, textAlign: 'left' }}>
+                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>{c.filename}</div>
                         <div className="ad-soft">
                           {isCurrent ? 'current' : c.links.length ? `used ${c.links.length}x` : 'unused'} · {fmtSize(c.size)}
                         </div>
@@ -199,7 +199,7 @@ export default function ManageMediaPage() {
                     </button>
                   )
                 })}
-                {choices.length === 0 && <p className="ad-soft" style={{ fontSize: 13 }}>No {changing.kind === 'video' ? 'videos' : 'pictures'} in Storage yet.</p>}
+                {choices.length === 0 && <p className="ad-soft" style={{ fontSize: 13.5 }}>No {changing.kind === 'video' ? 'videos' : 'pictures'} in Storage yet.</p>}
               </div>
               <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
                 <button disabled={busy} onClick={() => setChanging(null)} className="ad-btn-ghost">Cancel</button>

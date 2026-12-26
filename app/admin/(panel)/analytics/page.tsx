@@ -100,10 +100,12 @@ export default function AnalyticsSeoPage() {
   return (
     <div className="space-y-10 max-w-4xl">
       <div>
+        <div className="ad-page-head"><div className="ad-page-head-main">
         <h1>Tracking & SEO</h1>
-        <p className="text-sm ad-mut mt-1">
+        <p className="ad-page-desc">
           Tag managers, custom scripts, and site-level SEO. Only linked tag managers ever load - if Tealium isn&apos;t linked, nothing Tealium-related is even requested.
         </p>
+        </div></div>
       </div>
 
       {toast && <div className="ad-alert ok">{toast}</div>}
@@ -111,15 +113,15 @@ export default function AnalyticsSeoPage() {
 
       {/* ---- Tag managers ---- */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Tag managers</h2>
+        <h2 className="text-lg font-medium">Tag managers</h2>
         {ENVS.map((env) => (
           <div key={env} className="ad-card">
-            <div className="text-xs ad-mut mb-3">{env}</div>
+            <div className="text-[13px] ad-mut mb-3">{env}</div>
             {tms.filter((t) => t.environment === env).map((t) => (
               <div key={t.id} className="flex items-center gap-3 py-2 border-b border-[#E4E6E8] last:border-0">
-                <span className="text-sm font-semibold w-28">{t.provider}</span>
+                <span className="text-sm font-medium w-28">{t.provider}</span>
                 <code className="text-sm text-[#0E0E0D] flex-1">{t.container_id}</code>
-                <label className="flex items-center gap-2 text-xs ad-mut">
+                <label className="flex items-center gap-2 text-[13px] ad-mut">
                   <input type="checkbox" checked={!!t.enabled}
                     onChange={async (e) => {
                       await fetch(`/api/admin/tag-managers/${t.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: e.target.checked }) })
@@ -132,24 +134,24 @@ export default function AnalyticsSeoPage() {
               </div>
             ))}
             {tms.filter((t) => t.environment === env).length === 0 && (
-              <p className="text-xs ad-soft">No tag managers linked to {env} - none will load there.</p>
+              <p className="text-[13px] ad-soft">No tag managers linked to {env} - none will load there.</p>
             )}
           </div>
         ))}
         <div className="flex gap-3 items-end flex-wrap ad-card">
           <div className="space-y-1">
-            <label className="text-xs ad-mut">Provider</label>
+            <label className="text-[13px] ad-mut">Provider</label>
             <select className={input} value={tmForm.provider} onChange={(e) => setTmForm({ ...tmForm, provider: e.target.value })}>
               <option value="gtm">Google Tag Manager</option>
               <option value="tealium">Tealium iQ</option>
             </select>
           </div>
           <div className="space-y-1 flex-1 min-w-48">
-            <label className="text-xs ad-mut">{tmForm.provider === 'gtm' ? 'Container ID (GTM-XXXXXXX)' : 'account/profile/env (e.g. marrelay/main/prod)'}</label>
+            <label className="text-[13px] ad-mut">{tmForm.provider === 'gtm' ? 'Container ID (GTM-XXXXXXX)' : 'account/profile/env (e.g. marrelay/main/prod)'}</label>
             <input className={`${input} w-full`} value={tmForm.containerId} onChange={(e) => setTmForm({ ...tmForm, containerId: e.target.value })} />
           </div>
           <div className="space-y-1">
-            <label className="text-xs ad-mut">Environment</label>
+            <label className="text-[13px] ad-mut">Environment</label>
             <select className={input} value={tmForm.environment} onChange={(e) => setTmForm({ ...tmForm, environment: e.target.value })}>
               {ENVS.map((e) => <option key={e} value={e}>{e}</option>)}
             </select>
@@ -164,8 +166,8 @@ export default function AnalyticsSeoPage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold">Custom scripts</h2>
-            <p className="text-xs ad-soft mt-0.5">Drag to set load order within each placement. Each script can fire before or right after the tag managers.</p>
+            <h2 className="text-lg font-medium">Custom scripts</h2>
+            <p className="text-[13px] ad-soft mt-0.5">Drag to set load order within each placement. Each script can fire before or right after the tag managers.</p>
           </div>
           <button onClick={() => setEditing({ location: 'head', timing: 'after_tm', environment: 'all', enabled: 1 })}
             className="ad-btn">
@@ -176,7 +178,7 @@ export default function AnalyticsSeoPage() {
           const rows = scripts.filter((s) => s.location === loc.key).sort((a, b) => a.sort_order - b.sort_order)
           return (
             <div key={loc.key} className="ad-card">
-              <div className="text-xs ad-mut mb-3">{loc.label}</div>
+              <div className="text-[13px] ad-mut mb-3">{loc.label}</div>
               {rows.map((s) => (
                 <div key={s.id} draggable
                   onDragStart={() => setDragId(s.id)}
@@ -185,11 +187,11 @@ export default function AnalyticsSeoPage() {
                   className={`flex items-center gap-3 py-2 border-b border-[#E4E6E8] last:border-0 cursor-grab ${dragId === s.id ? 'opacity-40' : ''}`}>
                   <GripVertical className="w-4 h-4 ad-soft" />
                   <span className="text-sm font-medium flex-1">{s.title}</span>
-                  <span className={`text-[11px] px-2 py-0.5 rounded-full border ${s.timing === 'before_tm' ? 'border-amber-700 text-[#8a6116]' : 'border-[#CDD0D4] ad-mut'}`}>
+                  <span className={`text-[12.5px] px-2 py-0.5 rounded-full border ${s.timing === 'before_tm' ? 'border-amber-700 text-[#7A5A1C]' : 'border-[#CCCCCC] ad-mut'}`}>
                     {s.timing === 'before_tm' ? 'before tag managers' : 'after tag managers'}
                   </span>
-                  <span className="text-[11px] ad-soft">{s.environment}</span>
-                  <label className="flex items-center gap-1.5 text-xs ad-mut">
+                  <span className="text-[12.5px] ad-soft">{s.environment}</span>
+                  <label className="flex items-center gap-1.5 text-[13px] ad-mut">
                     <input type="checkbox" checked={!!s.enabled}
                       onChange={async (e) => {
                         await fetch(`/api/admin/scripts/${s.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: e.target.checked }) })
@@ -202,7 +204,7 @@ export default function AnalyticsSeoPage() {
                     className="ad-soft hover:text-[#D7262C]"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
-              {rows.length === 0 && <p className="text-xs ad-soft">No scripts here.</p>}
+              {rows.length === 0 && <p className="text-[13px] ad-soft">No scripts here.</p>}
             </div>
           )
         })}
@@ -210,15 +212,15 @@ export default function AnalyticsSeoPage() {
 
       {/* ---- SEO ---- */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">SEO & robots.txt</h2>
+        <h2 className="text-lg font-medium">SEO & robots.txt</h2>
         <div className="ad-card space-y-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs ad-mut">Google site verification token</label>
+              <label className="text-[13px] ad-mut">Google site verification token</label>
               <input className={`${input} w-full`} value={seo.googleVerification} onChange={(e) => setSeo({ ...seo, googleVerification: e.target.value })} />
             </div>
             <div className="space-y-1">
-              <label className="text-xs ad-mut">Bing site verification token</label>
+              <label className="text-[13px] ad-mut">Bing site verification token</label>
               <input className={`${input} w-full`} value={seo.bingVerification} onChange={(e) => setSeo({ ...seo, bingVerification: e.target.value })} />
             </div>
           </div>
@@ -227,10 +229,10 @@ export default function AnalyticsSeoPage() {
         </div>
         <div className="ad-card space-y-4">
           <div className="space-y-1">
-            <label className="text-xs ad-mut">Extra robots.txt Disallow paths (one per line)</label>
-            <textarea rows={3} className={`${input} w-full font-mono`} value={robots.extraDisallow.join('\n')}
+            <label className="text-[13px] ad-mut">Extra robots.txt Disallow paths (one per line)</label>
+            <textarea rows={3} className={`${input} w-full`} value={robots.extraDisallow.join('\n')}
               onChange={(e) => setRobots({ ...robots, extraDisallow: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean) })} />
-            <p className="text-[11px] ad-soft">The admin panel is already hidden via auth + noindex headers and is deliberately not listed here (listing it would advertise it).</p>
+            <p className="text-[12.5px] ad-soft">The admin panel is already hidden via auth + noindex headers and is deliberately not listed here (listing it would advertise it).</p>
           </div>
           <button onClick={() => saveSetting('robots_txt', robots, 'robots.txt updated.')}
             className="ad-btn">Save robots.txt</button>
@@ -241,27 +243,27 @@ export default function AnalyticsSeoPage() {
       {editing && (
         <div className="ad-overlay" onClick={() => setEditing(null)}>
           <div className="ad-modal p-6 w-full max-w-2xl space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-lg font-bold">{editing.id ? 'Edit script' : 'Add script'}</div>
+            <div className="text-lg font-medium">{editing.id ? 'Edit script' : 'Add script'}</div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="space-y-1 md:col-span-2">
-                <label className="text-xs ad-mut">Script title</label>
+                <label className="text-[13px] ad-mut">Script title</label>
                 <input className={`${input} w-full`} value={editing.title || ''} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="e.g. Hotjar tracking" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs ad-mut">Placement</label>
+                <label className="text-[13px] ad-mut">Placement</label>
                 <select className={`${input} w-full`} value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })}>
                   {LOCATIONS.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs ad-mut">Timing vs tag managers</label>
+                <label className="text-[13px] ad-mut">Timing vs tag managers</label>
                 <select className={`${input} w-full`} value={editing.timing} onChange={(e) => setEditing({ ...editing, timing: e.target.value })}>
                   <option value="before_tm">Fire BEFORE tag managers</option>
                   <option value="after_tm">Fire right AFTER tag managers</option>
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs ad-mut">Environment</label>
+                <label className="text-[13px] ad-mut">Environment</label>
                 <select className={`${input} w-full`} value={editing.environment} onChange={(e) => setEditing({ ...editing, environment: e.target.value })}>
                   <option value="all">All environments</option>
                   {ENVS.map((e) => <option key={e} value={e}>{e}</option>)}
@@ -269,8 +271,8 @@ export default function AnalyticsSeoPage() {
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs ad-mut">Script code (raw JS or a full &lt;script&gt; tag)</label>
-              <textarea rows={8} className={`${input} w-full font-mono text-xs`} value={editing.code || ''} onChange={(e) => setEditing({ ...editing, code: e.target.value })} />
+              <label className="text-[13px] ad-mut">Script code (raw JS or a full &lt;script&gt; tag)</label>
+              <textarea rows={8} className={`${input} w-full text-[13px]`} value={editing.code || ''} onChange={(e) => setEditing({ ...editing, code: e.target.value })} />
             </div>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setEditing(null)} className="ad-btn-ghost">Cancel</button>

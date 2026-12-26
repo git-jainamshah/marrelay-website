@@ -43,7 +43,7 @@ function Avatar({ name, size = 26 }: { name: string; size?: number }) {
         width: size, height: size, borderRadius: '50%', flex: 'none',
         background: palette[h % palette.length], color: '#fff',
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: size * 0.4, fontWeight: 700, letterSpacing: 0.2,
+        fontSize: size * 0.4, fontWeight: 500, letterSpacing: 0.2,
       }}
     >{initials}</span>
   )
@@ -154,14 +154,14 @@ function Composer({
               onMouseEnter={() => setHi(i)} onMouseDown={(e) => { e.preventDefault(); pick(t) }}
             >
               <Avatar name={fullName(t)} size={22} />
-              <span style={{ fontWeight: 600 }}>{fullName(t)}</span>
-              <span className="ad-soft" style={{ fontSize: 11, marginLeft: 'auto' }}>{t.role}</span>
+              <span style={{ fontWeight: 500 }}>{fullName(t)}</span>
+              <span className="ad-soft" style={{ fontSize: 12.5, marginLeft: 'auto' }}>{t.role}</span>
             </button>
           ))}
         </div>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
-        <span className="ad-soft" style={{ fontSize: 11 }}>
+        <span className="ad-soft" style={{ fontSize: 12.5 }}>
           Type <b>@</b> to tag someone
         </span>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
@@ -224,7 +224,7 @@ function NoteEditor({
         }}
       />
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
-        <span className="ad-soft" style={{ fontSize: 11 }}>Esc to cancel · ⌘/Ctrl+Enter to save</span>
+        <span className="ad-soft" style={{ fontSize: 12.5 }}>Esc to cancel · ⌘/Ctrl+Enter to save</span>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
           <button className="ad-btn-ghost" onClick={onCancel}>Cancel</button>
           <button className="ad-btn" disabled={busy} onClick={save}>
@@ -253,7 +253,7 @@ function NoteCard({
   if (n.deleted) {
     return (
       <div className={`ad-note${isReply ? ' reply' : ''}`} style={{ opacity: 0.7 }}>
-        <div className="ad-soft" style={{ fontSize: 12.5, fontStyle: 'italic' }}>This note was deleted.</div>
+        <div className="ad-soft" style={{ fontSize: 13, fontStyle: 'italic' }}>This note was deleted.</div>
       </div>
     )
   }
@@ -262,17 +262,17 @@ function NoteCard({
       <Avatar name={n.author_name || n.author_email || '?'} size={isReply ? 22 : 26} />
       <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-          <b style={{ fontSize: 12.5 }}>{n.author_name || n.author_email}</b>
-          <span className="ad-soft" style={{ fontSize: 11 }} title={fmtDateTime(n.created_at)}>
+          <b style={{ fontSize: 13 }}>{n.author_name || n.author_email}</b>
+          <span className="ad-soft" style={{ fontSize: 12.5 }} title={fmtDateTime(n.created_at)}>
             {fmtRelative(n.created_at)}
           </span>
-          {n.edited && <span className="ad-soft" style={{ fontSize: 10.5 }}>(edited)</span>}
+          {n.edited && <span className="ad-soft" style={{ fontSize: 12 }}>(edited)</span>}
         </div>
 
         {isEditing ? (
           <NoteEditor initial={n.body} busy={busy} onSave={onSaveEdit} onCancel={onCancelEdit} />
         ) : (
-          <div style={{ fontSize: 13, marginTop: 3 }}>
+          <div style={{ fontSize: 13.5, marginTop: 3 }}>
             <Body text={n.body} mentions={n.mentions} />
           </div>
         )}
@@ -362,7 +362,7 @@ export default function LeadActivityThread({
       <div className="ad-kicker" style={{ margin: '18px 0 8px', display: 'flex', alignItems: 'center', gap: 10 }}>
         <span>Notes &amp; Activity</span>
         {meta.lastActivityAt && (
-          <span className="ad-soft" style={{ fontSize: 11, textTransform: 'none', letterSpacing: 0 }}>
+          <span className="ad-soft" style={{ fontSize: 12.5, textTransform: 'none', letterSpacing: 0 }}>
             last update {fmtRelative(meta.lastActivityAt)}
           </span>
         )}
@@ -386,16 +386,16 @@ export default function LeadActivityThread({
           />
         </div>
       ) : (
-        <p className="ad-soft" style={{ fontSize: 12, marginBottom: 10 }}>
+        <p className="ad-soft" style={{ fontSize: 13, marginBottom: 10 }}>
           View-only access - you can read the activity log but not add notes.
         </p>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {intakeNote && (
-          <div style={{ background: '#fff', border: '1px solid var(--rule)', borderRadius: 10, padding: '10px 12px' }}>
-            <div className="ad-soft" style={{ fontSize: 11, marginBottom: 4 }}>Original note (at intake)</div>
-            <div style={{ fontSize: 13, whiteSpace: 'pre-wrap' }}>{intakeNote}</div>
+          <div style={{ background: '#fff', border: '1px solid var(--rule)', borderRadius: 0, padding: '10px 12px' }}>
+            <div className="ad-soft" style={{ fontSize: 12.5, marginBottom: 4 }}>Original note (at intake)</div>
+            <div style={{ fontSize: 13.5, whiteSpace: 'pre-wrap' }}>{intakeNote}</div>
           </div>
         )}
 
@@ -435,7 +435,7 @@ export default function LeadActivityThread({
         ))}
 
         {thread.length === 0 && !intakeNote && (
-          <p className="ad-soft" style={{ fontSize: 13 }}>No notes yet. Add the first update to start the activity log.</p>
+          <p className="ad-soft" style={{ fontSize: 13.5 }}>No notes yet. Add the first update to start the activity log.</p>
         )}
       </div>
     </>

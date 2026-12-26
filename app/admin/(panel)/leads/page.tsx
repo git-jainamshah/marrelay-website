@@ -51,14 +51,14 @@ export default function LeadsPage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
-        <div>
+      <div className="ad-page-head">
+        <div className="ad-page-head-main">
           <h1>All leads</h1>
-          <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>
+          <p className="ad-page-desc">
             {leads.length} lead{leads.length === 1 ? '' : 's'}.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="ad-page-actions">
           {/* Demo data is a QA/DEV testing aid. Never offered on production, where
               the leads table holds real customer records. */}
           {role === 'admin' && !isProduction && (
@@ -95,18 +95,18 @@ export default function LeadsPage() {
                 <tr key={l.id} className="clickable" onClick={() => setSelected(l)}>
                   <SelectRowCell show={canEdit} id={l.id} selected={sel.selected} toggle={sel.toggle} />
                   <td>
-                    <div style={{ fontWeight: 600 }}>{l.name || '-'}</div>
-                    {l.phone && <div style={{ fontSize: 12.5, fontWeight: 500 }}>{l.phone}</div>}
-                    <div className="ad-soft" style={{ fontSize: 12 }}>{l.public_id || `#${l.id}`} · {l.email}{l.company ? ` · ${l.company}` : ''}</div>
+                    <div style={{ fontWeight: 500 }}>{l.name || '-'}</div>
+                    {l.phone && <div style={{ fontSize: 13, fontWeight: 500 }}>{l.phone}</div>}
+                    <div className="ad-soft" style={{ fontSize: 13 }}>{l.public_id || `#${l.id}`} · {l.email}{l.company ? ` · ${l.company}` : ''}</div>
                   </td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{serviceNames(ex.services) || '-'}</td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{ex.budget || '-'}</td>
-                  <td style={{ fontSize: 12 }}>{l.session_channel_group ? <span className="ad-badge grey">{l.session_channel_group}</span> : '-'}</td>
-                  <td className="ad-mut" style={{ fontSize: 12.5 }}>{FORM_LABELS[l.form_type] ?? l.form_type}</td>
-                  <td style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{serviceNames(ex.services) || '-'}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{ex.budget || '-'}</td>
+                  <td style={{ fontSize: 13 }}>{l.session_channel_group ? <span className="ad-badge grey">{l.session_channel_group}</span> : '-'}</td>
+                  <td className="ad-mut" style={{ fontSize: 13 }}>{FORM_LABELS[l.form_type] ?? l.form_type}</td>
+                  <td style={{ fontSize: 13, whiteSpace: 'nowrap' }}>
                     {l.owner_name || <span className="ad-soft">Unassigned</span>}
                   </td>
-                  <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
+                  <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDateTime(l.created_at)}</td>
                   <td onClick={(e) => e.stopPropagation()}>
                     {canEdit ? (
                       <select value={l.status} onChange={(e) => setStatus(l.id, e.target.value)}

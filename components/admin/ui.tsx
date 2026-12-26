@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Eye, EyeOff, ChevronDown } from 'lucide-react'
 
 /** Password input with show/hide eye toggle. */
@@ -18,7 +18,7 @@ export function PasswordInput(props: {
       <input
         type={show ? 'text' : 'password'}
         className="ad-input"
-        style={{ paddingRight: 42 }}
+        style={{ paddingRight: 34 }}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
         placeholder={props.placeholder}
@@ -32,7 +32,7 @@ export function PasswordInput(props: {
         aria-label={show ? 'Hide password' : 'Show password'}
         onClick={() => setShow(!show)}
         style={{
-          position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)',
+          position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)',
           background: 'transparent', border: 0, cursor: 'pointer', color: 'var(--ink-mut)', display: 'flex', padding: 4,
         }}
       >
@@ -60,7 +60,7 @@ export function Section({
         <div>
           {kicker && <div className="ad-kicker" style={{ marginBottom: 4 }}>{kicker}</div>}
           <h2>{title}</h2>
-          {subtitle && <div className="ad-mut" style={{ fontSize: 13, marginTop: 3 }}>{subtitle}</div>}
+          {subtitle && <div className="ad-mut" style={{ fontSize: 13.5, marginTop: 3 }}>{subtitle}</div>}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           {right && <span onClick={(e) => e.stopPropagation()}>{right}</span>}
@@ -84,9 +84,16 @@ export function Toggle({ checked, onChange, ariaLabel }: { checked: boolean; onC
 
 /** Modal wrapper. */
 export function Modal({ onClose, wide, children }: { onClose?: () => void; wide?: boolean; children: React.ReactNode }) {
+  const close = useRef(onClose)
+  close.current = onClose
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current?.() }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [])
   return (
     <div className="ad-overlay" onClick={onClose}>
-      <div className={`ad-modal ${wide ? 'wide' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div className={`ad-modal ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>

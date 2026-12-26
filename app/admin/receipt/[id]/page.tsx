@@ -76,7 +76,7 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
               <img src={company.logoIcon || '/assets/marrelay-mark.png'} alt={company.name} width={44} height={44} />
               <div>
                 <div className="rcpt-serif" style={{ fontSize: 23 }}>{company.name || 'Marrelay'}</div>
-                <div style={{ fontSize: 12, color: '#6A6964' }}>{company.tagline || 'Digital studio'}</div>
+                <div style={{ fontSize: 13, color: '#6A6964' }}>{company.tagline || 'Digital studio'}</div>
               </div>
             </div>
             <div style={{ marginTop: 12 }}>
@@ -86,8 +86,8 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
           </div>
           <div style={{ textAlign: 'right' }}>
             <div className="rcpt-serif" style={{ fontSize: 28 }}>{docTitle}</div>
-            <div style={{ fontSize: 13, color: '#6A6964' }}>{inv.invoice_number}</div>
-            <span style={{ display: 'inline-block', marginTop: 6, fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.1em', padding: '4px 12px', borderRadius: 999, background: isPaid ? '#E7F3EC' : balance > 0 ? '#FCEEEF' : '#F2F1EC', color: isPaid ? '#2F6B4F' : balance > 0 ? '#D7262C' : '#6A6964' }}>{INVOICE_STATUS_LABELS[state] || state}</span>
+            <div style={{ fontSize: 13.5, color: '#6A6964' }}>{inv.invoice_number}</div>
+            <span style={{ display: 'inline-block', marginTop: 6, fontSize: 10, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '.1em', padding: '4px 12px', borderRadius: 999, background: isPaid ? '#E7F3EC' : balance > 0 ? '#FCEEEF' : '#F2F1EC', color: isPaid ? '#2F6B4F' : balance > 0 ? '#D7262C' : '#6A6964' }}>{INVOICE_STATUS_LABELS[state] || state}</span>
           </div>
         </div>
 
@@ -95,20 +95,20 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 30, marginTop: 24 }}>
           <div style={{ flex: 1 }}>
             <div className="rcpt-label" style={{ marginBottom: 6 }}>From</div>
-            <div style={{ fontWeight: 600 }}>{company.name || 'Marrelay'}</div>
-            {[company.addressLine1, company.addressLine2].filter(Boolean).map((l, i) => <div key={i} style={{ fontSize: 13, color: '#2B2B30' }}>{l}</div>)}
-            {company.email && <div style={{ fontSize: 13, color: '#2B2B30' }}>{company.email}</div>}
-            {company.phone && <div style={{ fontSize: 13, color: '#2B2B30' }}>{company.phone}</div>}
+            <div style={{ fontWeight: 500 }}>{company.name || 'Marrelay'}</div>
+            {[company.addressLine1, company.addressLine2].filter(Boolean).map((l, i) => <div key={i} style={{ fontSize: 13.5, color: '#2B2B30' }}>{l}</div>)}
+            {company.email && <div style={{ fontSize: 13.5, color: '#2B2B30' }}>{company.email}</div>}
+            {company.phone && <div style={{ fontSize: 13.5, color: '#2B2B30' }}>{company.phone}</div>}
           </div>
           <div style={{ flex: 1 }}>
             <div className="rcpt-label" style={{ marginBottom: 6 }}>Bill to</div>
-            <div style={{ fontWeight: 600, fontSize: 16 }}>{inv.client_company || inv.client_name}</div>
-            {inv.client_company && <div style={{ fontSize: 13, color: '#2B2B30', marginTop: 3 }}>Billed to: {inv.client_name}</div>}
-            {inv.client_address && <div style={{ fontSize: 13, color: '#2B2B30', whiteSpace: 'pre-wrap', marginTop: 3 }}>{inv.client_address}</div>}
-            {inv.client_email && <div style={{ fontSize: 13, color: '#2B2B30', marginTop: 3 }}>{inv.client_email}</div>}
-            {inv.client_phone && <div style={{ fontSize: 13, color: '#2B2B30' }}>{inv.client_phone}</div>}
+            <div style={{ fontWeight: 500, fontSize: 16 }}>{inv.client_company || inv.client_name}</div>
+            {inv.client_company && <div style={{ fontSize: 13.5, color: '#2B2B30', marginTop: 3 }}>Billed to: {inv.client_name}</div>}
+            {inv.client_address && <div style={{ fontSize: 13.5, color: '#2B2B30', whiteSpace: 'pre-wrap', marginTop: 3 }}>{inv.client_address}</div>}
+            {inv.client_email && <div style={{ fontSize: 13.5, color: '#2B2B30', marginTop: 3 }}>{inv.client_email}</div>}
+            {inv.client_phone && <div style={{ fontSize: 13.5, color: '#2B2B30' }}>{inv.client_phone}</div>}
           </div>
-          <div style={{ textAlign: 'right', fontSize: 13, minWidth: 150 }}>
+          <div style={{ textAlign: 'right', fontSize: 13.5, minWidth: 150 }}>
             {inv.project_name && <div style={{ marginBottom: 6 }}><span style={{ color: '#6A6964' }}>Project</span><br /><b>{inv.project_name}</b></div>}
             <div><span style={{ color: '#6A6964' }}>Issued</span><br />{fmtDate(inv.issue_date)}</div>
             {inv.due_date && <div style={{ marginTop: 6 }}><span style={{ color: '#6A6964' }}>Due</span><br />{fmtDate(inv.due_date)}</div>}
@@ -143,12 +143,12 @@ export default async function ReceiptPage({ params }: { params: { id: string } }
           </div>
         </div>
 
-        {inv.notes && <div style={{ marginTop: 24, fontSize: 13, color: '#2B2B30', textAlign: 'center' }}><b>Notes:</b> {inv.notes}</div>}
+        {inv.notes && <div style={{ marginTop: 24, fontSize: 13.5, color: '#2B2B30', textAlign: 'center' }}><b>Notes:</b> {inv.notes}</div>}
 
-        <div style={{ marginTop: 30, paddingTop: 16, borderTop: '1px solid #E7E5DE', fontSize: 12, color: '#6A6964', textAlign: 'center' }}>
+        <div style={{ marginTop: 30, paddingTop: 16, borderTop: '1px solid #E7E5DE', fontSize: 13, color: '#6A6964', textAlign: 'center' }}>
           {isPaid ? 'Thank you - this invoice has been paid in full.' : balance > 0 ? `Please remit ${money(balance, cur)} by ${inv.due_date ? fmtDate(inv.due_date) : 'the due date'}.` : 'Thank you for your business.'}
           <br />Questions? {company.email || 'hello@marrelay.com'}{company.phone ? ` · ${company.phone}` : ''}
-          <br /><a href={SITE_URL} style={{ color: '#D7262C', fontWeight: 600, textDecoration: 'none' }}>{SITE_URL.replace(/^https?:\/\//, '')}</a>
+          <br /><a href={SITE_URL} style={{ color: '#D7262C', fontWeight: 500, textDecoration: 'none' }}>{SITE_URL.replace(/^https?:\/\//, '')}</a>
         </div>
       </div>
     </div>

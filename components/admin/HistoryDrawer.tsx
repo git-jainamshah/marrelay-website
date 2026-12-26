@@ -86,7 +86,7 @@ export default function HistoryDrawer({ settingKey, onClose, onRestored }: { set
         </header>
 
         <div className="ad-drawer-body">
-          {versions === null && <p className="ad-mut" style={{ fontSize: 13 }}>Loading…</p>}
+          {versions === null && <p className="ad-mut" style={{ fontSize: 13.5 }}>Loading…</p>}
           {versions && versions.length === 0 && (
             <div className="ad-empty">
               <b>No versions yet</b>

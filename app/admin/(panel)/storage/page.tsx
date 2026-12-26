@@ -138,7 +138,7 @@ export default function StoragePage() {
       {/* Gallery */}
       {groups.map((g) => (
         <div key={g.title || 'all'}>
-          {g.title && <div className="text-sm font-semibold ad-mut mb-3">{g.title}</div>}
+          {g.title && <div className="text-sm font-medium ad-mut mb-3">{g.title}</div>}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {g.items.map((m) => {
               const isLinked = m.links.length > 0
@@ -151,15 +151,15 @@ export default function StoragePage() {
                         <img src={`${m.relPath}?v=${m.size}`} alt={m.filename} loading="lazy" className="w-full h-full object-cover" />}
                   </div>
                   <div className="p-2.5">
-                    <div className="text-xs font-medium truncate">{m.filename}</div>
-                    <div className="text-[11px] ad-soft">{fmtSize(m.size)} · {fmtDate(m.addedAt)}</div>
+                    <div className="text-[13px] font-medium truncate">{m.filename}</div>
+                    <div className="text-[12.5px] ad-soft">{fmtSize(m.size)} · {fmtDate(m.addedAt)}</div>
                   </div>
                   <button
                     onClick={() => isLinked
                       ? setBlocked({ msg: `"${m.filename}" is linked on the production site and can't be deleted. Replace it from Photos & videos instead.`, links: m.links })
                       : setConfirmDel(m)}
                     title={isLinked ? 'Linked on the live site - deletion blocked' : 'Delete'}
-                    className={`absolute top-2 right-2 p-2 rounded-lg transition ${
+                    className={`absolute top-2 right-2 p-2  transition ${
                       isLinked
                         ? 'bg-[#EDEFF1]/90 ad-soft cursor-not-allowed'
                         : 'bg-[#D7262C] text-white opacity-0 group-hover:opacity-100 hover:bg-[#D7262C]'
@@ -167,7 +167,7 @@ export default function StoragePage() {
                     {isLinked ? <Lock className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
                   </button>
                   {isLinked && (
-                    <span className="absolute top-2 left-2 text-[10px] bg-[#e6f0ea] text-[#35624d] border border-[#b7cdc0] px-2 py-0.5 rounded">
+                    <span className="absolute top-2 left-2 text-[12.5px] bg-[#e6f0ea] text-[#35624d] border border-[#b7cdc0] px-2 py-0.5 rounded">
                       Live
                     </span>
                   )}
@@ -183,7 +183,7 @@ export default function StoragePage() {
       {confirmDel && (
         <div className="ad-overlay" onClick={() => setConfirmDel(null)}>
           <div className="ad-modal p-6 w-full max-w-sm space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-lg font-bold">Delete {confirmDel.filename}?</div>
+            <div className="text-lg font-medium">Delete {confirmDel.filename}?</div>
             <p className="text-sm ad-mut">This permanently removes the file from storage. This can&apos;t be undone.</p>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setConfirmDel(null)} className="ad-btn-ghost">Cancel</button>
@@ -199,7 +199,7 @@ export default function StoragePage() {
       {blocked && (
         <div className="ad-overlay" onClick={() => setBlocked(null)}>
           <div className="ad-modal p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-lg font-bold text-[#D7262C]">Can&apos;t delete - file is in use</div>
+            <div className="text-lg font-medium text-[#D7262C]">Can&apos;t delete - file is in use</div>
             <p className="text-sm text-[#0E0E0D]">{blocked.msg}</p>
             {blocked.links.length > 0 && (
               <ul className="text-sm ad-mut list-disc pl-5 space-y-1">

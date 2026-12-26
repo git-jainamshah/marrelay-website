@@ -51,15 +51,15 @@ function LegalEditor({ settingKey, title, pagePath }: { settingKey: SettingKey; 
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
-        <span className="ad-mut" style={{ fontSize: 13 }}>
+        <span className="ad-mut" style={{ fontSize: 13.5 }}>
           Last updated: <b>{fmtFull(doc.updatedAt)}</b> - updates automatically on every save.
         </span>
         <div style={{ display: 'flex', gap: 10 }}>
           <HistoryButton settingKey={settingKey} onRestored={onRestored} />
-          <a href={pagePath} target="_blank" className="ad-btn-ghost" style={{ padding: '7px 14px', fontSize: 12.5 }}>
+          <a href={pagePath} target="_blank" className="ad-btn-ghost" style={{ padding: '7px 14px', fontSize: 13 }}>
             <ExternalLink size={14} /> View live page
           </a>
-          <button onClick={save} disabled={busy || !dirty} className="ad-btn" style={{ padding: '8px 16px', fontSize: 12.5 }}>
+          <button onClick={save} disabled={busy || !dirty} className="ad-btn" style={{ padding: '8px 16px', fontSize: 13 }}>
             <Save size={14} /> {busy ? 'Saving…' : dirty ? `Save ${title}` : 'Saved'}
           </button>
         </div>

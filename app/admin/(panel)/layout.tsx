@@ -16,7 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="ad-card" style={{ maxWidth: 460 }}>
           <h2 style={{ color: 'var(--brand-ink)', marginBottom: 8 }}>Database not connected</h2>
           <p style={{ fontSize: 14, marginBottom: 8 }}>{e?.message || 'The admin backend could not reach its database.'}</p>
-          <p className="ad-mut" style={{ fontSize: 12.5 }}>
+          <p className="ad-mut" style={{ fontSize: 13 }}>
             On Vercel: Storage → Create Database → Neon Postgres, connect it to this project, then redeploy.
             Locally: add DATABASE_URL to .env.local.
           </p>

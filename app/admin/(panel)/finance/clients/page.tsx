@@ -58,21 +58,23 @@ export default function ClientsPage() {
 
   return (
     <div className="max-w-6xl">
+      <div className="ad-page-head"><div className="ad-page-head-main">
       <h1>Clients & projects</h1>
-      <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Each client holds one or more projects. Invoices bill against a project, and totals roll up here and on the Revenue dashboard.</p>
+      <p className="ad-page-desc">Each client holds one or more projects. Invoices bill against a project, and totals roll up here and on the Revenue dashboard.</p>
+      </div></div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))', gap: 20, marginTop: 18, alignItems: 'start' }}>
         {/* clients list */}
         <div>
           <button className="ad-btn" style={{ width: '100%' }} onClick={() => setShowAdd((v) => !v)}><Plus size={14} /> Add client</button>
           {showAdd && (
-            <div className="ad-card" style={{ padding: 16, marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div className="ad-card" style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <input className="ad-input" placeholder="Client name *" value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} />
               <input className="ad-input" placeholder="Company" value={cf.company} onChange={(e) => setCf({ ...cf, company: e.target.value })} />
               <input className="ad-input" placeholder="Email" value={cf.email} onChange={(e) => setCf({ ...cf, email: e.target.value })} />
               <input className="ad-input" placeholder="Phone" value={cf.phone} onChange={(e) => setCf({ ...cf, phone: e.target.value })} />
               <textarea className="ad-input" rows={3} placeholder={'Billing address (one line each)\nStreet address\nCity, Province, Postal\nCountry'} value={cf.address} onChange={(e) => setCf({ ...cf, address: e.target.value })} />
-              {err && <div style={{ color: 'var(--brand-ink)', fontSize: 12.5 }}>{err}</div>}
+              {err && <div style={{ color: 'var(--brand-ink)', fontSize: 13 }}>{err}</div>}
               <button className="ad-btn" disabled={!cf.name.trim()} onClick={addClient}>Save client</button>
             </div>
           )}
@@ -81,33 +83,33 @@ export default function ClientsPage() {
               <div key={c.id} onClick={() => setSel(c)}
                 className="ad-card" style={{ padding: 14, cursor: 'pointer', borderColor: sel?.id === c.id ? 'var(--brand)' : undefined, borderWidth: sel?.id === c.id ? 1.5 : 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <div style={{ fontWeight: 600 }}>{c.name}</div>
-                  <span className="ad-soft" style={{ fontSize: 11 }}>{c.public_id}</span>
+                  <div style={{ fontWeight: 500 }}>{c.name}</div>
+                  <span className="ad-soft" style={{ fontSize: 12.5 }}>{c.public_id}</span>
                 </div>
-                {c.company && <div className="ad-soft" style={{ fontSize: 12 }}>{c.company}</div>}
-                <div className="ad-mut" style={{ fontSize: 11.5, marginTop: 6, display: 'flex', gap: 12 }}>
+                {c.company && <div className="ad-soft" style={{ fontSize: 13 }}>{c.company}</div>}
+                <div className="ad-mut" style={{ fontSize: 12.5, marginTop: 6, display: 'flex', gap: 12 }}>
                   <span>{c.project_count} project{c.project_count === 1 ? '' : 's'}</span>
                   <span>Billed {fmtMoney(c.billed)}</span>
                   <span>Paid {fmtMoney(c.collected)}</span>
                 </div>
               </div>
             ))}
-            {!clients.length && <p className="ad-soft" style={{ fontSize: 13, padding: 10 }}>No clients yet. Add your first above.</p>}
+            {!clients.length && <p className="ad-soft" style={{ fontSize: 13.5, padding: 10 }}>No clients yet. Add your first above.</p>}
           </div>
         </div>
 
         {/* selected client detail */}
         <div>
           {!sel ? (
-            <div className="ad-card" style={{ padding: 30, textAlign: 'center' }} ><p className="ad-soft">Select a client to see and add projects.</p></div>
+            <div className="ad-card" style={{ textAlign: 'center' }} ><p className="ad-soft">Select a client to see and add projects.</p></div>
           ) : (
             <div>
-              <div className="ad-card" style={{ padding: 20 }}>
+              <div className="ad-card" style={{ }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
                     <h2 style={{ margin: 0 }}>{sel.name}</h2>
-                    <div className="ad-soft" style={{ fontSize: 12.5 }}>{[sel.company, sel.email, sel.phone].filter(Boolean).join(' · ')}</div>
-                    {sel.address && <div className="ad-mut" style={{ fontSize: 12.5, marginTop: 4, whiteSpace: 'pre-wrap' }}>{sel.address}</div>}
+                    <div className="ad-soft" style={{ fontSize: 13 }}>{[sel.company, sel.email, sel.phone].filter(Boolean).join(' · ')}</div>
+                    {sel.address && <div className="ad-mut" style={{ fontSize: 13, marginTop: 4, whiteSpace: 'pre-wrap' }}>{sel.address}</div>}
                   </div>
                   <button className="ad-icon-btn" title="Delete client" onClick={() => delClient(sel)}><Trash2 size={15} /></button>
                 </div>
@@ -118,7 +120,7 @@ export default function ClientsPage() {
 
               {/* projects */}
               <div className="ad-kicker" style={{ marginTop: 20 }}>Projects</div>
-              <div className="ad-card" style={{ padding: 16, marginTop: 8, display: 'grid', gridTemplateColumns: '1.4fr 1fr auto auto auto', gap: 10, alignItems: 'end' }}>
+              <div className="ad-card" style={{ marginTop: 8, display: 'grid', gridTemplateColumns: '1.4fr 1fr auto auto auto', gap: 10, alignItems: 'end' }}>
                 <Labeled label="New project name"><input className="ad-input" value={pf.name} onChange={(e) => setPf({ ...pf, name: e.target.value })} placeholder="e.g. Website rebuild" /></Labeled>
                 <Labeled label="Description"><input className="ad-input" value={pf.description} onChange={(e) => setPf({ ...pf, description: e.target.value })} /></Labeled>
                 <Labeled label="Status"><select className="ad-input" value={pf.status} onChange={(e) => setPf({ ...pf, status: e.target.value })}>{PROJECT_STATUSES.map((s) => <option key={s} value={s}>{PROJECT_STATUS_LABELS[s]}</option>)}</select></Labeled>
@@ -128,22 +130,22 @@ export default function ClientsPage() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
                 {projects.map((p) => (
-                  <div key={p.id} className="ad-card" style={{ padding: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                  <div key={p.id} className="ad-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                     <div>
-                      <div style={{ fontWeight: 600 }}>{p.name} <span className="ad-badge grey" style={{ marginLeft: 6, fontSize: 10 }}>{PROJECT_STATUS_LABELS[p.status]}</span></div>
-                      <div className="ad-soft" style={{ fontSize: 11.5 }}>{p.public_id} · {p.currency} · {p.invoice_count} invoice{p.invoice_count === 1 ? '' : 's'}</div>
+                      <div style={{ fontWeight: 500 }}>{p.name} <span className="ad-badge grey" style={{ marginLeft: 6, fontSize: 10 }}>{PROJECT_STATUS_LABELS[p.status]}</span></div>
+                      <div className="ad-soft" style={{ fontSize: 12.5 }}>{p.public_id} · {p.currency} · {p.invoice_count} invoice{p.invoice_count === 1 ? '' : 's'}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                       <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontWeight: 600, fontSize: 13 }}>{fmtMoney(p.billed, p.currency)}</div>
-                        <div className="ad-soft" style={{ fontSize: 11 }}>paid {fmtMoney(p.collected, p.currency)}</div>
+                        <div style={{ fontWeight: 500, fontSize: 13.5 }}>{fmtMoney(p.billed, p.currency)}</div>
+                        <div className="ad-soft" style={{ fontSize: 12.5 }}>paid {fmtMoney(p.collected, p.currency)}</div>
                       </div>
-                      <Link href={`/admin/finance/invoices?project=${p.id}`} className="ad-btn-ghost" style={{ fontSize: 12 }}>New invoice</Link>
+                      <Link href={`/admin/finance/invoices?project=${p.id}`} className="ad-btn-ghost" style={{ fontSize: 13 }}>New invoice</Link>
                       <button className="ad-icon-btn" title="Delete project" onClick={() => delProject(p)}><Trash2 size={14} /></button>
                     </div>
                   </div>
                 ))}
-                {!projects.length && <p className="ad-soft" style={{ fontSize: 13, padding: 8 }}>No projects yet. Add one above.</p>}
+                {!projects.length && <p className="ad-soft" style={{ fontSize: 13.5, padding: 8 }}>No projects yet. Add one above.</p>}
               </div>
             </div>
           )}
@@ -154,8 +156,8 @@ export default function ClientsPage() {
 }
 
 function Stat({ label, v }: { label: string; v: string }) {
-  return <div><div style={{ fontFamily: 'var(--serif)', fontSize: 20, fontWeight: 700 }}>{v}</div><div className="ad-soft" style={{ fontSize: 11 }}>{label}</div></div>
+  return <div><div style={{ fontSize: 20, fontWeight: 500 }}>{v}</div><div className="ad-soft" style={{ fontSize: 12.5 }}>{label}</div></div>
 }
 function Labeled({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="ad-soft" style={{ fontSize: 11 }}>{label}</span>{children}</label>
+  return <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}><span className="ad-soft" style={{ fontSize: 12.5 }}>{label}</span>{children}</label>
 }

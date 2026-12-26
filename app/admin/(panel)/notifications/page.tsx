@@ -81,7 +81,7 @@ export default function NotificationsPage() {
   const list = (key: 'to' | 'cc', label: string, hint: string) => c && (
     <div style={{ marginTop: 18 }}>
       <label className="ad-label">{label}</label>
-      <p className="ad-soft" style={{ fontSize: 12, margin: '0 0 8px' }}>{hint}</p>
+      <p className="ad-soft" style={{ fontSize: 13, margin: '0 0 8px' }}>{hint}</p>
       {c[key].map((addr, i) => (
         <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
           <input className={`ad-input${addr && !isEmail(addr) ? ' invalid' : ''}`} value={addr} placeholder="name@example.com"
@@ -107,7 +107,7 @@ export default function NotificationsPage() {
             <>
               <AlertTriangle size={15} style={{ verticalAlign: -3, marginRight: 6 }} />
               <b>Microsoft 365 is not connected yet, so nothing will send.</b>
-              <div style={{ marginTop: 6, fontSize: 12.5 }}>
+              <div style={{ marginTop: 6, fontSize: 13 }}>
                 Missing in the hosting environment: {status.missing.join(', ')}. Everything else on this page can be set up now and will start working the moment those are added.
               </div>
             </>
@@ -131,7 +131,7 @@ export default function NotificationsPage() {
 
             <div className="ad-card">
               <label className="ad-label">Sent from</label>
-              <p className="ad-soft" style={{ fontSize: 12, margin: '0 0 8px' }}>
+              <p className="ad-soft" style={{ fontSize: 13, margin: '0 0 8px' }}>
                 A real mailbox in your Microsoft 365 tenant. An alias on its own will be rejected by Microsoft.
               </p>
               <input className={`ad-input${c.from && !isEmail(c.from) ? ' invalid' : ''}`} value={c.from} onChange={(e) => setC({ ...c, from: e.target.value })} />
@@ -143,7 +143,7 @@ export default function NotificationsPage() {
                 <button className="ad-btn-ghost sm" onClick={sendTest} disabled={testing || dirty}>
                   <Send size={14} /> {testing ? 'Sending…' : 'Send a test email'}
                 </button>
-                <span className="ad-soft" style={{ fontSize: 12 }}>
+                <span className="ad-soft" style={{ fontSize: 13 }}>
                   {dirty ? 'Save your changes first, then send a test.' : 'Sends a sample alert to the addresses above. No lead is created.'}
                 </span>
               </div>
@@ -168,7 +168,7 @@ export default function NotificationsPage() {
                   <div className="ad-card">
                     <label className="ad-label">Subject line</label>
                     <MacroInput value={tpl.subject} onChange={(v) => setTpl({ ...tpl, subject: v })} />
-                    {preview && <p className="ad-soft" style={{ fontSize: 12, margin: '6px 0 0' }}>Appears as: <b>{preview.subject}</b></p>}
+                    {preview && <p className="ad-soft" style={{ fontSize: 13, margin: '6px 0 0' }}>Appears as: <b>{preview.subject}</b></p>}
 
                     <div style={{ marginTop: 16 }}>
                       <label className="ad-label">Opening line (optional)</label>
@@ -182,11 +182,11 @@ export default function NotificationsPage() {
                       <label className="ad-label">Footer note</label>
                       <MacroInput value={tpl.footerNote} onChange={(v) => setTpl({ ...tpl, footerNote: v })} />
                     </div>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 18, fontSize: 13 }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 18, fontSize: 13.5 }}>
                       <input type="checkbox" checked={tpl.showScore} onChange={(e) => setTpl({ ...tpl, showScore: e.target.checked })} />
                       Show the importance score
                     </label>
-                    <p className="ad-soft" style={{ fontSize: 12, margin: '8px 0 0', lineHeight: 1.55 }}>
+                    <p className="ad-soft" style={{ fontSize: 13, margin: '8px 0 0', lineHeight: 1.55 }}>
                       Scored out of 5, mostly on the budget asked for, lifted by how urgent the timeline is and by whether they gave a company, a phone number and a real message.
                     </p>
                   </div>
@@ -209,7 +209,7 @@ export default function NotificationsPage() {
             </section>
           )}
 
-          <p className="ad-soft" style={{ fontSize: 12, lineHeight: 1.6 }}>
+          <p className="ad-soft" style={{ fontSize: 13, lineHeight: 1.6 }}>
             Replies go to the person who enquired, so you can answer straight from the alert. If an alert ever fails to send, the lead is still saved;
             email is never allowed to block a submission.
           </p>

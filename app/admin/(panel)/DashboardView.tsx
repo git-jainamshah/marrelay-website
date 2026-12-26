@@ -61,12 +61,12 @@ export default function DashboardView({ firstName, role }: { firstName: string; 
   const k = s?.kpis
   return (
     <div className="ad-page ad-dash">
-      <div className="ad-page-head" style={{ marginBottom: 22 }}>
+      <div className="ad-page-head">
         <div className="ad-page-head-main">
           <h1>{greeting}, {firstName}</h1>
           <p className="ad-page-desc">
-            {SITE_HOST} · Eastern time{!isProduction && <> · <b>{envLabel} data, not the live site</b></>}
-            {updated && <span className="ad-soft"> · updated {fmtRelative(updated.toISOString())}</span>}
+            {SITE_HOST}, Eastern time
+            {updated && <span className="ad-soft">, updated {fmtRelative(updated.toISOString())}</span>}
           </p>
         </div>
         <div className="ad-page-actions">
@@ -107,9 +107,9 @@ export default function DashboardView({ firstName, role }: { firstName: string; 
               <tbody>
                 {s.recent.slice(0, 6).map((l: any) => (
                   <tr key={l.id}>
-                    <td><div style={{ fontWeight: 500 }}>{l.name || 'Unnamed'}</div><div className="ad-soft" style={{ fontSize: 12 }}>{l.company || FORM_LABELS[l.form_type] || l.form_type || ''}</div></td>
+                    <td><div style={{ fontWeight: 500 }}>{l.name || 'Unnamed'}</div><div className="ad-soft" style={{ fontSize: 13 }}>{l.company || FORM_LABELS[l.form_type] || l.form_type || ''}</div></td>
                     <td><span className={`ad-badge ${STATUS_CLASS[l.status] || 'grey'}`}>{STATUS_LABELS[l.status] ?? l.status ?? 'New'}</span></td>
-                    <td className="ad-soft" style={{ fontSize: 12, whiteSpace: 'nowrap', textAlign: 'right' }} title={fmtDateTime(l.created_at)}>{fmtRelative(l.created_at)}</td>
+                    <td className="ad-soft" style={{ fontSize: 13, whiteSpace: 'nowrap', textAlign: 'right' }} title={fmtDateTime(l.created_at)}>{fmtRelative(l.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

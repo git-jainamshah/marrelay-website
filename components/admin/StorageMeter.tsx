@@ -82,7 +82,7 @@ export default function StorageMeter({ media, role, compact }: { media: MediaLit
           ) : (
             <button className="ad-btn-ghost sm" onClick={() => { setGb(String(limit / 1024 ** 3)); setEditing(true) }}><Pencil size={13} /> Change limit</button>
           )}
-          <span className="ad-soft" style={{ fontSize: 12 }}>Administrators only. Applies to the whole site.</span>
+          <span className="ad-soft" style={{ fontSize: 13 }}>Administrators only. Applies to the whole site.</span>
         </div>
       )}
     </div>

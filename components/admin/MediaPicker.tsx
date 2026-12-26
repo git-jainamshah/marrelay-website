@@ -28,7 +28,7 @@ export function MediaField({ value, onChange, label, hint, accept = 'photo' }: {
             <button type="button" className="ad-btn-ghost sm" onClick={() => setOpen(true)}><Images size={14} /> {value ? 'Change' : 'Choose'}</button>
             {value && <button type="button" className="ad-btn-ghost sm" onClick={() => onChange('')}><X size={14} /> Remove</button>}
           </div>
-          {value ? <code className="path">{value}</code> : hint && <p className="ad-soft" style={{ fontSize: 12, margin: '6px 0 0' }}>{hint}</p>}
+          {value ? <code className="path">{value}</code> : hint && <p className="ad-soft" style={{ fontSize: 13, margin: '6px 0 0' }}>{hint}</p>}
         </div>
       </div>
       {open && <MediaPicker accept={accept} onClose={() => setOpen(false)} onPick={(p) => { onChange(p); setOpen(false) }} />}
@@ -97,7 +97,7 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
               </div>
             )}
             <footer className="ad-picker-foot">
-              <span className="ad-soft" style={{ fontSize: 12 }}>{sel ? sel : 'Click a file, then Use it. Double-click to use straight away.'}</span>
+              <span className="ad-soft" style={{ fontSize: 13 }}>{sel ? sel : 'Click a file, then Use it. Double-click to use straight away.'}</span>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button className="ad-btn-ghost sm" onClick={onClose}>Cancel</button>
                 <button className="ad-btn sm" disabled={!sel} onClick={() => sel && onPick(sel)}>Use this file</button>
