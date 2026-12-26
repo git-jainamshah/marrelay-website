@@ -765,24 +765,37 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .v-jf select:focus-visible { outline: 2px solid var(--v-ink); outline-offset: 2px; }
 .v3 .v-jnone { padding: 28px 0; color: var(--v-mut); }
 
-.v3 .v-role { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 4vw, 64px) clamp(32px, 7vw, 120px); padding-top: clamp(170px, 14vw, 220px); padding-bottom: var(--v-gap); align-items: start; }
-.v3 .v-role header { grid-column: 1 / -1; display: grid; justify-items: start; gap: 18px; }
-.v3 .v-role h1 { font-size: clamp(38px, 5.6vw, 84px); line-height: .98; font-weight: 500; letter-spacing: -.05em; text-wrap: balance; }
-.v3 .v-role .ex { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: var(--v-mut); }
-.v3 .v-role .test { padding: 8px 14px; background: #F3DEDC; font-size: 14px; }
-.v3 .v-role aside { grid-column: 2; grid-row: 2; position: sticky; top: 130px; }
-.v3 .v-role .bd { grid-column: 1; grid-row: 2; display: grid; gap: clamp(32px, 3.4vw, 52px); font-size: 17px; line-height: 1.6; }
-.v3 .v-role dl { margin: 0 0 24px; border-top: 1px solid var(--v-ink); }
-.v3 .v-role dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--v-line); font-size: 15px; }
-.v3 .v-role dt { color: var(--v-mut); }
-.v3 .v-role dd { margin: 0; text-align: right; }
-.v3 .v-role h2 { margin-bottom: 12px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -.035em; }
-.v3 .v-role .bd p { max-width: 38em; color: var(--v-mut); text-wrap: pretty; }
+.v3 .v-role { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(36px, 4vw, 60px) clamp(40px, 8vw, 140px); padding-top: clamp(160px, 12vw, 190px); padding-bottom: var(--v-gap); align-items: start; }
+.v3 .v-role header, .v3 .v-role .facts, .v3 .v-role .more { grid-column: 1 / -1; }
+.v3 .v-role header { display: grid; justify-items: start; }
+.v3 .v-role .test { margin-top: 22px; padding: 8px 14px; background: #F3DEDC; font-size: 14px; }
+.v3 .v-role .cat { margin-top: clamp(26px, 3vw, 44px); font-size: 15px; color: var(--v-mut-2); }
+.v3 .v-role h1 { margin-top: 10px; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+.v3 .v-role .ex { margin-top: 16px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: var(--v-mut); }
+.v3 .v-role .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); margin: 0; border-top: 1px solid var(--v-ink); }
+.v3 .v-role .facts > div { padding: 18px 0 20px; border-bottom: 1px solid var(--v-line); }
+.v3 .v-role dt { margin-bottom: 4px; font-size: 13.5px; color: var(--v-mut-2); }
+.v3 .v-role dd { margin: 0; font-size: 16px; line-height: 1.4; }
+.v3 .v-role aside { grid-column: 2; position: sticky; top: 130px; padding: 28px; background: #EEF1F6; font-size: 15px; line-height: 1.5; color: var(--v-mut); }
+.v3 .v-role aside h2 { margin-bottom: 6px; color: var(--v-ink); font-size: 22px; }
+.v3 .v-role aside .btn { width: 100%; justify-content: center; margin: 20px 0 16px; }
+.v3 .v-role aside .po { font-size: 13.5px; color: var(--v-mut-2); }
+.v3 .v-role .bd { grid-column: 1; grid-row: 3; display: grid; gap: clamp(40px, 4vw, 60px); max-width: 720px; font-size: 16.5px; line-height: 1.6; }
+.v3 .v-role h2 { margin-bottom: 14px; font-size: clamp(23px, 1.9vw, 28px); font-weight: 500; letter-spacing: -.035em; }
+.v3 .v-role h3 { margin-bottom: 8px; font-size: 16.5px; font-weight: 500; letter-spacing: -.01em; }
+.v3 .v-role .gp + .gp { margin-top: 26px; }
+.v3 .v-role .bd p, .v3 .v-role .bd li { color: var(--v-mut); text-wrap: pretty; }
 .v3 .v-role .bd p + p { margin-top: 12px; }
-.v3 .v-role .bd .pay { font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -.03em; color: var(--v-ink); }
-.v3 .v-role ul { list-style: none; margin: 0; padding: 0; }
-.v3 .v-role li { padding: 11px 0; border-bottom: 1px solid var(--v-line); }
-.v3 .v-role .bd .btn { margin-top: 24px; }
+.v3 .v-role .bd .pay { font-size: clamp(20px, 1.7vw, 25px); letter-spacing: -.025em; color: var(--v-ink); }
+.v3 .v-role .bd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.v3 .v-role .bd li { position: relative; padding-left: 20px; }
+.v3 .v-role .bd li::before { content: ''; position: absolute; left: 2px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--v-mut-2); }
+.v3 .v-role .nt { padding-top: 28px; border-top: 1px solid var(--v-line); font-size: 14.5px; }
+.v3 .v-role .nt h2 { font-size: 19px; }
+.v3 .v-role .nt b { font-weight: 500; color: var(--v-ink); }
+.v3 .v-role .stick { display: none; }
+.v3 .v-role .more { margin-top: clamp(20px, 3vw, 48px); }
+.v3 .v-role .more h2 { margin-bottom: 22px; }
 
 .v3 .v-apply { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 0; background: #fff; color: var(--v-ink); overflow: auto; box-shadow: 0 40px 90px -20px rgba(14, 24, 28, .5); }
 .v3 .v-apply::backdrop { background: rgba(14, 24, 28, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -813,9 +826,17 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 
 @media (max-width: 860px) {
   .v3 .v-role, .v3 .v-wi { grid-template-columns: minmax(0, 1fr); }
-  .v3 .v-role { padding-top: 150px; }
-  .v3 .v-role aside, .v3 .v-role .bd { grid-column: 1; grid-row: auto; }
-  .v3 .v-role aside { position: static; }
+  .v3 .v-role { padding-top: 140px; }
+  .v3 .v-role .bd { grid-row: auto; }
+  .v3 .v-role .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .v3 .v-role .facts > div { padding: 14px 0 16px; }
+  .v3 .v-role dd { font-size: 15px; }
+  .v3 .v-role aside { display: none; }
+  /* Apply stays within reach while the posting is on screen */
+  .v3 .v-role .stick { display: block; position: sticky; z-index: 5; bottom: max(14px, env(safe-area-inset-bottom)); }
+  .v3 .v-role .stick { justify-self: center; width: min(100%, 420px); }
+  .v3 .v-role .stick > .btn { width: 100%; justify-content: center; border-radius: 999px; }
+  html[data-consent-open] .v3 .v-role .stick { visibility: hidden; }
 }
 @media (max-width: 560px) {
   .v3 .v-role .btn, .v3 .v-apply .btn, .v3 .v-wif .btn { width: 100%; justify-content: center; }

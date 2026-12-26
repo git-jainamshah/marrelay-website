@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ApplyNow from '@/components/careers/ApplyNow'
-import { ABOUT_COMPANY, CAREERS_EMAIL, deadlineOf, findRole, openRoles, payOf, placeOf } from '@/lib/careers'
+import { ABOUT_COMPANY, CAREERS_EMAIL, deadlineOf, findRole, jobLd, openRoles, payOf, payShort, placeOf, postedOf, similarTo } from '@/lib/careers'
 import { OG_IMAGES } from '@/lib/og'
 
 export const revalidate = 3600
@@ -25,32 +25,72 @@ export default function RolePage({ params }: { params: { id: string } }) {
   const r = findRole(params.id)
   if (!r) notFound()
   const apply = <ApplyNow title={r.title} id={r.id} email={CAREERS_EMAIL} applyUrl={r.applyUrl} />
-  const facts = [['Category', r.field], ['Location', placeOf(r)], ['Hours', r.type], ['Setup', r.setup], ['Job ID', r.id], ['Apply by', deadlineOf(r)]]
+  const contract = r.type.toLowerCase().includes('contract')
+  const facts = [['Location', placeOf(r)], ['Job type', r.type], ['Work setup', r.setup], ['Pay range', payOf(r)], ['Apply by', deadlineOf(r)], ['Job ID', r.id]]
   return (
     <article className="v-wrap v-role">
+      {!r.sample && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobLd(r)).replace(/</g, '\\u003c') }} />}
       <header>
         <Link href="/careers#roles" className="v-link">← All roles</Link>
+        {r.sample && <p className="test">Test posting. It never shows on the live site.</p>}
+        <p className="cat">{r.field}</p>
         <h1>{r.title}</h1>
         <p className="ex">{r.summary}</p>
-        {r.sample && <p className="test">Test posting. It never shows on the live site.</p>}
       </header>
+
+      <dl className="facts">{facts.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+
       <aside>
-        <dl>{facts.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+        <h2>Interested?</h2>
+        <p>Send us your resume by {deadlineOf(r)}.</p>
         {apply}
+        <p className="po">Posted {postedOf(r)}</p>
       </aside>
+
       <div className="bd">
-        <section><h2>About the company</h2><p>{ABOUT_COMPANY}</p></section>
-        <section><h2>Job description</h2>{r.description.map((p) => <p key={p}>{p}</p>)}</section>
-        <section><h2>What you will do</h2><ul>{r.duties.map((x) => <li key={x}>{x}</li>)}</ul></section>
-        <section><h2>Key qualifications</h2><ul>{r.qualifications.map((x) => <li key={x}>{x}</li>)}</ul></section>
-        <section><h2>Expected salary range</h2><p className="pay">{payOf(r)}</p><p>Where you land in the range depends on your experience and skills.</p></section>
+        <section><h2>About the role</h2>{r.description.map((p) => <p key={p}>{p}</p>)}</section>
         <section>
-          <h2>How to apply</h2>
-          <p>Apply by {deadlineOf(r)}. {r.vacancy ? 'This posting is for an existing vacancy.' : 'This posting is for a future opening, not a current vacancy.'}</p>
-          <p>We welcome applications from everyone who can do this work. If you need accommodation at any point in the hiring process, tell us and we will work it out with you.</p>
-          {apply}
+          <h2>What you will do</h2>
+          {r.duties.map((d) => <div key={d.t} className="gp"><h3>{d.t}</h3><List items={d.items} /></div>)}
+        </section>
+        <section>
+          <h2>Qualifications</h2>
+          <div className="gp"><h3>What you need</h3><List items={r.qualifications} /></div>
+          <div className="gp"><h3>Nice to have</h3><List items={r.plus} /></div>
+        </section>
+        <section>
+          <h2>Pay</h2>
+          <p className="pay">{payOf(r)}</p>
+          <p>Where you land in the range depends on your experience, skills and location. {r.pay.per === 'hour' ? 'Hourly roles are paid for the hours you work.' : 'This is a salaried role.'}{contract ? ' This is contract work, so you invoice for your hours.' : ''}</p>
+        </section>
+        <section><h2>About Marrelay</h2><p>{ABOUT_COMPANY}</p></section>
+        <section className="nt">
+          <h2>Good to know</h2>
+          <p><b>Vacancy.</b> {r.vacancy ? 'This posting is for an existing vacancy.' : 'This posting is for a future opening, not a current vacancy.'}</p>
+          <p><b>Equal opportunity.</b> We welcome applications from everyone who can do this work. If you need accommodation at any point in the hiring process, tell us and we will work it out with you.</p>
+          <p><b>Recruiters.</b> We only accept resumes sent by the candidate. We do not pay fees for unsolicited resumes.</p>
         </section>
       </div>
+
+      <div className="stick">{apply}</div>
+
+      {similarTo(r).length > 0 && <section className="more">
+        <h2>Similar roles</h2>
+        <ul className="v-join">
+          {similarTo(r).map((x) => (
+            <li key={x.id}>
+              <Link href={`/careers/${x.id.toLowerCase()}`}>
+                <span className="t"><small>{x.field}</small><b>{x.title}</b></span>
+                <span className="w">{x.city}, {x.country}<em>{x.setup}</em></span>
+                <span className="p">{payShort(x)}<em>{x.type}</em></span>
+                <i aria-hidden="true">→</i>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>}
     </article>
   )
 }
+
+const List = ({ items }: { items: string[] }) => <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
