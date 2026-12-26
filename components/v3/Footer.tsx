@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from 'react'
+import { ConsentLink } from '@/components/consent/Consent'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { SOCIALS } from '@/lib/social'
@@ -51,7 +52,7 @@ export default function Footer() {
   return (
     <>
       {/* the homepage, contact and service pages carry their own form */}
-      {pathname !== '/contact' && pathname !== '/' && !pathname.startsWith('/services/') && (
+      {pathname !== '/contact' && pathname !== '/' && pathname !== '/pricing' && !pathname.startsWith('/services/') && (
         <section className="v-dark v-band">
           <div className="v-wrap v-band-in">
             <h2 data-reveal>
@@ -106,6 +107,8 @@ export default function Footer() {
             <div>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
+              <Link href="/cookies">Cookies</Link>
+              <ConsentLink />
               <button type="button" onClick={openSearch}>Search</button>
             </div>
           </div>

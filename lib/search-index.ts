@@ -141,6 +141,11 @@ export const SEARCH_INDEX: SearchDoc[] = [
     description: 'How we handle your personal data.',
     keywords: ['privacy', 'privacy policy', 'data', 'gdpr', 'cookies', 'legal'],
   },
+  {
+    title: 'Cookie Policy', url: '/cookies', section: 'Legal',
+    description: 'The cookies we use and how to change your choice.',
+    keywords: ['cookies', 'cookie policy', 'consent', 'privacy', 'legal'],
+  },
 ]
 
 /** Score + rank docs for a query. Higher score = better match. */

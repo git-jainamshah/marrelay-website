@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   if (!v) return NextResponse.json({ error: 'That version no longer exists.' }, { status: 404 })
 
   let value: any = v.value
-  if ((key === 'legal_terms' || key === 'legal_privacy') && value && typeof value === 'object') {
+  if ((key.startsWith('legal_')) && value && typeof value === 'object') {
     value = { ...value, updatedAt: new Date().toISOString() }
   }
   await recordSettingVersion(key, value, auth.user.email, `Restored version #${id}`)

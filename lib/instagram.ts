@@ -4,7 +4,7 @@
  *
  * Setup: put a long-lived token in INSTAGRAM_ACCESS_TOKEN (see ENVIRONMENTS.md).
  * Without one, or if Instagram fails, this returns no posts and the section
- * is not rendered. The token stays on the server.
+ * shows our own photographs in the same frames. The token stays on the server.
  */
 import { createHash } from 'crypto'
 import { getEnabledSocials } from '@/lib/site-config'

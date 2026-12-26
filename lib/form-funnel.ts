@@ -5,6 +5,8 @@
  * fields got filled, whether it failed validation, and whether it converted.
  * Fire-and-forget: a tracking failure must never affect the form.
  */
+import { local, session } from '@/analytics/storage'
+
 const VID_KEY = 'mr_vid'
 const SID_KEY = 'mr_sid'
 
@@ -13,10 +15,10 @@ function rid() {
 }
 function ids() {
   try {
-    let v = localStorage.getItem(VID_KEY)
-    if (!v) { v = rid(); localStorage.setItem(VID_KEY, v) }
-    let s = sessionStorage.getItem('mr_traffic_session_id') || sessionStorage.getItem(SID_KEY)
-    if (!s) { s = rid(); sessionStorage.setItem(SID_KEY, s) }
+    let v = local.getItem(VID_KEY)
+    if (!v) { v = rid(); local.setItem(VID_KEY, v) }
+    let s = session.getItem('mr_traffic_session_id') || session.getItem(SID_KEY)
+    if (!s) { s = rid(); session.setItem(SID_KEY, s) }
     return { visitorId: v, sessionId: s }
   } catch { return { visitorId: '', sessionId: '' } }
 }

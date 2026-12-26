@@ -3,11 +3,12 @@
 /**
  * First-party page-view beacon. Reuses the site's own traffic identification
  * (channel group, source/medium, session id) so the admin's numbers agree with
- * the attribution already stored on leads. No cookies: the visitor id lives in
- * the visitor's own localStorage and is a random string, not a person.
+ * the attribution already stored on leads. The visitor id is a
+ * random string, not a person, and is only saved once analytics is allowed.
  */
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { local, session } from '@/analytics/storage'
 import { getTrafficData } from '@/analytics/traffic-identification'
 
 const VID_KEY = 'mr_vid'
@@ -18,16 +19,16 @@ function id() {
 }
 function visitorId() {
   try {
-    let v = localStorage.getItem(VID_KEY)
-    if (!v) { v = id(); localStorage.setItem(VID_KEY, v) }
+    let v = local.getItem(VID_KEY)
+    if (!v) { v = id(); local.setItem(VID_KEY, v) }
     return v
   } catch { return '' }
 }
 function sessionId(fallback: string) {
   try {
     if (fallback) return fallback
-    let v = sessionStorage.getItem(SID_KEY)
-    if (!v) { v = id(); sessionStorage.setItem(SID_KEY, v) }
+    let v = session.getItem(SID_KEY)
+    if (!v) { v = id(); session.setItem(SID_KEY, v) }
     return v
   } catch { return '' }
 }

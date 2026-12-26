@@ -3,6 +3,9 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react'
 import type { InstagramFeed } from '@/lib/instagram'
+import { rimg } from '@/lib/img'
+
+const STAND_INS = ['/assets/scenes/sea-pastel.jpg', '/assets/scenes/tree-hill.jpg', '/assets/scenes/stairs-wood.jpg']
 
 /**
  * The newest posts from Instagram in the site's own frames. Reels play muted
@@ -27,7 +30,7 @@ export default function StudioReels({ href, handle, posts }: InstagramFeed) {
     return () => io.disconnect()
   }, [])
 
-  if (!posts.length) return null
+  const live = posts.length > 0
 
   const toggle = () => {
     wants.current = !playing
@@ -40,13 +43,19 @@ export default function StudioReels({ href, handle, posts }: InstagramFeed) {
       <div className="v-reels">
         <div className="l" data-reveal>
           <h2 className="v-h2">From the studio.</h2>
-          <p className="v-body">The latest from our Instagram.</p>
+          <p className="v-body">{live ? 'The latest from our Instagram.' : 'New work and short films, on Instagram.'}</p>
           <div className="ctas">
             <a href={href} target="_blank" rel="noopener noreferrer" className="v-link" data-dl-event="cta_click" data-dl-location="instagram_feed">Follow {handle} →</a>
             {hasVideo && <button type="button" className="v-link" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>}
           </div>
         </div>
         <div className="r" ref={box}>
+          {/* Until Instagram is connected (or if it is down): same frames, our own photographs */}
+          {!live && STAND_INS.map((src, i) => (
+            <a key={src} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${handle} on Instagram`} tabIndex={i ? -1 : 0} data-reveal data-delay={String(i + 1)}>
+              <img {...rimg(src, '(max-width: 760px) 33vw, 22vw')} alt="" loading="lazy" decoding="async" />
+            </a>
+          ))}
           {posts.map((p, i) => (
             <a key={p.id} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Open on Instagram: ${p.caption || 'latest post'}`} data-reveal data-delay={String(i + 1)}>
               <img src={p.image} alt="" loading="lazy" decoding="async" />

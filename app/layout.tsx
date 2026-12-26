@@ -27,6 +27,7 @@ import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'
 import { SITE_URL, isProduction } from '@/lib/env'
+import { CONSENT_HEAD } from '@/lib/consent'
 
 // ISR: pages stay statically served (fast) but refresh within 60s, so
 // admin changes (scripts, pricing, announcement copy) go live within a minute.
@@ -179,13 +180,9 @@ export default async function RootLayout({
       className={GeistSans.variable}
     >
       <head>
-        {/* The consent banner is the Largest Contentful Paint on first visit:
-            GTM loads, GTM loads Cookiebot, Cookiebot loads its SDK, then the
-            dialog paints. Opening these connections early takes the DNS and
-            TLS handshakes off that critical path. */}
+        {/* Consent defaults (all denied) must run before Tag Manager. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_HEAD }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://consent.cookiebot.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://consentcdn.cookiebot.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <script

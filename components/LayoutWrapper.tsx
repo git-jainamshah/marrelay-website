@@ -9,6 +9,7 @@ import TrafficInit from './TrafficInit';
 import AutoTrack from '@/analytics/AutoTrack';
 import PageViews from './PageViews';
 import MobileCta from './v3/MobileCta';
+import ConsentBanner from './consent/Consent';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       </main>
       <Footer />
       <MobileCta />
+      <ConsentBanner />
       <RevealInit />
       <PromoBanner />
       <TrafficInit />

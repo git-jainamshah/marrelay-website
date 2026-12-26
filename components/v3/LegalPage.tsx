@@ -23,8 +23,8 @@ function splitSections(html: string) {
 }
 
 export default function LegalPage({
-  title, active, intro, doc,
-}: { title: string; active: 'privacy' | 'terms'; intro: string; doc: Doc }) {
+  title, active, intro, doc, children,
+}: { title: string; active: 'privacy' | 'terms' | 'cookies'; intro: string; doc: Doc; children?: React.ReactNode }) {
   const { intro: introHtml, sections } = splitSections(doc.html)
   return (
     <>
@@ -32,6 +32,7 @@ export default function LegalPage({
         <nav className="v-legal-tabs" aria-label="Legal pages">
           <Link href="/privacy" className={active === 'privacy' ? 'on' : undefined}>Privacy Policy</Link>
           <Link href="/terms" className={active === 'terms' ? 'on' : undefined}>Terms of Service</Link>
+          <Link href="/cookies" className={active === 'cookies' ? 'on' : undefined}>Cookie Policy</Link>
         </nav>
         <div className="v-legal-title">
           <h1 data-reveal>{title}</h1>
@@ -54,6 +55,7 @@ export default function LegalPage({
           </aside>
         )}
         <div className="v-legal-body">
+          {children}
           {introHtml && <div className="v-lsec"><div className="c legal-copy" dangerouslySetInnerHTML={{ __html: introHtml }} /></div>}
           {sections.map((s) => (
             <div key={s.id} id={s.id} className="v-lsec">

@@ -127,6 +127,7 @@ const PAGE_LABELS: Record<string, string> = {
   abstracts: 'Abstracts page',
   terms: 'Terms page',
   privacy: 'Privacy page',
+  cookies: 'Cookies page',
   'services/web-development': 'Web Development service page',
   'services/data-analytics': 'Data & Analytics service page',
   'services/social': 'Social service page',

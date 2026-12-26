@@ -72,8 +72,8 @@ function LegalEditor({ settingKey, title, pagePath }: { settingKey: SettingKey; 
 export default function LegalPage() {
   return (
     <div className="ad-page" style={{ maxWidth: 900 }}>
-      <PageHeader kicker="Site Content" title="Terms & Privacy"
-        description="Edit the copy of both legal pages. Every save refreshes the “Last Updated” date on the live page and keeps the previous wording in History, so you can always go back." />
+      <PageHeader kicker="Site Content" title="Terms, Privacy & Cookies"
+        description="Edit the copy of the legal pages. Every save refreshes the “Last Updated” date on the live page and keeps the previous wording in History, so you can always go back." />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Section kicker="/terms" title="Terms of Service" defaultOpen>
@@ -81,6 +81,9 @@ export default function LegalPage() {
         </Section>
         <Section kicker="/privacy" title="Privacy Policy" defaultOpen={false}>
           <LegalEditor settingKey="legal_privacy" title="Privacy" pagePath="/privacy" />
+        </Section>
+        <Section kicker="/cookies" title="Cookie Policy" defaultOpen={false}>
+          <LegalEditor settingKey="legal_cookies" title="Cookies" pagePath="/cookies" />
         </Section>
       </div>
     </div>

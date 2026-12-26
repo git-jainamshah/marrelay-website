@@ -106,7 +106,7 @@ export default async function Home() {
       {/* LAUNCH SPRINT */}
       <SprintAd price={sprintPrice} image={slots['home-sprint-photo']} />
 
-      {/* FROM THE STUDIO (live Instagram posts; renders nothing until connected) */}
+      {/* FROM THE STUDIO (live Instagram posts; our own photographs until connected) */}
       <StudioReels {...ig} />
 
       {/* JOURNAL */}

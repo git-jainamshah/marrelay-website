@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { X } from 'lucide-react'
+import { readConsent } from '@/lib/consent'
 import { getTrafficData } from '@/analytics/traffic-identification'
 import { trackFormView, trackFormStart, trackLead } from '@/analytics/events'
 import { createFormTracker } from '@/lib/form-funnel'
@@ -37,6 +38,14 @@ export default function PromoBanner() {
   const [consentErr, setConsentErr] = useState(false)
   const [phoneErr, setPhoneErr] = useState(false)
   const [busy, setBusy] = useState(false)
+  // one question at a time: the pop-up waits for the cookie choice
+  const [asked, setAsked] = useState(false)
+  useEffect(() => {
+    if (readConsent()) { setAsked(true); return }
+    const done = () => setAsked(true)
+    window.addEventListener('mr:consent', done)
+    return () => window.removeEventListener('mr:consent', done)
+  }, [])
   const startedRef = useRef(false)
   const funnel = useMemo(() => createFormTracker('promo-signup', 'promo-banner'), [])
   const onFirstInteract = () => {
@@ -47,6 +56,7 @@ export default function PromoBanner() {
   }
 
   useEffect(() => {
+    if (!asked) return
     fetch('/api/public/site-config')
       .then((r) => r.json())
       .then((d) => {
@@ -62,7 +72,7 @@ export default function PromoBanner() {
         return () => clearTimeout(t)
       })
       .catch(() => {})
-  }, [funnel])
+  }, [funnel, asked])
 
   if (!cfg || !open) return null
 

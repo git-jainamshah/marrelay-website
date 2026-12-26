@@ -51,6 +51,8 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'about-image', page: 'About page', pageUrl: '/about', section: 'Full-width photo', kind: 'photo', defaultPath: '/assets/crowd.jpg' },
   // ---- Contact ----
   { key: 'contact-form-image', page: 'Contact page', pageUrl: '/contact', section: 'Form side photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
+  // ---- Pricing ----
+  { key: 'pricing-photo', page: 'Pricing page', pageUrl: '/pricing', section: 'Any project - photo', kind: 'photo', defaultPath: '/assets/scenes/white-wall-sky.jpg' },
   // ---- Services overview ----
   { key: 'services-banner', page: 'Services overview page', pageUrl: '/services', section: 'Top banner', kind: 'photo', defaultPath: '/assets/business-services-banner-bg.jpg' },
   // ---- Blog ----

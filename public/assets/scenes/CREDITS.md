@@ -24,3 +24,6 @@ of every photo is known.
 | spiral-blue.jpg | https://www.pexels.com/photo/white-spiral-stairs-20583618/ | Jan van der Wolf |
 | patchwork-fields.jpg | https://www.pexels.com/photo/aerial-view-of-patchwork-agricultural-fields-38896052/ | see source page |
 | stairs-white.jpg | https://www.pexels.com/photo/high-angle-photo-of-white-spiral-staircase-3427031/ | Ferran Perez |
+| sea-pastel.jpg | https://www.pexels.com/photo/3540807/ | see source page |
+| tree-hill.jpg | https://www.pexels.com/photo/25338283/ | see source page |
+| stairs-wood.jpg | https://www.pexels.com/photo/6334866/ | see source page |

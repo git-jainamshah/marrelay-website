@@ -32,7 +32,7 @@ export async function PUT(req: NextRequest) {
   }
 
   let toStore = value
-  if (key === 'legal_terms' || key === 'legal_privacy') {
+  if (key.startsWith('legal_')) {
     const { sanitizeHtml } = require('@/lib/admin/legal-defaults') as typeof import('@/lib/admin/legal-defaults')
     // Any edit auto-refreshes the "Last updated" date
     toStore = { html: sanitizeHtml(value?.html ?? ''), updatedAt: new Date().toISOString() }

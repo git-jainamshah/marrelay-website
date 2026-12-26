@@ -1,10 +1,12 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 import { SITE_URL } from '@/lib/env'
 import { getPackageOverrides } from '@/lib/pricing'
 import { SERVICES_V3 } from '@/lib/v3-content'
 import Faq from '@/components/v3/Faq'
-import PricingStance from '@/components/v3/PricingStance'
+import PriceTabs, { type PriceTab } from '@/components/v3/PriceTabs'
+import { BriefForm, BriefProvider } from '@/components/services/Brief'
+import { getSlots } from '@/lib/media-slots-server'
+import { rimg } from '@/lib/img'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -51,7 +53,8 @@ const FAQS = [
 export default async function PricingPage() {
   // Admin-managed packages: the "home" set is the three main plans,
   // each service page's set feeds the by-service list.
-  const [plans, ...svc] = await Promise.all([
+  const [slots, plans, ...svc] = await Promise.all([
+    getSlots(),
     getPackageOverrides('home'),
     ...SERVICES_V3.map((x) => getPackageOverrides(x.pricingKey)),
   ])
@@ -76,73 +79,52 @@ export default async function PricingPage() {
     ],
   }
 
-  const pkgParam = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const tabs: PriceTab[] = [
+    { key: 'any', name: 'Any project', tint: '#EDEAE1', img: rimg(slots['pricing-photo'], '(max-width: 760px) 100vw, 36vw'), plans },
+    ...SERVICES_V3.map((x, i) => ({
+      key: x.key, name: x.short, service: x.param, url: x.url, tint: x.tint,
+      img: rimg(slots[x.posterSlot], '(max-width: 760px) 100vw, 36vw'), plans: svc[i],
+    })),
+  ]
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <section className="v-wrap v-top v-phead" id="pricing">
-        <h1 className="v-big" data-reveal>Pricing</h1>
-        <p data-reveal data-delay="1">
-          Small fixed packages to start with, and a custom plan for everything else. Either way, the price is agreed
-          on one page before any work begins.
-        </p>
-      </section>
+      <BriefProvider>
+        <section className="v-wrap v-top v-pr-head">
+          <h1 data-reveal>One price, agreed first.</h1>
+          <p data-reveal data-delay="1">Pick a starting point, or ask us to quote your own.</p>
+        </section>
 
-      <section className="v-wrap" style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
-        <PricingStance />
-        <div className="v-tiers lg" style={{ marginTop: 28 }}>
-          {plans.map((t, i) => (
-            <div key={t.idx} className={`v-tier${t.featured ? ' feat' : ''}`} data-reveal data-delay={String(i + 1)}>
-              <div className="top">
-                <span className="nm">{t.name}</span>
-                {t.billing && <span className="bl">{t.billing}</span>}
-              </div>
-              <div className="pr"><b>{t.price}</b>{t.priceNote && <small>{t.priceNote}</small>}</div>
-              {t.description && <span className="ds">{t.description}</span>}
-              <span className="v-kick" style={{ marginTop: 4 }}>Examples of work</span>
-              <ul>{(t.items ?? []).map((it, j) => <li key={j}>{it}</li>)}</ul>
-              <Link href={`/contact?package=${pkgParam(t.name)}`} className="cta tbtn">
-                {(t.ctaLabel ?? 'Get started').replace(/\s*→\s*$/, '')} →
-              </Link>
+        <section className="v-wrap" id="pricing">
+          <PriceTabs tabs={tabs} />
+        </section>
+
+        <section className="v-wrap v-sec">
+          <div className="v-facts" style={{ ['--tint' as string]: '#E3E4EA' }} data-reveal>
+            <div><b>One page</b><span>is the whole quote</span></div>
+            <div><b>No hourly bill</b><span>the price stays as agreed</span></div>
+            <div><b>Paid in steps</b><span>on larger projects</span></div>
+          </div>
+        </section>
+
+        <section id="start" className="v-wrap v-sec">
+          <div className="v-start" data-reveal>
+            <div className="l">
+              <h2 className="v-h2">Get your price.</h2>
+              <p>Chosen a package, or need something else? Tell us, and get a fixed quote on one page.</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal>
-            <span className="v-kick">By service</span>
-            <p className="v-body">Starting points for single-discipline work. Details on each service page.</p>
+            <div className="r"><BriefForm name="pricing" /></div>
           </div>
-          <div className="r v-rows v-bylist">
-            {SERVICES_V3.map((x, i) => (
-              <Link key={x.key} href={`${x.url}#pricing`} data-reveal>
-                <span className="nm">{x.full}</span>
-                <span className="ti">{svc[i].map((p) => p.name).join(' · ')}</span>
-                {svc[i][0] && <span className="fr">from {svc[i][0].price}</span>}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </BriefProvider>
 
       <section className="v-wrap v-sec v-sec-b">
         <div className="v-split">
-          <div className="l" data-reveal>
-            <span className="v-kick">Questions</span>
-            <h2 className="v-h2-sm">Before you ask.</h2>
-            <p className="v-body">
-              Nothing here is a trick question. Still unclear?{' '}
-              <Link href="/contact" className="v-link" style={{ fontSize: 'inherit' }}>Talk to us →</Link>
-            </p>
-          </div>
-          <div className="r" data-reveal>
-            <Faq items={FAQS} />
-          </div>
+          <div className="l" data-reveal><h2 className="v-h2">Before you ask.</h2></div>
+          <div className="r" data-reveal><Faq items={FAQS} /></div>
         </div>
       </section>
     </>

@@ -214,8 +214,9 @@ branches. Production keeps running throughout.
 ## Instagram feed ("From the studio")
 
 The homepage and the Social page show the three newest posts from the studio's
-Instagram through Instagram's official API (`lib/instagram.ts`). The section is
-hidden until this is set up, and hides itself if Instagram is unavailable.
+Instagram through Instagram's official API (`lib/instagram.ts`). Until this is
+set up, or if Instagram is unavailable, the same frames show our own photographs
+and link to the profile. Adding the token is the only step: no code change.
 
 1. The Instagram account must be a Professional one (Business or Creator).
 2. In https://developers.facebook.com create an app, add the Instagram product
@@ -226,3 +227,24 @@ hidden until this is set up, and hides itself if Instagram is unavailable.
 
 Tokens last 60 days. The site renews its own weekly and keeps the newest in the
 settings table (`instagram_token`). Setting a new value in Vercel replaces it.
+
+## Cookie consent (replaces Cookiebot)
+
+- Code: `lib/consent.ts` (choice, cookie list), `components/consent/Consent.tsx`
+  (banner), `analytics/storage.js` (our own analytics keys), `/cookies` (policy).
+- The text on `/cookies` is edited in Admin > Legal. The list of cookies is in
+  `CONSENT_GROUPS`; update it whenever a new tag is added in Tag Manager.
+- Everything optional starts denied (Google Consent Mode v2), before Tag Manager.
+
+Tag Manager setup, in the same container for every environment:
+
+1. Data Layer Variable named `consent_manager`.
+2. On the Cookiebot tag, add an exception: a Consent Initialization trigger that
+   fires when `consent_manager` equals `marrelay`. The old site keeps Cookiebot,
+   the new site uses its own banner, and a rollback needs no Tag Manager change.
+   Delete the Cookiebot tag and cancel the plan once this is live in production.
+3. Google tags need nothing: they follow Consent Mode.
+4. Tags from other companies (Meta, LinkedIn, TikTok) do not follow it. Set
+   "Require additional consent: ad_storage" on each, and trigger them on the
+   custom event `cookie_consent_marketing`. For analytics tools that are not
+   Google's, use `analytics_storage` and `cookie_consent_statistics`.

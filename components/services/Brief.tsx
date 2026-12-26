@@ -7,14 +7,15 @@ import LeadForm from '@/components/home/LeadForm'
  * The visitor's brief on a service page. Ticking examples or choosing a
  * package fills it in, and the form further down sends it with the lead.
  */
-type Brief = { picks: string[]; plan: string; toggle: (t: string) => void; setPlan: (p: string) => void }
-const Ctx = createContext<Brief>({ picks: [], plan: '', toggle: () => {}, setPlan: () => {} })
+type Brief = { picks: string[]; plan: string; service: string; toggle: (t: string) => void; setPlan: (p: string, service?: string) => void }
+const Ctx = createContext<Brief>({ picks: [], plan: '', service: '', toggle: () => {}, setPlan: () => {} })
 
 export function BriefProvider({ children }: { children: ReactNode }) {
   const [picks, setPicks] = useState<string[]>([])
-  const [plan, setPlan] = useState('')
+  const [{ plan, service }, choose] = useState({ plan: '', service: '' })
+  const setPlan = (p: string, s = '') => choose({ plan: p, service: s })
   const toggle = (t: string) => setPicks((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))
-  return <Ctx.Provider value={{ picks, plan, toggle, setPlan }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ picks, plan, service, toggle, setPlan }}>{children}</Ctx.Provider>
 }
 
 export function BriefPicker({ items }: { items: { title: string; text: string }[] }) {
@@ -40,15 +41,16 @@ export function BriefPicker({ items }: { items: { title: string; text: string }[
   )
 }
 
-export function PlanLink({ plan, children }: { plan: string; children: ReactNode }) {
+export function PlanLink({ plan, service, className = 'cta tbtn', location = 'service_package', children }: { plan: string; service?: string; className?: string; location?: string; children: ReactNode }) {
   const { setPlan } = useContext(Ctx)
   return (
-    <a href="#start" className="cta tbtn" onClick={() => setPlan(plan)} data-dl-event="cta_click" data-dl-location="service_package">{children}</a>
+    <a href="#start" className={className} onClick={() => setPlan(plan, service)} data-dl-event="cta_click" data-dl-location={location}>{children}</a>
   )
 }
 
-export function BriefForm({ service }: { service: string }) {
-  const { picks, plan, toggle, setPlan } = useContext(Ctx)
+/** `service` is fixed on a service page; on /pricing it follows the chosen package. */
+export function BriefForm({ service, name = 'service' }: { service?: string; name?: 'service' | 'pricing' }) {
+  const { picks, plan, service: chosen, toggle, setPlan } = useContext(Ctx)
   const note = [plan && `Package: ${plan}`, picks.length && `Interested in: ${picks.join(', ')}`].filter(Boolean).join('\n')
   return (
     <>
@@ -60,7 +62,7 @@ export function BriefForm({ service }: { service: string }) {
         </div>
       )}
       <Suspense fallback={null}>
-        <LeadForm idPrefix="sv" formId="service-lead-form" formType="contact" location="service" service={service} contextNote={note || undefined} submitLabel="Get my fixed quote" />
+        <LeadForm idPrefix="sv" formId={`${name}-lead-form`} formType="contact" location={name} service={service || chosen || undefined} contextNote={note || undefined} submitLabel="Get my fixed quote" />
       </Suspense>
     </>
   )

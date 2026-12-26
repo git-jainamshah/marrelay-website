@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 /** Pages where a floating "book a call" bar would get in the way. */
-const HIDDEN_ON = ['/contact', '/lp', '/privacy', '/terms']
+const HIDDEN_ON = ['/contact', '/lp', '/privacy', '/terms', '/cookies']
 
 /**
  * Phones only (CSS hides it from 761px up). A slim bar that slides up once
@@ -43,7 +43,7 @@ export default function MobileCta() {
   }, [hidden, pathname])
 
   if (hidden) return null
-  const href = pathname === '/' ? '/#start' : pathname.startsWith('/services/') ? '#start' : '/contact'
+  const href = pathname === '/' ? '/#start' : pathname.startsWith('/services/') || pathname === '/pricing' ? '#start' : '/contact'
 
   return (
     <div className={`v-mcta${show ? ' on' : ''}`} aria-hidden={!show}>

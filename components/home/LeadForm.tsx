@@ -61,6 +61,9 @@ export default function LeadForm({
   const [sending, setSending] = useState(false)
   const [submitError, setSubmitError] = useState('')
 
+  // the page can change it later (pricing: another package was chosen)
+  useEffect(() => { if (service) setServices([service]) }, [service])
+
   // prefill service from ?service= query string (ported from site.js)
   useEffect(() => {
     const svc = searchParams?.get('service')

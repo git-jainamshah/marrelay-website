@@ -14,6 +14,8 @@
  * =====================================================================
  */
 
+import { session as sess, setOwnCookie, memoryCookie, isOwnCookie, analyticsAllowed } from './storage'
+
 const COOKIE_DAYS = 400
 const SESSION_ID_KEY = 'mk_session_id' // set by traffic-identification.js (sessionStorage)
 
@@ -23,17 +25,13 @@ function isBrowser() {
 
 export function getCookie(name) {
   if (!isBrowser()) return ''
+  if (isOwnCookie(name) && !analyticsAllowed()) return memoryCookie(name)
   const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'))
   return m ? decodeURIComponent(m[1]) : ''
 }
 
 export function setCookie(name, value, days = COOKIE_DAYS) {
-  if (!isBrowser()) return
-  try {
-    const maxAge = days ? `; Max-Age=${Math.floor(days * 86400)}` : ''
-    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-    document.cookie = `${name}=${encodeURIComponent(value)}; Path=/${maxAge}; SameSite=Lax${secure}`
-  } catch { /* blocked - degrade */ }
+  if (isBrowser()) setOwnCookie(name, value, days)
 }
 
 function uuid() {
@@ -72,7 +70,7 @@ function ownClientId() {
 function mkSessionId() {
   if (!isBrowser()) return ''
   try {
-    const s = sessionStorage.getItem(SESSION_ID_KEY)
+    const s = sess.getItem(SESSION_ID_KEY)
     if (s) { setCookie('mk_sid', s, 0); return s } // session cookie mirror
   } catch { /* ignore */ }
   let v = getCookie('mk_sid')
