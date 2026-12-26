@@ -30,11 +30,11 @@ export type ConsentState = Consent & {
   /** the visitor has made a choice that still counts here */
   decided: boolean
 }
-export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell' | 'notice'
+export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell'
 
 /*
  * Notes on the rules below:
- * - "OK" on a notice is not the yes that Quebec and the EU ask for, so a choice made
+ * - Accept on a notice whose cookies were already on is not the yes that Quebec and the EU ask for, so a choice made
  *   under "on until refused" rules only counts there when it was a no.
  * - GPC switches marketing off everywhere, also over an older yes. Only a yes given
  *   while the signal was on (last digit 1) stands.
@@ -100,7 +100,7 @@ export function saveConsent(c: Consent, source: ConsentSource) {
   window.dispatchEvent(new CustomEvent('mr:consent', { detail: c }))
 }
 
-/** Reopen the choices from anywhere, e.g. the footer. */
+/** Open the settings panel from anywhere, e.g. the footer. */
 export const openConsent = () => window.dispatchEvent(new Event('mr:consent-open'))
 
 /** Shown in the choices and on /cookies. Keep in step with what is really used. */

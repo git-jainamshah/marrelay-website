@@ -47,14 +47,14 @@ export const COOKIES_DEFAULT_HTML = `
 <h2>What applies where you are</h2>
 <ul>
 <li><b>Quebec, the EU, the EEA, Switzerland and the UK:</b> optional cookies stay off until you say yes.</li>
-<li><b>California:</b> optional cookies are on until you switch them off. Some of the data they collect is shared with Google, Meta and OpenAI to measure our ads. Choose "Do Not Sell or Share My Personal Information" in the banner or at the bottom of any page to stop that.</li>
+<li><b>California:</b> optional cookies are on until you switch them off. Some of the data they collect is shared with our advertising partners, listed below, to measure our ads. Choose "Do Not Sell or Share My Personal Information" in the banner or at the bottom of any page to stop that.</li>
 <li><b>Everywhere else:</b> optional cookies are on until you switch them off.</li>
 </ul>
 <p>We work out your region from the approximate location of your internet connection. If we cannot tell, optional cookies stay off.</p>
 <h2>Global Privacy Control</h2>
 <p>If your browser sends this signal, we treat it as a request not to sell or share your data and keep marketing cookies off, wherever you are.</p>
 <h2>If you say no</h2>
-<p>The whole site still works. We save nothing optional on your device and remove the analytics cookies this site had set. We still count page views, without a saved identifier, so a later visit cannot be linked to this one. Tags from Google, Meta and OpenAI are not loaded.</p>
+<p>The whole site still works. We save nothing optional on your device and remove the analytics cookies this site had set. We still count page views, without a saved identifier, so a later visit cannot be linked to this one. Our analytics and advertising partners' tags are not loaded.</p>
 <h2>Changing your mind</h2>
 <p>Use the switches at the top of this page, or the cookie link at the bottom of any page. We ask again after six months, or after a year where cookies are on by default. You can also clear cookies in your browser settings.</p>
 <h2>Contact us</h2>

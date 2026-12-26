@@ -232,10 +232,10 @@ settings table (`instagram_token`). Setting a new value in Vercel replaces it.
 
 | Region | Who | Before a choice | Banner |
 |---|---|---|---|
-| `global` | US, Canada and the rest of the world | on | Opt out / OK / Settings |
-| `california` | California | on | Do Not Sell or Share / OK / Settings |
-| `quebec` | Quebec | off | Reject / Accept / Choose (French if the browser is) |
-| `gdpr` | EU, EEA, UK, Switzerland, or location unknown | off | Reject / Accept / Choose |
+| `global` | US, Canada and the rest of the world | on | Accept / Reject / Settings |
+| `california` | California | on | Accept / Do Not Sell or Share / Settings |
+| `quebec` | Quebec | off | Accept / Reject / Choose (French if the browser is) |
+| `gdpr` | EU, EEA, UK, Switzerland, or location unknown | off | Accept / Reject / Choose |
 
 - Code: `lib/consent-region.ts` (countries), `middleware.ts` (sets `mr_region`),
   `lib/consent.ts` (rules, choice, cookie list), `components/consent/Consent.tsx`
@@ -243,8 +243,8 @@ settings table (`instagram_token`). Setting a new value in Vercel replaces it.
 - **Preview a region** anywhere except production: add `?consent_region=quebec`
   (or `california`, `gdpr`, `global`) to any address; `&gpc=1` adds the privacy
   signal. `?consent_region=auto` goes back to your real location.
-- Global Privacy Control turns marketing off in every region. Only a yes given
-  while the signal is on overrides it.
+- Global Privacy Control turns marketing off in every region. Accept leaves
+  marketing off too; only the Marketing switch in settings overrides the signal.
 - Switching something off reloads the page, because a script that has already
   loaded cannot be unloaded. Switching on does not reload.
 - Tag Manager loads at once where cookies are on by default, at the yes elsewhere.
@@ -259,7 +259,7 @@ Data layer, for triggers and variables in Tag Manager:
 | Event | When | Fields |
 |---|---|---|
 | `consent_loaded` | every page, before Tag Manager | `consent_region`, `consent_model` (`opt_in`/`opt_out`), `consent_gpc`, `consent_decided`, `consent_analytics`, `consent_marketing`, `consent_groups` |
-| `consent_update` | each choice | the same choice fields plus `consent_source` (`accept`, `reject`, `settings`, `do_not_sell`, `notice`) |
+| `consent_update` | each choice | the same choice fields plus `consent_source` (`accept`, `reject`, `settings`, `do_not_sell`) |
 
 `consent_groups` uses OneTrust's codes, e.g. `,C0001,C0002,C0004,`: necessary,
 analytics, marketing. Google Consent Mode v2 gets the same state through
