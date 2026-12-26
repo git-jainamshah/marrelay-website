@@ -16,7 +16,7 @@ A modern, professional business website built with cutting-edge web technologies
 - [Development](#-development)
 - [Deployment](#-deployment)
 - [Version Control](#-version-control)
-- [🔐 Secret Version Control Dashboard](#-secret-version-control-dashboard)
+- [🔐 Version history](#-version-history)
 
 ## ⚡ Quick Start (One Command Setup)
 
@@ -495,7 +495,7 @@ npm run build
 ## 🔐 Version history
 
 Sign in at `/admin` and open **Settings > Version history** (admins only). It lists every version of the
-website on `main`, `qa` and `dev`, opens any built version, and restores saved content. `/site-vc` redirects there.
+website on `main`, `qa` and `dev`, opens any built version, and restores saved content.
 See [ENVIRONMENTS.md](ENVIRONMENTS.md).
 
 ---
