@@ -57,8 +57,7 @@ export default function DeleteFolderPage() {
     <div style={{ maxWidth: 980 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
         <div>
-          <div className="ad-kicker">Growth</div>
-          <h1>Delete <span className="it">Folder</span></h1>
+          <h1>Deleted leads</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
             Deleted lead records live here for 60 days and can be recovered at any time.
             After 60 days they are removed permanently and automatically.
@@ -125,7 +124,7 @@ export default function DeleteFolderPage() {
               )
             })}
             {leads.length === 0 && !loading && (
-              <tr><td colSpan={5} style={{ textAlign: 'center', padding: 36 }} className="ad-soft">The Delete Folder is empty.</td></tr>
+              <tr><td colSpan={5} style={{ textAlign: 'center', padding: 36 }} className="ad-soft">Nothing here. Deleted leads can be brought back for 60 days.</td></tr>
             )}
           </tbody>
         </table>

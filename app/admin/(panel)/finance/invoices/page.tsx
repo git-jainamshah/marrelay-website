@@ -31,8 +31,7 @@ export default function InvoicesPage() {
 
   return (
     <div className="max-w-6xl">
-      <div className="ad-kicker">Finance</div>
-      <h1 className="text-2xl font-bold tracking-tight" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><FileText size={22} /> Invoices & Receipts</h1>
+      <h1>Invoices & receipts</h1>
       <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Bill clients per project. Each invoice generates a live branded receipt you can print to PDF and email. Track payment and balance here.</p>
 
       <div style={{ display: 'flex', gap: 8, marginTop: 16, borderBottom: '1px solid var(--rule)' }}>

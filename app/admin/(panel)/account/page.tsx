@@ -45,8 +45,7 @@ export default function AccountPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="ad-kicker">Your account</div>
-      <h1 className="text-2xl font-bold tracking-tight" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><UserCog size={22} /> Manage my account</h1>
+      <h1>My account</h1>
       <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Update your name and password. Your email is managed by an admin.</p>
 
       {/* profile */}

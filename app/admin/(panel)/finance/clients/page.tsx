@@ -58,11 +58,10 @@ export default function ClientsPage() {
 
   return (
     <div className="max-w-6xl">
-      <div className="ad-kicker">Finance</div>
-      <h1 className="text-2xl font-bold tracking-tight" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Briefcase size={22} /> Clients & Projects</h1>
+      <h1>Clients & projects</h1>
       <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Each client holds one or more projects. Invoices bill against a project, and totals roll up here and on the Revenue dashboard.</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: 20, marginTop: 18, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))', gap: 20, marginTop: 18, alignItems: 'start' }}>
         {/* clients list */}
         <div>
           <button className="ad-btn" style={{ width: '100%' }} onClick={() => setShowAdd((v) => !v)}><Plus size={14} /> Add client</button>

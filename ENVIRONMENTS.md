@@ -163,7 +163,7 @@ Container IDs come from the database, not from code. Because QA/dev use a
 different database, they already read their own tracking configuration.
 
 1. Create a new GTM container and GA4 property for non-production.
-2. Enter it at **qa.marrelay.com/admin → Analytics & SEO**.
+2. Enter it at **qa.marrelay.com/admin → Website → Tracking & SEO**.
 
 Production's container is untouched. Every dataLayer event also carries
 `environment` (`production` / `qa` / `dev`), so you can add a trigger exception
@@ -288,3 +288,13 @@ Tag Manager change for leaving Cookiebot (one container for all environments):
 The old site keeps Cookiebot, the new one uses its own banner, and rolling back
 needs no change in Tag Manager. Once this is live in production, delete the
 Cookiebot tag and cancel the plan.
+
+## Jobs, applicants and the site map
+
+- Jobs are managed in Admin > Careers > Job postings, and people who fill in the careers form are in
+  Applicants. Both live in their own tables (`jobs`, `job_applicants`), created on first use.
+- The test jobs in `lib/careers.ts` fill the careers page until the first job is added. They never show on the
+  live site.
+- Every page is listed once, in `lib/site-pages.ts`. The search sitemap and Admin > Website > Site map both read
+  it. Add new pages there.
+- Branch previews on Vercel use the **live** database. The admin shows a red ribbon there: saving changes the real site.

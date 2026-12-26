@@ -1,22 +1,25 @@
 /**
- * Open roles. Each entry becomes a card on /careers and its own page at /careers/<id>.
+ * What a job looks like, and how it is written out. The jobs themselves live in the database and are
+ * managed in Admin > Job postings (lib/careers-store.ts reads them).
  *
- * `sample: true` marks a test role. Test roles show on local, preview, dev and QA, and never on the
- * live site. A role leaves the site by itself the day after its deadline.
- * Set `applyUrl` (a LinkedIn posting, for example) to send Apply now there instead of the email steps.
+ * The roles in this file are test roles. They fill the page on local, preview, dev and QA until the
+ * first real job is added, and never show on the live site.
+ * Safe to import from client components.
  */
-import { isProduction } from '@/lib/env'
 
 export const CAREERS_EMAIL = 'hello@marrelay.com'
 export const FIELDS = ['Web development', 'Data & analytics', 'SEO & paid ads', 'Social', 'Engineering & CAD'] as const
 export const TYPES = ['Full-time', 'Part-time', 'Contract'] as const
+export const JOB_TYPES = [...TYPES, 'Part-time contract'] as const
+export const SETUPS = ['Remote', 'Hybrid', 'On-site'] as const
+export const CURRENCIES = ['CAD', 'USD', 'INR'] as const
 
 export type Role = {
   id: string
   title: string
   field: (typeof FIELDS)[number]
-  type: (typeof TYPES)[number] | 'Part-time contract'
-  setup: 'Remote' | 'Hybrid' | 'On-site'
+  type: (typeof JOB_TYPES)[number]
+  setup: (typeof SETUPS)[number]
   city: string
   province: string
   country: string
@@ -27,13 +30,14 @@ export type Role = {
   /** Nice to have, never required. */
   plus: string[]
   /** In Canadian dollars unless `currency` says otherwise. Ontario caps the advertised range at $50,000 a year. */
-  pay: { min: number; max: number; per: 'year' | 'hour'; currency?: 'CAD' | 'USD' | 'INR' }
+  pay: { min: number; max: number; per: 'year' | 'hour'; currency?: (typeof CURRENCIES)[number] }
   /** YYYY-MM-DD. */
   posted: string
   /** Last day to apply, YYYY-MM-DD, Toronto time. */
   deadline: string
   /** Ontario asks postings to say whether the role is a current vacancy. */
   vacancy: boolean
+  /** Set it (a LinkedIn posting, for example) to send Apply now there instead of the email steps. */
   applyUrl?: string
   sample?: boolean
 }
@@ -41,7 +45,7 @@ export type Role = {
 export const ABOUT_COMPANY =
   'Marrelay is a small digital studio in Toronto, Canada. We build websites, set up data and analytics, run marketing, and draft engineering drawings for startups and small businesses in Canada and the US. Every project has one fixed price, agreed before the work starts, and the people doing the work talk to the client directly.'
 
-const ROLES: Role[] = [
+export const SAMPLE_ROLES: Role[] = [
   {
     id: 'MR-1001', title: 'Front-End Developer', field: 'Web development', type: 'Full-time', setup: 'Hybrid',
     city: 'Toronto', province: 'Ontario', country: 'Canada',
@@ -190,23 +194,21 @@ const ROLES: Role[] = [
   },
 ]
 
-const LIVE = isProduction && process.env.VERCEL_ENV === 'production'
-const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date())
-
-export const openRoles = () => ROLES.filter((r) => !(LIVE && r.sample) && r.deadline >= today())
-export const findRole = (id: string) => openRoles().find((r) => r.id.toLowerCase() === id.toLowerCase())
+/** Today in Toronto, YYYY-MM-DD. A role leaves the site by itself the day after its deadline. */
+export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date())
 
 export const placeOf = (r: Role) => `${r.city}, ${r.province}, ${r.country}`
 export const payOf = (r: Role) => {
   const [sign, locale] = { CAD: ['CA$', 'en-CA'], USD: ['US$', 'en-US'], INR: ['₹', 'en-IN'] }[r.pay.currency ?? 'CAD']
   const f = (n: number) => `${sign}${n.toLocaleString(locale)}`
-  return `${f(r.pay.min)} to ${f(r.pay.max)} ${r.pay.per === 'year' ? 'a year' : 'an hour'}`
+  return `${r.pay.min === r.pay.max ? f(r.pay.min) : `${f(r.pay.min)} to ${f(r.pay.max)}`} ${r.pay.per === 'year' ? 'a year' : 'an hour'}`
 }
 /** The short form for lists: CA$65k to 85k a year, ₹12L to 18L a year. */
 export const payShort = (r: Role) => {
   if (r.pay.per === 'hour') return payOf(r)
   const [sign, unit, by] = r.pay.currency === 'INR' ? ['₹', 'L', 100000] : [r.pay.currency === 'USD' ? 'US$' : 'CA$', 'k', 1000]
-  return `${sign}${r.pay.min / Number(by)}${unit} to ${r.pay.max / Number(by)}${unit} a year`
+  const n = (x: number) => `${Math.round((x / Number(by)) * 10) / 10}${unit}`
+  return r.pay.min === r.pay.max ? `${sign}${n(r.pay.min)} a year` : `${sign}${n(r.pay.min)} to ${n(r.pay.max)} a year`
 }
 const dateOf = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -214,21 +216,22 @@ export const deadlineOf = (r: Role) => dateOf(r.deadline)
 export const postedOf = (r: Role) => dateOf(r.posted)
 
 /** Up to three other open roles: the same field first, then the same country. */
-export const similarTo = (r: Role) => {
+export const similarTo = (r: Role, open: Role[]) => {
   const near = (x: Role) => (x.field === r.field ? 2 : 0) + (x.country === r.country ? 1 : 0)
-  return openRoles().filter((x) => x.id !== r.id).sort((a, b) => near(b) - near(a)).slice(0, 3)
+  return open.filter((x) => x.id !== r.id).sort((a, b) => near(b) - near(a)).slice(0, 3)
 }
 
 /** The posting in the form Google's job search reads. */
 export const jobLd = (r: Role) => {
   const country = { Canada: 'CA', 'United States': 'US', India: 'IN' }[r.country] ?? r.country
-  const list = (a: string[]) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`
+  const t = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  const list = (a: string[]) => `<ul>${a.map((x) => `<li>${t(x)}</li>`).join('')}</ul>`
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: r.title,
     identifier: { '@type': 'PropertyValue', name: 'Marrelay', value: r.id },
-    description: `${r.description.map((p) => `<p>${p}</p>`).join('')}${r.duties.map((d) => `<h3>${d.t}</h3>${list(d.items)}`).join('')}<h3>Qualifications</h3>${list(r.qualifications)}`,
+    description: `${r.description.map((p) => `<p>${t(p)}</p>`).join('')}${r.duties.map((d) => `<h3>${t(d.t)}</h3>${list(d.items)}`).join('')}<h3>Qualifications</h3>${list(r.qualifications)}`,
     datePosted: r.posted,
     validThrough: `${r.deadline}T23:59`,
     employmentType: TYPES.filter((t) => r.type.toLowerCase().includes(t.toLowerCase())).map((t) => ({ 'Full-time': 'FULL_TIME', 'Part-time': 'PART_TIME', Contract: 'CONTRACTOR' })[t]),

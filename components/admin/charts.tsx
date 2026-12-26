@@ -4,7 +4,7 @@
  * Dependency-free SVG charts in the Marrelay palette.
  */
 
-const PALETTE = ['#ED1C24', '#6B9080', '#8390C8', '#E07A5F', '#8B5A8C', '#F2CC8F', '#6E6A62', '#C8141B']
+const PALETTE = ['#D7262C', '#6B9080', '#8390C8', '#D7262C', '#8B5A8C', '#F2CC8F', '#5C5F63', '#D7262C']
 
 export function HBarChart({ data, maxBars = 8 }: { data: { label: string; value: number }[]; maxBars?: number }) {
   const rows = data.slice(0, maxBars)
@@ -155,7 +155,7 @@ export function TrendCard({
             style={{
               fontSize: 11.5, fontWeight: 700, padding: '3px 8px', borderRadius: 999, whiteSpace: 'nowrap',
               background: up ? '#E7F3EC' : '#FCEEEF',
-              color: up ? '#2F6B4F' : '#C8141B',
+              color: up ? '#2F6B4F' : '#D7262C',
             }}
             title="Compared with the previous 7 days"
           >
@@ -220,7 +220,7 @@ export function AreaChart({
       <svg viewBox={`0 0 ${w} ${height}`} style={{ width: '100%', minWidth: 420, height: 'auto', display: 'block' }}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={padL} x2={w} y1={y(t)} y2={y(t)} stroke="var(--rule, #E4DCC9)" strokeWidth="1" strokeDasharray="3 4" />
+            <line x1={padL} x2={w} y1={y(t)} y2={y(t)} stroke="var(--rule, #E4E6E8)" strokeWidth="1" strokeDasharray="3 4" />
             <text x={padL - 6} y={y(t) + 3.5} textAnchor="end" style={{ fontSize: 9.5, fill: 'var(--ink-soft)' }}>{t}</text>
           </g>
         ))}
@@ -254,7 +254,7 @@ export function ShareBar({ data }: { data: { label: string; value: number }[] })
   const rows = data.slice(0, 6)
   return (
     <div>
-      <div style={{ display: 'flex', height: 26, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--rule, #E4DCC9)' }}>
+      <div style={{ display: 'flex', height: 26, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--rule, #E4E6E8)' }}>
         {rows.map((r, i) => (
           <div key={r.label}
             style={{ width: `${(r.value / total) * 100}%`, background: PALETTE[i % PALETTE.length] }}

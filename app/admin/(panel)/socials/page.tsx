@@ -10,12 +10,16 @@ import { loadSetting, saveSetting } from '@/lib/admin/client'
 
 type Social = { platform: string; label: string; href: string; enabled: boolean }
 
+type Feed = { token: boolean; handle: string; href: string; posts: { href: string; image: string; caption: string }[] }
+
 const KNOWN_PLATFORMS = ['Instagram', 'LinkedIn', 'X', 'Facebook', 'YouTube', 'TikTok', 'Pinterest', 'Threads']
 
 export default function SocialsPage() {
   const [socials, setSocials] = useState<Social[] | null>(null)
   const [saved, setSaved] = useState('')
   const [busy, setBusy] = useState(false)
+  const [feed, setFeed] = useState<Feed | null>(null)
+  useEffect(() => { fetch('/api/admin/instagram').then((r) => (r.ok ? r.json() : null)).then(setFeed).catch(() => {}) }, [])
 
   useEffect(() => {
     loadSetting<Social[]>('socials').then((v) => { const list = v || []; setSocials(list); setSaved(JSON.stringify(list)) })
@@ -35,8 +39,8 @@ export default function SocialsPage() {
 
   return (
     <div className="ad-page" style={{ maxWidth: 820 }}>
-      <PageHeader kicker="Settings" title="Social Links"
-        description="Your handles across platforms. Switch a platform off and it disappears from the live site (header, footer, mobile menu); switch it on to bring it back."
+      <PageHeader title="Social & Instagram"
+        description="The links in the footer, menu and contact page. Switch one off to take it off the site."
         actions={<HistoryButton settingKey="socials" onRestored={(v) => { setSocials(v); setSaved(JSON.stringify(v)) }} />} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -67,6 +71,25 @@ export default function SocialsPage() {
         onClick={() => setSocials([...socials, { platform: 'Instagram', label: '', href: '', enabled: false }])}>
         <Plus size={15} /> Add platform
       </button>
+      <section style={{ marginTop: 44 }}>
+        <h2 style={{ marginBottom: 6 }}>Instagram posts on the site</h2>
+        {!feed ? <p className="ad-mut" style={{ fontSize: 14 }}>Checking…</p> : (
+          <>
+            <p className="ad-mut" style={{ fontSize: 14, margin: '0 0 16px' }}>
+              <span className={`ad-badge ${feed.posts.length ? 'green' : 'amber'}`} style={{ marginRight: 10 }}>{feed.posts.length ? 'Working' : feed.token ? 'Not loading' : 'Not connected'}</span>
+              {feed.posts.length
+                ? `The newest posts from ${feed.handle} show on the homepage and the Social page. New ones appear within about 30 minutes.`
+                : feed.token
+                  ? 'Instagram is not answering, or the token belongs to another account. Visitors see the calm photos instead. If this lasts, make a new token in Meta and save it in Vercel as INSTAGRAM_ACCESS_TOKEN.'
+                  : 'Visitors see the calm photos instead. Add INSTAGRAM_ACCESS_TOKEN in Vercel to connect it.'}
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 150px))', gap: 8 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {feed.posts.map((p) => <a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer"><img src={p.image} alt={p.caption || 'Instagram post'} style={{ width: '100%', aspectRatio: '3 / 4', objectFit: 'cover', display: 'block' }} /></a>)}
+            </div>
+          </>
+        )}
+      </section>
       <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={() => saved && setSocials(JSON.parse(saved))} label="Save links" />
     </div>
   )

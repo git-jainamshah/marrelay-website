@@ -80,7 +80,7 @@ export default function LeadsDashboardPage() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Leads & Pitches" title="Leads Dashboard"
+      <PageHeader title="Leads dashboard"
         description="How many enquiries you get, where they come from, and what they ask for. Pick a period; every number below follows it."
         actions={<>
           <a href={exportHref} className="ad-btn-ghost sm"><Download size={14} /> Export CSV</a>

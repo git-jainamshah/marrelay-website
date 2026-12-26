@@ -8,7 +8,7 @@
 import { useMemo, useRef, useState } from 'react'
 
 export const VIZ = {
-  red: '#D7262C', ink: '#0E0E0D', mut: '#6A6964', soft: '#B9B8B2', line: '#D8D6CE', paper: '#F2F1EC',
+  red: '#D7262C', ink: '#0E0E0D', mut: '#5C5F63', soft: '#B9B8B2', line: '#E4E6E8', paper: '#F2F1EC',
   sage: '#5F8F7A', blue: '#7B88BE', amber: '#D9A441', plum: '#8B5A8C',
 }
 /** Categorical order: red first, then calm neutrals/accents. */

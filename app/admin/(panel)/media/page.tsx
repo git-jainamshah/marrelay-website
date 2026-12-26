@@ -113,11 +113,9 @@ export default function ManageMediaPage() {
     <div style={{ maxWidth: 980 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 22 }}>
         <div>
-          <div className="ad-kicker">Site Content</div>
-          <h1>Manage Media</h1>
+          <h1>Photos & videos</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 8, maxWidth: 580 }}>
-            Every media spot on the site, page by page. Point any spot at any file from Storage -
-            the same file can be used in as many places as you like, and changes are live within a minute.
+            Swap any photo or video on the site. A change shows within a minute.
           </p>
         </div>
         <button onClick={load} className="ad-btn-ghost"><RefreshCw size={15} /> Refresh</button>

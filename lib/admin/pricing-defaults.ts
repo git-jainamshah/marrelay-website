@@ -15,13 +15,12 @@ export type PackageDefault = {
 }
 
 export const PAGE_LABELS: Record<string, string> = {
-  home: 'Home - Pricing section',
-  'pricing-page': 'Pricing page - Packages',
-  'web-development': 'Services - Web Development',
-  'data-analytics': 'Services - Data & Analytics',
-  social: 'Services - Social',
-  'seo-ads': 'Services - SEO & Ads',
-  engineering: 'Services - Engineering & CAD',
+  home: 'Main plans',
+  'web-development': 'Web Development',
+  'data-analytics': 'Data & Analytics',
+  social: 'Social',
+  'seo-ads': 'SEO & Ads',
+  engineering: 'Engineering & CAD',
 }
 
 export const PRICING_DEFAULTS: Record<string, PackageDefault[]> = {
@@ -43,26 +42,6 @@ export const PRICING_DEFAULTS: Record<string, PackageDefault[]> = {
       description: 'A small slice of a full team, every month. Design, dev, growth, on tap.',
       items: ['40 hours / month, any service', 'Slack channel, your own PM', 'Weekly priorities call', 'Pause or cancel anytime'],
       ctaLabel: 'Talk retainer →',
-    },
-  ],
-  'pricing-page': [
-    {
-      name: 'Starter', price: '$499', priceNote: 'one-time',
-      description: 'Perfect for small businesses getting started',
-      items: ['5-Page Responsive Website', 'Basic SEO Setup', 'Social Media Setup', 'Contact Form Integration', '1 Month Support'],
-      ctaLabel: 'Get Started',
-    },
-    {
-      name: 'Professional', price: '$1,299', priceNote: 'one-time', featured: true, tag: 'Most Popular',
-      description: 'Ideal for growing businesses',
-      items: ['10-Page Custom Website', 'Advanced SEO Optimization', 'Google Analytics Setup', 'Email Marketing Integration', '3 Months Support'],
-      ctaLabel: 'Get Started',
-    },
-    {
-      name: 'Enterprise', price: 'Custom', priceNote: 'quote',
-      description: 'Tailored solutions for large businesses',
-      items: ['Unlimited Pages & Features', 'Digital Marketing Strategy', 'Dedicated Account Manager', '24/7 Support', 'Custom Integrations'],
-      ctaLabel: 'Get Quote',
     },
   ],
   'web-development': [

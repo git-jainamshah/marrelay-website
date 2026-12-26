@@ -100,7 +100,7 @@ export default function AnalyticsSeoPage() {
   return (
     <div className="space-y-10 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Analytics & SEO</h1>
+        <h1>Tracking & SEO</h1>
         <p className="text-sm ad-mut mt-1">
           Tag managers, custom scripts, and site-level SEO. Only linked tag managers ever load - if Tealium isn&apos;t linked, nothing Tealium-related is even requested.
         </p>
@@ -114,11 +114,11 @@ export default function AnalyticsSeoPage() {
         <h2 className="text-lg font-semibold">Tag managers</h2>
         {ENVS.map((env) => (
           <div key={env} className="ad-card">
-            <div className="text-xs uppercase tracking-widest ad-mut mb-3">{env}</div>
+            <div className="text-xs ad-mut mb-3">{env}</div>
             {tms.filter((t) => t.environment === env).map((t) => (
-              <div key={t.id} className="flex items-center gap-3 py-2 border-b border-[#E2D9C4] last:border-0">
-                <span className="text-sm font-semibold uppercase w-20">{t.provider}</span>
-                <code className="text-sm text-[#2B2B30] flex-1">{t.container_id}</code>
+              <div key={t.id} className="flex items-center gap-3 py-2 border-b border-[#E4E6E8] last:border-0">
+                <span className="text-sm font-semibold w-28">{t.provider}</span>
+                <code className="text-sm text-[#0E0E0D] flex-1">{t.container_id}</code>
                 <label className="flex items-center gap-2 text-xs ad-mut">
                   <input type="checkbox" checked={!!t.enabled}
                     onChange={async (e) => {
@@ -128,7 +128,7 @@ export default function AnalyticsSeoPage() {
                   enabled
                 </label>
                 <button onClick={async () => { await fetch(`/api/admin/tag-managers/${t.id}`, { method: 'DELETE' }); loadAll() }}
-                  className="ad-soft hover:text-[#C8141B]"><Trash2 className="w-4 h-4" /></button>
+                  className="ad-soft hover:text-[#D7262C]"><Trash2 className="w-4 h-4" /></button>
               </div>
             ))}
             {tms.filter((t) => t.environment === env).length === 0 && (
@@ -176,16 +176,16 @@ export default function AnalyticsSeoPage() {
           const rows = scripts.filter((s) => s.location === loc.key).sort((a, b) => a.sort_order - b.sort_order)
           return (
             <div key={loc.key} className="ad-card">
-              <div className="text-xs uppercase tracking-widest ad-mut mb-3">{loc.label}</div>
+              <div className="text-xs ad-mut mb-3">{loc.label}</div>
               {rows.map((s) => (
                 <div key={s.id} draggable
                   onDragStart={() => setDragId(s.id)}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={() => onDrop(s)}
-                  className={`flex items-center gap-3 py-2 border-b border-[#E2D9C4] last:border-0 cursor-grab ${dragId === s.id ? 'opacity-40' : ''}`}>
+                  className={`flex items-center gap-3 py-2 border-b border-[#E4E6E8] last:border-0 cursor-grab ${dragId === s.id ? 'opacity-40' : ''}`}>
                   <GripVertical className="w-4 h-4 ad-soft" />
                   <span className="text-sm font-medium flex-1">{s.title}</span>
-                  <span className={`text-[11px] px-2 py-0.5 rounded-full border ${s.timing === 'before_tm' ? 'border-amber-700 text-[#8a6116]' : 'border-[#C9BEA3] ad-mut'}`}>
+                  <span className={`text-[11px] px-2 py-0.5 rounded-full border ${s.timing === 'before_tm' ? 'border-amber-700 text-[#8a6116]' : 'border-[#CDD0D4] ad-mut'}`}>
                     {s.timing === 'before_tm' ? 'before tag managers' : 'after tag managers'}
                   </span>
                   <span className="text-[11px] ad-soft">{s.environment}</span>
@@ -197,9 +197,9 @@ export default function AnalyticsSeoPage() {
                       }} />
                     on
                   </label>
-                  <button onClick={() => setEditing(s)} className="ad-soft hover:text-[#1A1A1E]"><Pencil className="w-4 h-4" /></button>
+                  <button onClick={() => setEditing(s)} className="ad-soft hover:text-[#0E0E0D]"><Pencil className="w-4 h-4" /></button>
                   <button onClick={async () => { await fetch(`/api/admin/scripts/${s.id}`, { method: 'DELETE' }); loadAll() }}
-                    className="ad-soft hover:text-[#C8141B]"><Trash2 className="w-4 h-4" /></button>
+                    className="ad-soft hover:text-[#D7262C]"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
               {rows.length === 0 && <p className="text-xs ad-soft">No scripts here.</p>}

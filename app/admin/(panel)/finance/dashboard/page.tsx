@@ -58,7 +58,7 @@ export default function FinanceDashboard() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Billing & Revenue" title="Expenses"
+      <PageHeader title="Spending overview"
         description="What the studio spends. Recurring costs shown as a monthly run-rate; one-off costs when they happen. Everything in CAD."
         actions={<>
           <button type="button" className="ad-btn-ghost sm" onClick={() => setShowFx(!showFx)}><Settings2 size={14} /> Exchange rates</button>

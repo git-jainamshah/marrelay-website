@@ -35,8 +35,7 @@ export default function OfflineLeadsPage() {
     <div style={{ maxWidth: 1040 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
         <div>
-          <div className="ad-kicker">Growth</div>
-          <h1>Offline <span className="it">Leads</span></h1>
+          <h1>Offline leads</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
             Leads that reached us by phone, email, walk-in, or events. Track each one&apos;s
             status here; they also join the main pipeline and dashboard.
@@ -68,7 +67,7 @@ export default function OfflineLeadsPage() {
       {tab === 'batch' && (
         <div className="ad-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
-            <div className="ad-kicker" style={{ marginBottom: 8 }}>Before You Upload</div>
+            <div className="ad-kicker" style={{ marginBottom: 8 }}>Before you upload</div>
             <p className="ad-mut" style={{ fontSize: 13.5, margin: 0, maxWidth: 620 }}>
               Fill your data into the framework format below. Values are cleaned automatically
               (spaces trimmed, emails lowercased, casing fixed), invalid rows are skipped and

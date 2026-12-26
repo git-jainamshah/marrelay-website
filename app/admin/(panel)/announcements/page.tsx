@@ -130,9 +130,8 @@ export default function AnnouncementsPage() {
   return (
     <div className="ad-page">
       <PageHeader
-        kicker="Site Content"
-        title="Announcements & Pop-up"
-        description="Two ways to put a message in front of visitors: the thin line at the very top of the pages you choose, and the pop-up that appears a few seconds after a page opens. Both switch on and off here. What you see in the previews is what visitors see."
+        title="Top bar & pop-up"
+        description="The thin line above the menu, and the pop-up that opens after a few seconds. Turn each one on or off here."
         actions={<a href="/" target="_blank" className="ad-btn-ghost sm"><ExternalLink size={14} /> Open site</a>}
       />
 

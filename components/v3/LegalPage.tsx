@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { getCompany } from '@/lib/site-config'
 import { formatLegalDate, sanitizeHtml } from '@/lib/admin/legal-defaults'
 
 type Doc = { html: string; updatedAt: string }
@@ -22,9 +23,10 @@ function splitSections(html: string) {
   return { intro, sections }
 }
 
-export default function LegalPage({
+export default async function LegalPage({
   title, active, intro, doc, children,
 }: { title: string; active?: 'privacy' | 'terms' | 'cookies'; intro: string; doc: Doc; children?: React.ReactNode }) {
+  const { email } = await getCompany()
   const { intro: introHtml, sections } = splitSections(doc.html)
   return (
     <>
@@ -71,7 +73,7 @@ export default function LegalPage({
               <span>Write to us and we will reply within one business day.</span>
               {active === 'privacy' && <span><Link href="/data-deletion" style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}>How to have your data deleted</Link></span>}
             </span>
-            <a href="mailto:hello@marrelay.com" className="btn btn-dark">hello@marrelay.com</a>
+            <a href={`mailto:${email}`} className="btn btn-dark">{email}</a>
           </div>
         </div>
       </section>

@@ -62,7 +62,7 @@ export default function SiteAnalyticsPage() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Overview" title="Site Analytics"
+      <PageHeader title="Site analytics"
         description="Traffic measured by the site itself: no tag manager, nothing lost to ad blockers, and the same channel grouping your leads carry. Times in Eastern."
         actions={<>
           <Link href="/admin/analytics" className="ad-btn-ghost sm"><Settings2 size={14} /> Tracking scripts</Link>

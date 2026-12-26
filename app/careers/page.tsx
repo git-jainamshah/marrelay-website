@@ -4,7 +4,9 @@ import HeroMotion from '@/components/v3/HeroMotion'
 import { getSlots } from '@/lib/media-slots-server'
 import RoleList from '@/components/careers/RoleList'
 import InterestForm from '@/components/careers/InterestForm'
-import { CAREERS_EMAIL, FIELDS, TYPES, openRoles, payShort } from '@/lib/careers'
+import { FIELDS, TYPES, payShort } from '@/lib/careers'
+import { getOpenRoles } from '@/lib/careers-store'
+import { getCompany } from '@/lib/site-config'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -20,11 +22,11 @@ const HOW = [
   { t: 'The scope is settled first.', b: 'Price and scope are agreed in writing before anyone starts.' },
 ]
 
-export const revalidate = 3600
+export const revalidate = 60
 
 export default async function CareersPage() {
-  const slots = await getSlots()
-  const roles = openRoles().map((r) => ({
+  const [slots, open, company] = await Promise.all([getSlots(), getOpenRoles(), getCompany()])
+  const roles = open.map((r) => ({
     id: r.id, title: r.title, field: r.field, type: r.type, setup: r.setup, province: r.province, country: r.country,
     city: r.city, pay: payShort(r), posted: r.posted, deadline: r.deadline,
   }))
@@ -62,7 +64,7 @@ export default async function CareersPage() {
             <h2 className="v-h2">Interested in working with us?</h2>
             <p className="v-muted">{roles.length ? 'If none of the roles fit, tell us what you do.' : 'No open roles right now. Tell us what you do, and we will write if something fits.'}</p>
           </div>
-          <InterestForm fields={FIELDS} types={TYPES} email={CAREERS_EMAIL} />
+          <InterestForm fields={FIELDS} types={TYPES} email={company.email} />
         </div>
       </section>
     </>

@@ -41,11 +41,11 @@ export default function CompanyPage() {
 
   return (
     <div className="ad-page" style={{ maxWidth: 820 }}>
-      <PageHeader kicker="Settings" title="Company Profile"
+      <PageHeader title="Company profile"
         description="The company details used across the site: footer, navigation, contact info and search-engine data."
         actions={<HistoryButton settingKey="company" onRestored={(v) => { setC(v); setSaved(JSON.stringify(v)) }} />} />
 
-      <div className="ad-card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+      <div className="ad-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
         <Field label="Company name">
           <input className="ad-input" value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} />
         </Field>
@@ -64,7 +64,7 @@ export default function CompanyPage() {
         <Field label="Contact phone">
           <input className="ad-input" value={c.phone} onChange={(e) => setC({ ...c, phone: e.target.value })} placeholder="+1 (___) ___-____" />
         </Field>
-        <div style={{ gridColumn: 'span 2', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
           {logoPicker('logoFull', 'Full logo', 'Wide logo - used for link previews & sharing.')}
           {logoPicker('logoIcon', 'Icon / mark', 'Square mark - used in the navigation bar and footer.')}
         </div>

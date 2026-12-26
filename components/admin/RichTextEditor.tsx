@@ -6,7 +6,7 @@ import {
   Heading2, Heading3, Pilcrow, RemoveFormatting, Link as LinkIcon,
 } from 'lucide-react'
 
-const COLORS = ['#1A1A1E', '#C8141B', '#6B9080', '#8390C8', '#8B5A8C', '#8a6116', '#6E6A62']
+const COLORS = ['#0E0E0D', '#D7262C', '#6B9080', '#8390C8', '#8B5A8C', '#8a6116', '#5C5F63']
 const SIZES: [string, string][] = [['2', 'Small'], ['3', 'Normal'], ['4', 'Large'], ['5', 'X-Large']]
 
 /**

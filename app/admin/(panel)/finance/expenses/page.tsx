@@ -70,8 +70,7 @@ export default function ExpensesPage() {
 
   return (
     <div className="max-w-6xl">
-      <div className="ad-kicker">Finance</div>
-      <h1 className="text-2xl font-bold tracking-tight" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Receipt size={22} /> Expenses</h1>
+      <h1>Expenses</h1>
       <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>Recurring subscriptions and one-off company expenses in one place. Amounts convert to CAD for totals.</p>
 
       <div style={{ display: 'flex', gap: 8, marginTop: 16, borderBottom: '1px solid var(--rule)' }}>

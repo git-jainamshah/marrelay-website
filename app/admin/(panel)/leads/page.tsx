@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { Download, BarChart3, Megaphone, Trash2, Sparkles } from 'lucide-react'
+import { Download, Trash2, Sparkles } from 'lucide-react'
 import LeadFilters from '@/components/admin/LeadFilters'
 import { fmtDateTime } from '@/lib/admin/dates'
 import { isProduction } from '@/lib/env'
@@ -53,10 +53,9 @@ export default function LeadsPage() {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
         <div>
-          <div className="ad-kicker">Growth</div>
-          <h1>Leads</h1>
+          <h1>All leads</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>
-            {leads.length} lead{leads.length === 1 ? '' : 's'} matching. Stored permanently.
+            {leads.length} lead{leads.length === 1 ? '' : 's'}.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -67,9 +66,7 @@ export default function LeadsPage() {
               <Sparkles size={14} /> {seeding ? 'Adding demo data…' : 'Demo data'}
             </button>
           )}
-          {canEdit && <Link href="/admin/leads/trash" className="ad-btn-ghost"><Trash2 size={14} /> Delete Folder</Link>}
-          <Link href="/admin/leads/dashboard" className="ad-btn-ghost"><BarChart3 size={14} /> Dashboard</Link>
-          <Link href="/admin/leads/marketing" className="ad-btn-ghost"><Megaphone size={14} /> Marketing view</Link>
+          {canEdit && <Link href="/admin/leads/trash" className="ad-btn-ghost"><Trash2 size={14} /> Deleted leads</Link>}
           {(['csv', 'xls', 'pdf'] as const).map((f) => (
             <a key={f} href={`/api/admin/leads/export?format=${f}&${qs()}`} className="ad-btn-ghost">
               <Download size={14} /> {f.toUpperCase()}
@@ -79,7 +76,7 @@ export default function LeadsPage() {
       </div>
 
       <LeadFilters value={filters} onChange={setFilters} />
-      {bulkMsg && <div className="ad-alert ok" style={{ marginTop: 12 }}>{bulkMsg} {canEdit && bulkMsg.includes('Delete Folder') && <Link href="/admin/leads/trash" style={{ textDecoration: 'underline' }}>Open Delete Folder</Link>}</div>}
+      {bulkMsg && <div className="ad-alert ok" style={{ marginTop: 12 }}>{bulkMsg} {canEdit && bulkMsg.includes('Deleted leads') && <Link href="/admin/leads/trash" style={{ textDecoration: 'underline' }}>Open Deleted leads</Link>}</div>}
       {canEdit && <BulkOwnerBar selected={sel.selected} clear={sel.clear} onDone={load} />}
       {canEdit && <BulkDeleteBar visibleIds={leads.map((l) => l.id)} selected={sel.selected} selectAll={sel.selectAll} clear={sel.clear}
         onDone={(m) => { setBulkMsg(m); setTimeout(() => setBulkMsg(''), 8000); load() }} />}

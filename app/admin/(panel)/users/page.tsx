@@ -5,12 +5,12 @@ import { fmtDateTime } from '@/lib/admin/dates'
 import { UserPlus, KeyRound, UserX, UserCheck, Copy, ShieldCheck, Pencil, X } from 'lucide-react'
 
 const ROLES: { value: string; label: string; blurb: string }[] = [
-  { value: 'admin', label: 'Admin', blurb: 'Full access to everything, including Access Management. Only Admins can add, remove, or change users.' },
-  { value: 'editor', label: 'Editor', blurb: 'Manages all website content, media, analytics, and leads. Cannot open Access Management.' },
+  { value: 'admin', label: 'Admin', blurb: 'Full access to everything, including Team access. Only Admins can add, remove, or change users.' },
+  { value: 'editor', label: 'Editor', blurb: 'Manages all website content, media, analytics, and leads. Cannot open Team access.' },
   { value: 'viewer', label: 'Viewer', blurb: 'Read-only across the whole panel. Can view and download leads, but cannot change anything.' },
   { value: 'leads_view', label: 'Leads View', blurb: 'Sees only the Leads area (Leads, Lead Marketing, Leads Dashboard). Can view, filter, and download lead data. Editing or deleting leads is blocked, and no website management options are shown.' },
   { value: 'leads_edit', label: 'Leads Edit', blurb: 'Everything Leads View can do, plus editing lead status and notes and deleting or recovering lead records. Still limited to the Leads area only.' },
-  { value: 'manager', label: 'Manager', blurb: 'Sees only the Leads area and the Finance area (Expenses, Billing Accounts, Expenses Dashboard). Can manage leads and company expenses. No website content or Access Management.' },
+  { value: 'manager', label: 'Manager', blurb: 'Sees only the Leads area and the Finance area (Expenses, Billing Accounts, Expenses Dashboard). Can manage leads and company expenses. No website content or Team access.' },
 ]
 
 type User = {
@@ -95,7 +95,7 @@ export default function UsersPage() {
       <div className="ad-card" style={{ maxWidth: 480 }}>
         <h2 style={{ marginBottom: 8 }}>Admins only</h2>
         <p className="ad-mut" style={{ fontSize: 14 }}>
-          Access Management is restricted to Admin accounts. Ask an Admin if you need your access level changed.
+          Team access is restricted to Admin accounts. Ask an Admin if you need your access level changed.
         </p>
       </div>
     )
@@ -105,7 +105,7 @@ export default function UsersPage() {
     <div className="space-y-6 max-w-4xl">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Access Management</h1>
+          <h1>Team access</h1>
           <p className="text-sm ad-mut mt-1">Who can sign in to this admin panel. Email is the username.</p>
         </div>
         <button onClick={() => setAdding(true)}
@@ -119,7 +119,7 @@ export default function UsersPage() {
       <div className="ad-table-wrap">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs uppercase tracking-wider ad-soft border-b border-[#E2D9C4]">
+            <tr className="text-left text-xs ad-soft border-b border-[#E4E6E8]">
               <th className="px-4 py-3">User</th>
               <th className="px-4 py-3">Role</th>
               <th className="px-4 py-3">Status</th>
@@ -129,7 +129,7 @@ export default function UsersPage() {
           </thead>
           <tbody>
             {users.map((u) => (
-              <tr key={u.id} className="border-b border-[#E2D9C4] last:border-0">
+              <tr key={u.id} className="border-b border-[#E4E6E8] last:border-0">
                 <td className="px-4 py-3">
                   <div className="font-medium">{u.first_name} {u.last_name}</div>
                   <div className="ad-soft text-xs">{u.email}</div>
@@ -180,11 +180,11 @@ export default function UsersPage() {
       <div className="ad-card" style={{ padding: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <ShieldCheck size={16} style={{ color: 'var(--brand-ink)' }} />
-          <div className="ad-kicker" style={{ margin: 0 }}>Access Levels Explained</div>
+          <div className="ad-kicker" style={{ margin: 0 }}>What each level can do</div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
           {ROLES.map((r) => (
-            <div key={r.value} style={{ border: '1px solid var(--rule)', borderRadius: 12, padding: '12px 14px', background: '#fffdf7' }}>
+            <div key={r.value} style={{ border: '1px solid var(--rule)', borderRadius: 12, padding: '12px 14px', background: '#fff' }}>
               <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 4 }}>{r.label}</div>
               <p className="ad-mut" style={{ fontSize: 12.5, margin: 0, lineHeight: 1.5 }}>{r.blurb}</p>
             </div>
@@ -227,7 +227,7 @@ export default function UsersPage() {
           <div className="ad-modal p-6 w-full max-w-sm space-y-4">
             <div className="text-lg font-bold">Share these details with {creds.firstName}</div>
             <p className="text-sm ad-mut">This temporary password is shown <b>once</b> - copy it now and pass it on. {creds.firstName} will be prompted to create a new password on first sign-in, and the temporary one is discarded.</p>
-            <div className="bg-[#FBF6EC] border border-[#C9BEA3] rounded-lg p-4 space-y-2 font-mono text-sm">
+            <div className="bg-[#F6F7F8] border border-[#CDD0D4] rounded-lg p-4 space-y-2 font-mono text-sm">
               <div><span className="ad-soft">Username: </span>{creds.username}</div>
               <div><span className="ad-soft">Temp password: </span>{creds.tempPassword}</div>
             </div>

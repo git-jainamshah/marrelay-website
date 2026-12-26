@@ -120,8 +120,7 @@ export default function PipelinePage() {
       {toast && <div className="ad-toast" role="status"><span className="dot" />{toast}</div>}
 
       <div style={{ marginBottom: 20 }}>
-        <div className="ad-kicker">Growth</div>
-        <h1>Leads <span className="it">Pipeline</span></h1>
+        <h1>Pipeline</h1>
         <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 640 }}>
           Who owns what, what is overdue, and what is going cold. Sorted by how long
           each lead has been sitting - longest first.

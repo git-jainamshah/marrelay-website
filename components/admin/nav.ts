@@ -2,7 +2,7 @@ import {
   LayoutDashboard, Image as ImageIcon, HardDrive, BarChart3, DollarSign,
   Megaphone, Users, Inbox, Building2, Share2, ScrollText,
   LineChart, PhoneCall, Presentation, Wallet, Receipt, PieChart, TrendingUp,
-  FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing,
+  FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, Map as MapIcon, Contact, FolderKanban,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -22,52 +22,60 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Overview',
     items: [
       { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, hint: 'Leads, trends and what needs attention', keywords: 'home overview stats' },
-      { href: '/admin/analytics/site', label: 'Site Analytics', icon: Activity, hint: 'Users, sessions and channels, measured by the site itself', keywords: 'traffic visitors pageviews sessions ga4 analytics' },
-      { href: '/admin/analytics/forms', label: 'Form Funnel', icon: Filter, hint: 'Where people give up on your forms, and conversion rates', keywords: 'funnel friction drop off conversion forms' },
+      { href: '/admin/analytics/site', label: 'Site analytics', icon: Activity, hint: 'Users, sessions and channels, measured by the site itself', keywords: 'traffic visitors pageviews sessions ga4 analytics' },
+      { href: '/admin/analytics/forms', label: 'Form funnel', icon: Filter, hint: 'Where people give up on your forms, and conversion rates', keywords: 'funnel friction drop off conversion forms' },
     ],
   },
   {
-    label: 'Site Content',
+    label: 'Website',
     items: [
-      { href: '/admin/announcements', label: 'Announcements & Pop-up', icon: Megaphone, hint: 'Top bar message and promo pop-up, with live preview', keywords: 'banner offer promo bar pill toggle' },
-      { href: '/admin/pricing', label: 'Pricing & Packages', icon: DollarSign, hint: 'Package prices shown on the site', keywords: 'price cost plans' },
-      { href: '/admin/legal', label: 'Terms & Privacy', icon: ScrollText, hint: 'Edit the legal pages', keywords: 'policy legal tos' },
-      { href: '/admin/media', label: 'Manage Media', icon: ImageIcon, hint: 'Swap the photos and videos used on each page', keywords: 'images photos video slots hero' },
-      { href: '/admin/storage', label: 'Storage', icon: HardDrive, hint: 'Space used, uploads, and every file', keywords: 'upload files assets space usage' },
+      { href: '/admin/pages', label: 'Site map', icon: MapIcon, hint: 'Every page in one place, with a link to edit it', keywords: 'pages sitemap urls links check broken google' },
+      { href: '/admin/announcements', label: 'Top bar & pop-up', icon: Megaphone, hint: 'The message above the menu, and the promo pop-up', keywords: 'announcement banner offer promo bar pill toggle' },
+      { href: '/admin/pricing', label: 'Prices', icon: DollarSign, hint: 'Package prices shown on the site', keywords: 'pricing packages cost plans' },
+      { href: '/admin/media', label: 'Photos & videos', icon: ImageIcon, hint: 'Swap the photos and videos used on each page', keywords: 'manage media images slots hero' },
+      { href: '/admin/storage', label: 'Files', icon: HardDrive, hint: 'Space used, uploads, and every file', keywords: 'storage upload assets space usage' },
+      { href: '/admin/legal', label: 'Legal pages', icon: ScrollText, hint: 'Edit the terms, privacy and cookie pages', keywords: 'policy legal tos terms privacy cookies' },
+      { href: '/admin/analytics', label: 'Tracking & SEO', icon: LineChart, hint: 'Tag managers, scripts and search settings', keywords: 'gtm ga4 scripts tags robots' },
     ],
   },
   {
-    label: 'Leads & Pitches',
+    label: 'Careers',
     items: [
-      { href: '/admin/leads/dashboard', label: 'Leads Dashboard', icon: BarChart3, hint: 'Where leads come from and how they convert' },
-      { href: '/admin/leads', label: 'Leads', icon: Inbox, hint: 'Every enquiry from the website', keywords: 'inbox enquiries contacts' },
+      { href: '/admin/careers', label: 'Job postings', icon: Briefcase, hint: 'Add, edit and close jobs on the careers page', keywords: 'careers hiring roles openings vacancy' },
+      { href: '/admin/careers/applicants', label: 'Applicants', icon: Contact, hint: 'People who filled in the careers form', keywords: 'candidates resume interested hiring' },
+    ],
+  },
+  {
+    label: 'Leads',
+    items: [
+      { href: '/admin/leads/dashboard', label: 'Leads dashboard', icon: BarChart3, hint: 'Where leads come from and how they convert' },
+      { href: '/admin/leads', label: 'All leads', icon: Inbox, hint: 'Every enquiry from the website', keywords: 'inbox enquiries contacts' },
       { href: '/admin/leads/pipeline', label: 'Pipeline', icon: Workflow, hint: 'Leads by stage, drag to move', keywords: 'kanban stages' },
-      { href: '/admin/leads/marketing', label: 'Lead Marketing', icon: Megaphone, hint: 'Campaign and channel attribution', keywords: 'utm campaign' },
-      { href: '/admin/leads/offline', label: 'Offline Leads', icon: PhoneCall, hint: 'Add a lead from a call, referral or event', keywords: 'manual phone referral add lead' },
+      { href: '/admin/leads/marketing', label: 'Lead sources', icon: Megaphone, hint: 'Campaign and channel attribution', keywords: 'utm campaign' },
+      { href: '/admin/leads/offline', label: 'Offline leads', icon: PhoneCall, hint: 'Add a lead from a call, referral or event', keywords: 'manual phone referral add lead' },
       { href: '/admin/leads/pitches', label: 'Pitches', icon: Presentation, hint: 'Proposals and pitches in flight', keywords: 'proposal deck' },
-      { href: '/admin/analytics', label: 'Tracking & SEO', icon: LineChart, hint: 'Tracking scripts and tag managers', keywords: 'gtm ga4 scripts tags' },
     ],
   },
   {
-    label: 'Billing & Revenue',
+    label: 'Money',
     items: [
-      { href: '/admin/finance/revenue', label: 'Revenue Dashboard', icon: TrendingUp, hint: 'Income over time, by client and project', keywords: 'money income report' },
-      { href: '/admin/finance/invoices', label: 'Invoices & Receipts', icon: FileText, hint: 'Create and track invoices', keywords: 'bill receipt' },
-      { href: '/admin/finance/clients', label: 'Clients & Projects', icon: Briefcase, hint: 'Who you work with and what you are building' },
-      { href: '/admin/finance/dashboard', label: 'Expenses Dashboard', icon: PieChart, hint: 'Spend by category and month' },
+      { href: '/admin/finance/revenue', label: 'Revenue', icon: TrendingUp, hint: 'Income over time, by client and project', keywords: 'money income report' },
+      { href: '/admin/finance/invoices', label: 'Invoices & receipts', icon: FileText, hint: 'Create and track invoices', keywords: 'bill receipt' },
+      { href: '/admin/finance/clients', label: 'Clients & projects', icon: FolderKanban, hint: 'Who you work with and what you are building' },
+      { href: '/admin/finance/dashboard', label: 'Spending overview', icon: PieChart, hint: 'Spend by category and month' },
       { href: '/admin/finance/expenses', label: 'Expenses', icon: Receipt, hint: 'Log and review costs', keywords: 'spend costs' },
-      { href: '/admin/finance/accounts', label: 'Billing Accounts', icon: Wallet, hint: 'Bank and payment accounts', keywords: 'bank payment' },
+      { href: '/admin/finance/accounts', label: 'Billing accounts', icon: Wallet, hint: 'Bank and payment accounts', keywords: 'bank payment' },
     ],
   },
   {
     label: 'Settings',
     items: [
-      { href: '/admin/company', label: 'Company Profile', icon: Building2, hint: 'Name, address, contact details, logos' },
-      { href: '/admin/socials', label: 'Social Links', icon: Share2, hint: 'Which platforms show on the site', keywords: 'instagram linkedin' },
-      { href: '/admin/notifications', label: 'Lead Alerts', icon: BellRing, hint: 'Email the team when a lead arrives', keywords: 'email notification alert outlook microsoft 365 new lead' },
-      { href: '/admin/users', label: 'Access Management', icon: Users, hint: 'Who can sign in and what they can do', keywords: 'team roles permissions invite' },
-      { href: '/admin/users/activity', label: 'Sign-in Activity', icon: History, hint: 'Who signed in and out, and when (admins only)', keywords: 'login history audit security' },
-      { href: '/admin/account', label: 'My Account', icon: UserCog, hint: 'Your name and password', keywords: 'profile password' },
+      { href: '/admin/company', label: 'Company profile', icon: Building2, hint: 'Name, address, contact details, logos' },
+      { href: '/admin/socials', label: 'Social & Instagram', icon: Share2, hint: 'Social links on the site, and the Instagram feed', keywords: 'instagram linkedin feed token' },
+      { href: '/admin/notifications', label: 'Lead alerts', icon: BellRing, hint: 'Email the team when a lead arrives', keywords: 'email notification alert outlook microsoft 365 new lead' },
+      { href: '/admin/users', label: 'Team access', icon: Users, hint: 'Who can sign in and what they can do', keywords: 'team roles permissions invite' },
+      { href: '/admin/users/activity', label: 'Sign-in activity', icon: History, hint: 'Who signed in and out, and when (admins only)', keywords: 'login history audit security' },
+      { href: '/admin/account', label: 'My account', icon: UserCog, hint: 'Your name and password', keywords: 'profile password' },
     ],
   },
 ]
@@ -86,7 +94,8 @@ export function visibleGroups(role: string): NavGroup[] {
     } else if (role === 'leads_view' || role === 'leads_edit') {
       items = items.filter((i) => i.href === '/admin' || i.href === '/admin/account' || i.href.startsWith('/admin/analytics/') || isLeads(i.href))
     } else {
-      items = items.filter((i) => !i.href.startsWith('/admin/users') && !isFinance(i.href))
+      // applicants are personal details: admins and editors only
+      items = items.filter((i) => !i.href.startsWith('/admin/users') && !isFinance(i.href) && (role === 'editor' || i.href !== '/admin/careers/applicants'))
     }
     return { ...g, items }
   }).filter((g) => g.items.length > 0)
@@ -94,11 +103,12 @@ export function visibleGroups(role: string): NavGroup[] {
 
 /** Fast actions surfaced in the command palette and on the dashboard. */
 export const QUICK_ACTIONS: NavItem[] = [
-  { href: '/admin/announcements', label: 'Change the top bar message', icon: Megaphone, hint: 'Site Content', keywords: 'announcement offer toggle on off' },
-  { href: '/admin/announcements#promo', label: 'Turn the promo pop-up on or off', icon: Megaphone, hint: 'Site Content', keywords: 'banner popup offer' },
-  { href: '/admin/leads/offline', label: 'Add a lead from a call', icon: PhoneCall, hint: 'Leads & Pitches', keywords: 'new lead manual' },
-  { href: '/admin/finance/invoices', label: 'Create an invoice', icon: FileText, hint: 'Billing & Revenue', keywords: 'new invoice bill' },
-  { href: '/admin/finance/expenses', label: 'Log an expense', icon: Receipt, hint: 'Billing & Revenue', keywords: 'new expense cost' },
-  { href: '/admin/legal', label: 'Update the privacy policy', icon: ScrollText, hint: 'Site Content', keywords: 'privacy terms' },
-  { href: '/admin/pricing', label: 'Change a price', icon: DollarSign, hint: 'Site Content', keywords: 'pricing package' },
+  { href: '/admin/announcements', label: 'Change the top bar message', icon: Megaphone, hint: 'Website', keywords: 'announcement offer toggle on off' },
+  { href: '/admin/announcements#promo', label: 'Turn the promo pop-up on or off', icon: Megaphone, hint: 'Website', keywords: 'banner popup offer' },
+  { href: '/admin/careers?job=new', label: 'Post a job', icon: Briefcase, hint: 'Careers', keywords: 'new job role opening' },
+  { href: '/admin/leads/offline', label: 'Add a lead from a call', icon: PhoneCall, hint: 'Leads', keywords: 'new lead manual' },
+  { href: '/admin/finance/invoices', label: 'Create an invoice', icon: FileText, hint: 'Money', keywords: 'new invoice bill' },
+  { href: '/admin/finance/expenses', label: 'Log an expense', icon: Receipt, hint: 'Money', keywords: 'new expense cost' },
+  { href: '/admin/legal', label: 'Update the privacy policy', icon: ScrollText, hint: 'Website', keywords: 'privacy terms' },
+  { href: '/admin/pricing', label: 'Change a price', icon: DollarSign, hint: 'Website', keywords: 'pricing package' },
 ]

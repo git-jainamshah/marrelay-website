@@ -21,8 +21,8 @@ export default function CommandPalette({ role }: { role: string }) {
 
   const rows = useMemo<Row[]>(() => {
     const pages: Row[] = visibleGroups(role).flatMap((g) => g.items.map((i) => ({ ...i, group: g.label, kind: 'page' as const })))
-    const allowed = new Set(pages.map((p) => p.href.split('#')[0]))
-    const actions: Row[] = QUICK_ACTIONS.filter((a) => allowed.has(a.href.split('#')[0])).map((a) => ({ ...a, group: 'Quick actions', kind: 'action' as const }))
+    const allowed = new Set(pages.map((p) => p.href.split(/[?#]/)[0]))
+    const actions: Row[] = QUICK_ACTIONS.filter((a) => allowed.has(a.href.split(/[?#]/)[0])).map((a) => ({ ...a, group: 'Quick actions', kind: 'action' as const }))
     return [...actions, ...pages]
   }, [role])
 

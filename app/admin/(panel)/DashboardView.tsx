@@ -11,7 +11,7 @@ import { ArrowRight, RefreshCw } from 'lucide-react'
 import { Kpi, LineChart, Panel, Seg } from '@/components/admin/viz'
 import { fmtDateTime, fmtRelative } from '@/lib/admin/dates'
 import { isProduction, envLabel, SITE_URL } from '@/lib/env'
-import { QUICK_ACTIONS } from '@/components/admin/nav'
+import { QUICK_ACTIONS, visibleGroups } from '@/components/admin/nav'
 
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
@@ -19,7 +19,7 @@ type Stats = {
   kpis: {
     totalLeads: number; newLeads: number; mediaFiles: number; activeScripts: number; tagManagers: number; activeUsers: number
     last7: number; prev7: number; delta7: number | null; last30: number; prev30: number; delta30: number | null
-    stale: number; blogViews: number
+    stale: number; blogViews: number; newApplicants?: number
   }
   series: { date: string; value: number }[]
   byChannel: { label: string; value: number }[]
@@ -30,7 +30,8 @@ const STATUS_LABELS: Record<string, string> = { new: 'New', contacted: 'Contacte
 const FORM_LABELS: Record<string, string> = { contact: 'Contact form', 'promo-banner': 'Promo pop-up', 'launch-offer': 'Launch offer', offline: 'Offline', pitch: 'Pitch', other: 'Other' }
 const STATUS_CLASS: Record<string, string> = { new: 'blue', contacted: 'amber', qualified: 'green', won: 'green', lost: 'red', spam: 'grey' }
 
-export default function DashboardView({ firstName }: { firstName: string }) {
+export default function DashboardView({ firstName, role }: { firstName: string; role: string }) {
+  const allowed = new Set(visibleGroups(role).flatMap((g) => g.items.map((i) => i.href)))
   const [s, setS] = useState<Stats | null>(null)
   const [days, setDays] = useState<'7' | '30' | '90'>('30')
   const [err, setErr] = useState('')
@@ -62,7 +63,6 @@ export default function DashboardView({ firstName }: { firstName: string }) {
     <div className="ad-page ad-dash">
       <div className="ad-page-head" style={{ marginBottom: 22 }}>
         <div className="ad-page-head-main">
-          <div className="ad-kicker">Overview</div>
           <h1>{greeting}, {firstName}</h1>
           <p className="ad-page-desc">
             {SITE_HOST} · Eastern time{!isProduction && <> · <b>{envLabel} data, not the live site</b></>}
@@ -78,6 +78,12 @@ export default function DashboardView({ firstName }: { firstName: string }) {
       {k && k.stale > 0 && (
         <Link href="/admin/leads?status=new" className="ad-attn">
           <b>{k.stale} lead{k.stale === 1 ? '' : 's'} still marked New after 48 hours.</b> Worth a reply before they go cold. <ArrowRight size={14} />
+        </Link>
+      )}
+
+      {k && (k.newApplicants ?? 0) > 0 && (role === 'admin' || role === 'editor') && (
+        <Link href="/admin/careers/applicants" className="ad-attn">
+          <b>{k.newApplicants} new {k.newApplicants === 1 ? 'person wants' : 'people want'} to work with you.</b> <ArrowRight size={14} />
         </Link>
       )}
 
@@ -113,7 +119,7 @@ export default function DashboardView({ firstName }: { firstName: string }) {
 
         <Panel title="Do something" sub="The usual jobs, one click away">
           <div className="ad-quick col">
-            {QUICK_ACTIONS.map((a) => {
+            {QUICK_ACTIONS.filter((a) => allowed.has(a.href.split(/[?#]/)[0])).map((a) => {
               const Icon = a.icon
               return (
                 <Link key={a.href} href={a.href} className="ad-quick-item">
@@ -128,12 +134,9 @@ export default function DashboardView({ firstName }: { firstName: string }) {
       </div>
 
       <div className="ad-foot-links">
-        <Link href="/admin/analytics/site">Site analytics <ArrowRight size={13} /></Link>
-        <Link href="/admin/analytics/forms">Form funnel <ArrowRight size={13} /></Link>
-        <Link href="/admin/leads/dashboard">Leads dashboard <ArrowRight size={13} /></Link>
-        <Link href="/admin/finance/revenue">Revenue dashboard <ArrowRight size={13} /></Link>
-        <Link href="/admin/storage">Storage <ArrowRight size={13} /></Link>
-        <Link href="/admin/users">Access <ArrowRight size={13} /></Link>
+        {[['/admin/pages', 'Site map'], ['/admin/analytics/site', 'Site analytics'], ['/admin/leads/dashboard', 'Leads dashboard'], ['/admin/finance/revenue', 'Revenue']].filter(([h]) => allowed.has(h)).map(([h, l]) => (
+          <Link key={h} href={h}>{l} <ArrowRight size={13} /></Link>
+        ))}
       </div>
     </div>
   )

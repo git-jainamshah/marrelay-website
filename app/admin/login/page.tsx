@@ -1,7 +1,7 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useState, Suspense, useEffect } from 'react'
+import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { PasswordInput } from '@/components/admin/ui'
@@ -14,14 +14,6 @@ function LoginForm() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [clock, setClock] = useState('')
-
-  useEffect(() => {
-    const tick = () => setClock(new Date().toLocaleTimeString('en-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }))
-    tick()
-    const t = setInterval(tick, 30_000)
-    return () => clearInterval(t)
-  }, [])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -61,35 +53,18 @@ function LoginForm() {
 
   return (
     <div className="ad-login">
-      {/* ---- stage: the company, at full bleed ---- */}
       <section className="ad-login-stage" aria-hidden="true">
-        <img className="bg" src="/assets/arch-tunnel.jpg" alt="" />
+        <img className="bg" src="/assets/scenes/hills-hd.jpg" alt="" />
         <div className="veil" />
-        <div className="grain" />
-        <header className="top">
-          <img src="/assets/marrelay-logo-white.png" alt="Marrelay" className="logo" />
-          <span className="env">{isProduction ? 'Studio portal' : `${envLabel} portal`}</span>
-        </header>
-        <div className="mid">
-          <div className="kick">Marrelay · Toronto</div>
-          <h2>
-            Websites, data and<br />marketing, for one<br /><em>fixed price.</em>
-          </h2>
-          <p>Everything that runs the studio, in one place. Leads, pitches, billing, and the words on the site.</p>
-        </div>
-        <footer className="bot">
-          <span>Toronto {clock && <>· {clock} ET</>}</span>
-          <span>marrelay.com</span>
-        </footer>
+        <img src="/assets/marrelay-logo-white.png" alt="" className="logo" style={{ alignSelf: 'flex-start' }} />
       </section>
 
       {/* ---- panel: sign in ---- */}
       <section className="ad-login-panel">
         <form onSubmit={submit} className="ad-login-form" noValidate>
           <img src="/assets/marrelay-mark.png" alt="" width={40} height={40} className="mark" />
-          <div className="ad-kicker">Welcome back</div>
-          <h1>Sign in to <span className="it">Marrelay</span></h1>
-          <p className="lede">Use the email and password you were given. Forgotten it? Ask an administrator to reset it from Access Management.</p>
+          <h1>Welcome back.</h1>
+          <p className="lede">Forgotten your password? Ask an admin to reset it under Team access.</p>
 
           {error && <div className="ad-alert err" role="alert">{error}</div>}
 
@@ -100,12 +75,12 @@ function LoginForm() {
           <label className="ad-label" htmlFor="login-password" style={{ marginTop: 16 }}>Password</label>
           <PasswordInput value={password} onChange={setPassword} autoComplete="current-password" required />
 
-          <button disabled={busy || !email || !password} className="ad-btn brand go">
+          <button disabled={busy || !email || !password} className="ad-btn go">
             {busy ? 'Signing in…' : <>Sign in <ArrowRight size={16} /></>}
           </button>
 
           <p className="fine">
-            Private system. Access is logged. {!isProduction && <>This is the <b>{envLabel}</b> environment; changes here do not affect the live site.</>}
+            Sign-ins are logged. {!isProduction && <>This is the <b>{envLabel}</b> environment; changes here do not affect the live site.</>}
           </p>
         </form>
       </section>

@@ -93,8 +93,8 @@ export default function StoragePage() {
 
   return (
     <div className="ad-page space-y-6">
-      <PageHeader kicker="Site Content" title="Storage"
-        description="Every photo and video the site can use. Files in use on the live site are locked against deletion; swap them from Manage Media instead."
+      <PageHeader title="Files"
+        description="Every photo and video the site can use. Files in use on the live site are locked against deletion; swap them from Photos & videos instead."
         actions={<>
           <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) doUpload(f); e.target.value = '' }} />
@@ -156,18 +156,18 @@ export default function StoragePage() {
                   </div>
                   <button
                     onClick={() => isLinked
-                      ? setBlocked({ msg: `"${m.filename}" is linked on the production site and can't be deleted. Replace it from Manage Media instead.`, links: m.links })
+                      ? setBlocked({ msg: `"${m.filename}" is linked on the production site and can't be deleted. Replace it from Photos & videos instead.`, links: m.links })
                       : setConfirmDel(m)}
                     title={isLinked ? 'Linked on the live site - deletion blocked' : 'Delete'}
                     className={`absolute top-2 right-2 p-2 rounded-lg transition ${
                       isLinked
-                        ? 'bg-[#EBE3D0]/90 ad-soft cursor-not-allowed'
-                        : 'bg-[#ED1C24] text-white opacity-0 group-hover:opacity-100 hover:bg-[#C8141B]'
+                        ? 'bg-[#EDEFF1]/90 ad-soft cursor-not-allowed'
+                        : 'bg-[#D7262C] text-white opacity-0 group-hover:opacity-100 hover:bg-[#D7262C]'
                     }`}>
                     {isLinked ? <Lock className="w-4 h-4" /> : <Trash2 className="w-4 h-4" />}
                   </button>
                   {isLinked && (
-                    <span className="absolute top-2 left-2 text-[10px] uppercase tracking-wider bg-[#e6f0ea] text-[#35624d] border border-[#b7cdc0] px-2 py-0.5 rounded">
+                    <span className="absolute top-2 left-2 text-[10px] bg-[#e6f0ea] text-[#35624d] border border-[#b7cdc0] px-2 py-0.5 rounded">
                       Live
                     </span>
                   )}
@@ -199,8 +199,8 @@ export default function StoragePage() {
       {blocked && (
         <div className="ad-overlay" onClick={() => setBlocked(null)}>
           <div className="ad-modal p-6 w-full max-w-md space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="text-lg font-bold text-[#C8141B]">Can&apos;t delete - file is in use</div>
-            <p className="text-sm text-[#2B2B30]">{blocked.msg}</p>
+            <div className="text-lg font-bold text-[#D7262C]">Can&apos;t delete - file is in use</div>
+            <p className="text-sm text-[#0E0E0D]">{blocked.msg}</p>
             {blocked.links.length > 0 && (
               <ul className="text-sm ad-mut list-disc pl-5 space-y-1">
                 {blocked.links.map((l, i) => <li key={i}>{l.label}</li>)}

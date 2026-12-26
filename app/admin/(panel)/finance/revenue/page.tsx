@@ -32,7 +32,7 @@ export default function RevenueDashboard() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Billing & Revenue" title="Revenue"
+      <PageHeader title="Revenue"
         description="What you have invoiced, what has been paid, and who still owes. Everything converted to CAD."
         actions={<>
           <Link href="/admin/finance/clients" className="ad-btn-ghost sm">Clients</Link>

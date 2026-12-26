@@ -12,5 +12,5 @@ export default async function AdminDashboard() {
   // Leads-only accounts land straight in the Leads area
   if (me && (me.role === 'leads_view' || me.role === 'leads_edit')) redirect('/admin/leads')
 
-  return <DashboardView firstName={me?.first_name || 'there'} />
+  return <DashboardView firstName={me?.first_name || 'there'} role={me?.role || 'viewer'} />
 }

@@ -316,7 +316,7 @@ export function BulkOwnerBar({ selected, clear, onDone }: { selected: Set<number
 }
 
 /* ------------------------------------------------------------------ */
-/* Bulk selection + delete (shared by Leads, Marketing, Delete Folder) */
+/* Bulk selection + delete (shared by Leads, Marketing, Deleted leads) */
 /* ------------------------------------------------------------------ */
 
 export function useSelection() {
@@ -334,7 +334,7 @@ export function useSelection() {
 
 /**
  * Selection bar + confirmation for bulk delete (soft delete into the
- * Delete Folder). Renders nothing when no rows are selected.
+ * Deleted leads). Renders nothing when no rows are selected.
  */
 export function BulkDeleteBar({
   visibleIds, selected, selectAll, clear, onDone,
@@ -360,7 +360,7 @@ export function BulkDeleteBar({
     setConfirming(false)
     clear()
     onDone(res.ok
-      ? `${d.count} record${d.count === 1 ? '' : 's'} deleted and moved to the Delete Folder. Recoverable for 60 days.`
+      ? `${d.count} record${d.count === 1 ? '' : 's'} deleted and moved to Deleted leads. Recoverable for 60 days.`
       : d.error || 'Delete failed.')
   }
 
@@ -384,7 +384,7 @@ export function BulkDeleteBar({
           <div className="ad-modal" onClick={(e) => e.stopPropagation()}>
             <h3>Delete {selected.size} record{selected.size === 1 ? '' : 's'}?</h3>
             <p className="ad-mut" style={{ fontSize: 13.5, margin: '8px 0 18px' }}>
-              They will move to the Delete Folder, where you can recover them for 60 days.
+              They will move to Deleted leads, where you can recover them for 60 days.
               After that they are removed permanently.
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>

@@ -1,8 +1,10 @@
 import { Metadata } from 'next'
 import LegalPage from '@/components/v3/LegalPage'
+import { getCompany } from '@/lib/site-config'
 import { OG_IMAGES } from '@/lib/og'
 
 /** Given to Meta as the "Data deletion instructions URL" of the Marrelay app. Keep the address stable. */
+export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Data Deletion',
   alternates: { canonical: '/data-deletion' },
@@ -10,11 +12,10 @@ export const metadata: Metadata = {
   description: 'How to ask Marrelay to delete the personal information we hold about you.',
 }
 
-const MAIL = 'mailto:hello@marrelay.com?subject=Delete%20my%20data'
-const HTML = `
+const html = (email: string) => `
 <h2>How to ask</h2>
 <ol>
-<li>Email <a href="${MAIL}">hello@marrelay.com</a> with the subject "Delete my data".</li>
+<li>Email <a href="mailto:${email}?subject=Delete%20my%20data">${email}</a> with the subject "Delete my data".</li>
 <li>Include your name and the email address or phone number you gave us. If you contacted us through Instagram or Facebook, add your username.</li>
 <li>We may ask a question to confirm the request is yours. Then we delete your data and email you when it is done, within 30 days.</li>
 </ol>
@@ -28,12 +29,13 @@ const HTML = `
 <p>You can switch off optional cookies yourself on our <a href="/cookies">Cookie Policy</a> page.</p>
 `.trim()
 
-export default function DataDeletionPage() {
+export default async function DataDeletionPage() {
+  const { email } = await getCompany()
   return (
     <LegalPage
       title="Data Deletion"
       intro="How to have the personal information we hold about you deleted. It is free and takes one email."
-      doc={{ html: HTML, updatedAt: '2026-12-26T12:00:00.000Z' }}
+      doc={{ html: html(email), updatedAt: '2026-12-26T12:00:00.000Z' }}
     />
   )
 }

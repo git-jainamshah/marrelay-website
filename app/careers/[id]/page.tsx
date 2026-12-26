@@ -2,14 +2,18 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ApplyNow from '@/components/careers/ApplyNow'
-import { ABOUT_COMPANY, CAREERS_EMAIL, deadlineOf, findRole, jobLd, openRoles, payOf, payShort, placeOf, postedOf, similarTo } from '@/lib/careers'
+import { ABOUT_COMPANY, deadlineOf, jobLd, payOf, payShort, placeOf, postedOf, similarTo } from '@/lib/careers'
+import { getOpenRoles } from '@/lib/careers-store'
+import { getCompany } from '@/lib/site-config'
 import { OG_IMAGES } from '@/lib/og'
 
-export const revalidate = 3600
-export const generateStaticParams = () => openRoles().map((r) => ({ id: r.id.toLowerCase() }))
+export const revalidate = 60
+export const generateStaticParams = async () => (await getOpenRoles()).map((r) => ({ id: r.id.toLowerCase() }))
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const r = findRole(params.id)
+const byId = (open: Awaited<ReturnType<typeof getOpenRoles>>, id: string) => open.find((r) => r.id.toLowerCase() === id.toLowerCase())
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const r = byId(await getOpenRoles(), params.id)
   if (!r) return { title: 'Role closed', robots: { index: false } }
   const url = `/careers/${r.id.toLowerCase()}`
   return {
@@ -21,10 +25,12 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   }
 }
 
-export default function RolePage({ params }: { params: { id: string } }) {
-  const r = findRole(params.id)
+export default async function RolePage({ params }: { params: { id: string } }) {
+  const [open, company] = await Promise.all([getOpenRoles(), getCompany()])
+  const r = byId(open, params.id)
   if (!r) notFound()
-  const apply = <ApplyNow title={r.title} id={r.id} email={CAREERS_EMAIL} applyUrl={r.applyUrl} />
+  const similar = similarTo(r, open)
+  const apply = <ApplyNow title={r.title} id={r.id} email={company.email} applyUrl={r.applyUrl} />
   const contract = r.type.toLowerCase().includes('contract')
   const facts = [['Location', placeOf(r)], ['Job type', r.type], ['Work setup', r.setup], ['Pay range', payOf(r)], ['Apply by', deadlineOf(r)], ['Job ID', r.id]]
   return (
@@ -56,7 +62,7 @@ export default function RolePage({ params }: { params: { id: string } }) {
         <section>
           <h2>Qualifications</h2>
           <div className="gp"><h3>What you need</h3><List items={r.qualifications} /></div>
-          <div className="gp"><h3>Nice to have</h3><List items={r.plus} /></div>
+          {r.plus.length > 0 && <div className="gp"><h3>Nice to have</h3><List items={r.plus} /></div>}
         </section>
         <section>
           <h2>Pay</h2>
@@ -74,10 +80,10 @@ export default function RolePage({ params }: { params: { id: string } }) {
 
       <div className="stick">{apply}</div>
 
-      {similarTo(r).length > 0 && <section className="more">
+      {similar.length > 0 && <section className="more">
         <h2>Similar roles</h2>
         <ul className="v-join">
-          {similarTo(r).map((x) => (
+          {similar.map((x) => (
             <li key={x.id}>
               <Link href={`/careers/${x.id.toLowerCase()}`}>
                 <span className="t"><small>{x.field}</small><b>{x.title}</b></span>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { ensureDb, audit } from '@/lib/admin/db'
 import { q, run } from '@/lib/admin/pg'
 import { requireUser, requireEditor } from '@/lib/admin/auth'
@@ -35,5 +36,6 @@ export async function PUT(req: NextRequest) {
     )
   }
   await audit(auth.user.email, 'packages_update', pageKey)
+  revalidatePath('/', 'layout')
   return NextResponse.json({ ok: true })
 }

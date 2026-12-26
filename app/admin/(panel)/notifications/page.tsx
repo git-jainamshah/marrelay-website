@@ -95,7 +95,7 @@ export default function NotificationsPage() {
 
   return (
     <div className="ad-page">
-      <PageHeader kicker="Settings" title="Lead Alerts"
+      <PageHeader title="Lead alerts"
         description="Email the team the moment a lead comes in, from any form on the site, so nothing is missed between checking the admin."
         actions={c && <HistoryButton settingKey="lead_alerts" onRestored={(v) => { setC(v); setSaved(JSON.stringify(v)) }} />} />
 

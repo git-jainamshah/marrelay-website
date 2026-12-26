@@ -40,8 +40,7 @@ export default function BillingAccountsPage() {
 
   return (
     <div className="max-w-5xl">
-      <div className="ad-kicker">Finance</div>
-      <h1 className="text-2xl font-bold tracking-tight" style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Wallet size={22} /> Billing Accounts</h1>
+      <h1>Billing accounts</h1>
       <p className="ad-mut" style={{ fontSize: 14, marginTop: 6 }}>The bank accounts and cards the company pays with. Expenses are linked to these.</p>
 
       {msg && <div className="ad-alert ok" style={{ marginTop: 14 }}>{msg}</div>}

@@ -33,7 +33,7 @@ const fullName = (t: Teammate) => `${t.first_name} ${t.last_name}`.trim()
 function Avatar({ name, size = 26 }: { name: string; size?: number }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('') || '?'
   // Deterministic colour per person, so the same name is always the same swatch.
-  const palette = ['#E07A5F', '#6B9080', '#8390C8', '#8B5A8C', '#C08A2E']
+  const palette = ['#D7262C', '#6B9080', '#8390C8', '#8B5A8C', '#C08A2E']
   let h = 0
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0
   return (
@@ -393,7 +393,7 @@ export default function LeadActivityThread({
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {intakeNote && (
-          <div style={{ background: '#fffdf7', border: '1px solid var(--rule)', borderRadius: 10, padding: '10px 12px' }}>
+          <div style={{ background: '#fff', border: '1px solid var(--rule)', borderRadius: 10, padding: '10px 12px' }}>
             <div className="ad-soft" style={{ fontSize: 11, marginBottom: 4 }}>Original note (at intake)</div>
             <div style={{ fontSize: 13, whiteSpace: 'pre-wrap' }}>{intakeNote}</div>
           </div>

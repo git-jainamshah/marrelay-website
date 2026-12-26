@@ -28,8 +28,7 @@ export default function PitchesPage() {
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
         <div>
-          <div className="ad-kicker">Growth</div>
-          <h1>Pitch <span className="it">Management</span></h1>
+          <h1>Pitches</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
             Leads we created by pitching client work - cold outreach, proposals, events.
             Track every pitch from new to qualified, won, or lost, all in one place.

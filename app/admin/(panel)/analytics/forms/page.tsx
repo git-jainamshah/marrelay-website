@@ -39,7 +39,7 @@ export default function FormFunnelPage() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Overview" title="Form Funnel"
+      <PageHeader title="Form funnel"
         description="Where people give up on your forms. Every step is counted once per visit, so one person filling the same field twice is still one person."
         actions={<Link href="/admin/analytics/site" className="ad-btn-ghost sm">Site analytics <ArrowRight size={14} /></Link>} />
 

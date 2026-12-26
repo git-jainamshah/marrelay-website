@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { getSetting, setSetting, audit, recordSettingVersion } from '@/lib/admin/db'
 import { requireUser, requireEditor } from '@/lib/admin/auth'
 import { isSettingKey } from '@/lib/admin/settings-keys'
@@ -42,5 +43,6 @@ export async function PUT(req: NextRequest) {
   await recordSettingVersion(key, toStore, auth.user.email)
   await setSetting(key, toStore)
   await audit(auth.user.email, 'setting_update', key)
+  revalidatePath('/', 'layout') // every page picks it up on its next visit
   return NextResponse.json({ ok: true, savedAt: new Date().toISOString() })
 }

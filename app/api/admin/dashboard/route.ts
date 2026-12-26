@@ -1,3 +1,4 @@
+import { countNewApplicants } from '@/lib/careers-store'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/admin/auth'
 import { ensureDb } from '@/lib/admin/db'
@@ -11,7 +12,7 @@ const num = (v: unknown) => Number(v) || 0
 
 /**
  * Deleting a lead is a SOFT delete: it sets deleted_at and moves the row to the
- * Delete Folder. The leads table filters these out, so every count here must do
+ * Deleted leads. The leads table filters these out, so every count here must do
  * the same or the dashboard keeps reporting leads the user believes they removed.
  */
 const LIVE = 'deleted_at IS NULL'
@@ -141,7 +142,7 @@ export async function GET(req: NextRequest) {
       totalLeads, newLeads, mediaFiles, activeScripts, tagManagers, activeUsers,
       last7, prev7, delta7: delta(last7, prev7),
       last30, prev30, delta30: delta(last30, prev30),
-      stale, blogViews,
+      stale, blogViews, newApplicants: await countNewApplicants(),
     },
     series,
     byStatus,

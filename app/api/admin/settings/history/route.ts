@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { listSettingVersions, getSettingVersion, setSetting, recordSettingVersion, audit } from '@/lib/admin/db'
 import { requireUser, requireEditor } from '@/lib/admin/auth'
 import { isSettingKey } from '@/lib/admin/settings-keys'
@@ -30,6 +31,7 @@ export async function POST(req: NextRequest) {
   }
   await recordSettingVersion(key, value, auth.user.email, `Restored version #${id}`)
   await setSetting(key, value)
+  revalidatePath('/', 'layout')
   await audit(auth.user.email, 'setting_restore', `${key}#${id}`)
   return NextResponse.json({ ok: true, value })
 }

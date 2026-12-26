@@ -1,118 +1,94 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Save, Star } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { ExternalLink } from 'lucide-react'
+import PageHeader from '@/components/admin/PageHeader'
+import SaveBar from '@/components/admin/SaveBar'
+import { Field } from '@/components/admin/ui'
+import { raiseToast } from '@/components/admin/Toast'
 import { fmtDateTime } from '@/lib/admin/dates'
 
-type Pkg = {
-  id: number; page_key: string; idx: number; name: string; price: string
-  price_note: string | null; billing: string | null; description: string | null
-  tag: string | null; featured: number; items: string; cta_label: string | null; updated_at: string
+type Row = {
+  page_key: string; idx: number; name: string; price: string; price_note: string | null; billing: string | null
+  description: string | null; tag: string | null; featured: number; items: string; cta_label: string | null; updated_at: string
 }
+type Pkg = { idx: number; name: string; price: string; priceNote: string; billing: string; description: string; tag: string; featured: boolean; items: string; ctaLabel: string }
+
+/** Where each set of prices shows. The main plans use fewer fields than the service pages. */
+const WHERE: Record<string, string> = {
+  home: '/pricing', 'web-development': '/services/web-development', 'data-analytics': '/services/data-analytics',
+  social: '/services/social', 'seo-ads': '/services/seo-ads', engineering: '/services/engineering',
+}
+const toPkg = (r: Row): Pkg => ({
+  idx: r.idx, name: r.name, price: r.price, priceNote: r.price_note ?? '', billing: r.billing ?? '', description: r.description ?? '',
+  tag: r.tag ?? '', featured: !!r.featured, items: (JSON.parse(r.items || '[]') as string[]).join('\n'), ctaLabel: r.cta_label ?? '',
+})
 
 export default function PricingAdminPage() {
-  const [all, setAll] = useState<Pkg[]>([])
+  const [saved, setSaved] = useState<Record<string, Pkg[]> | null>(null)
+  const [draft, setDraft] = useState<Record<string, Pkg[]>>({})
   const [labels, setLabels] = useState<Record<string, string>>({})
+  const [when, setWhen] = useState<Record<string, string>>({})
   const [page, setPage] = useState('home')
-  const [draft, setDraft] = useState<any[]>([])
-  const [toast, setToast] = useState('')
   const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
 
-  const load = () =>
-    fetch('/api/admin/packages').then((r) => r.json()).then((d) => {
-      setAll(d.packages || [])
-      setLabels(d.pageLabels || {})
-    })
-  useEffect(() => { load() }, [])
+  const load = useCallback(async () => {
+    const r = await fetch('/api/admin/packages', { cache: 'no-store' }).catch(() => null)
+    if (!r?.ok) { setErr('The prices could not be loaded. Refresh to try again.'); return }
+    const d = await r.json()
+    const by: Record<string, Pkg[]> = {}, at: Record<string, string> = {}
+    for (const k of Object.keys(d.pageLabels)) {
+      const list = (d.packages as Row[]).filter((p) => p.page_key === k)
+      by[k] = list.map(toPkg); at[k] = list.map((p) => p.updated_at).sort().pop() ?? ''
+    }
+    setSaved(by); setDraft(by); setLabels(d.pageLabels); setWhen(at)
+  }, [])
+  useEffect(() => { load() }, [load])
 
-  useEffect(() => {
-    setDraft(
-      all.filter((p) => p.page_key === page).map((p) => ({
-        idx: p.idx, name: p.name, price: p.price, priceNote: p.price_note ?? '',
-        billing: p.billing ?? '', description: p.description ?? '', tag: p.tag ?? '',
-        featured: !!p.featured, items: JSON.parse(p.items || '[]') as string[],
-        ctaLabel: p.cta_label ?? '', updatedAt: p.updated_at,
-      }))
-    )
-  }, [all, page])
+  if (err) return <div className="ad-alert err">{err}</div>
+  if (!saved) return <p className="ad-mut">Loading…</p>
 
-  const pages = useMemo(() => Object.keys(labels), [labels])
+  const changed = Object.keys(draft).filter((k) => JSON.stringify(draft[k]) !== JSON.stringify(saved[k]))
+  const set = (i: number, patch: Partial<Pkg>) => setDraft((d) => ({ ...d, [page]: d[page].map((p, n) => (n === i ? { ...p, ...patch } : p)) }))
+  const main = page === 'home'
 
   async function save() {
     setBusy(true)
-    const res = await fetch('/api/admin/packages', {
+    const res = await Promise.all(changed.map((k) => fetch('/api/admin/packages', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pageKey: page, packages: draft }),
-    })
+      body: JSON.stringify({ pageKey: k, packages: draft[k].map((p) => ({ ...p, items: p.items.split('\n').map((x) => x.trim()).filter(Boolean) })) }),
+    }).then((r) => r.ok, () => false)))
     setBusy(false)
-    setToast(res.ok ? 'Pricing saved - live on the site immediately.' : 'Save failed.')
-    setTimeout(() => setToast(''), 4000)
-    if (res.ok) load()
+    if (res.every(Boolean)) { raiseToast({ kind: 'ok', title: 'Prices saved', detail: 'They show on the site within a minute.' }); load() }
+    else raiseToast({ kind: 'err', title: 'Some prices were not saved', detail: 'Your changes are still on this page, so try again.' })
   }
 
-  const set = (i: number, patch: Record<string, unknown>) =>
-    setDraft((d) => d.map((p, j) => (j === i ? { ...p, ...patch } : p)))
-
-  const input = 'ad-input'
-
   return (
-    <div className="space-y-6 max-w-5xl">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Pricing & Packages</h1>
-          <p className="text-sm ad-mut mt-1">Edit prices, features, and labels for every pricing section across the site.</p>
-        </div>
-        <button onClick={save} disabled={busy}
-          className="ad-btn">
-          <Save className="w-4 h-4" /> {busy ? 'Saving…' : 'Save changes'}
-        </button>
-      </div>
-
-      {toast && <div className="ad-alert ok">{toast}</div>}
-
-      <div className="flex gap-2 flex-wrap">
-        {pages.map((p) => (
-          <button key={p} onClick={() => setPage(p)}
-            className={`text-sm px-3 py-1.5 rounded-full border ${page === p ? 'bg-white text-black border-white font-semibold' : 'border-[#C9BEA3] text-[#2B2B30] hover:bg-[#F4EDDD]'}`}>
-            {labels[p]}
-          </button>
+    <div className="ad-page">
+      <PageHeader title="Prices" description="The packages on the pricing page and on each service page."
+        actions={<a href={WHERE[page]} target="_blank" className="ad-btn-ghost"><ExternalLink size={15} /> See it on the site</a>} />
+      <div className="ad-tools"><div className="ad-chips">
+        {Object.keys(labels).map((k) => <button key={k} type="button" className={page === k ? 'on' : ''} aria-pressed={page === k} onClick={() => setPage(k)}>{labels[k]}{changed.includes(k) ? ' (edited)' : ''}</button>)}
+      </div></div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))', gap: 16 }}>
+        {(draft[page] ?? []).map((p, i) => (
+          <section key={p.idx} className="ad-card" style={{ margin: 0, display: 'grid', gap: 14, alignContent: 'start' }} aria-label={`Package ${i + 1}`}>
+            <Field label="Name"><input className="ad-input" value={p.name} onChange={(e) => set(i, { name: e.target.value })} /></Field>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <Field label="Price"><input className="ad-input" value={p.price} onChange={(e) => set(i, { price: e.target.value })} /></Field>
+              <Field label="Next to it"><input className="ad-input" value={p.priceNote} placeholder="from, /mo" onChange={(e) => set(i, { priceNote: e.target.value })} /></Field>
+            </div>
+            <Field label="Timing"><input className="ad-input" value={p.billing} onChange={(e) => set(i, { billing: e.target.value })} /></Field>
+            <Field label="Description"><textarea rows={3} className="ad-input" value={p.description} onChange={(e) => set(i, { description: e.target.value })} /></Field>
+            <Field label="What is included, one per line"><textarea rows={6} className="ad-input" value={p.items} onChange={(e) => set(i, { items: e.target.value })} /></Field>
+            {!main && <Field label="Button"><input className="ad-input" value={p.ctaLabel} onChange={(e) => set(i, { ctaLabel: e.target.value })} /></Field>}
+            {!main && <label style={{ display: 'flex', gap: 9, fontSize: 14, alignItems: 'center' }}><input type="checkbox" checked={p.featured} onChange={(e) => set(i, { featured: e.target.checked })} /> Highlight this package</label>}
+          </section>
         ))}
       </div>
-
-      <div className="grid md:grid-cols-3 gap-5">
-        {draft.map((p, i) => (
-          <div key={p.idx} className={`bg-[#FFFDF7] border rounded-xl p-5 space-y-3 ${p.featured ? 'border-[#E07A5F]' : 'border-[#E2D9C4]'}`}>
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-widest ad-soft">Package {i + 1}</span>
-              <button onClick={() => set(i, { featured: !p.featured })}
-                title="Mark as featured / most popular"
-                className={`p-1 rounded ${p.featured ? 'text-[#8a6116]' : 'ad-soft hover:ad-mut'}`}>
-                <Star className="w-4 h-4" fill={p.featured ? 'currentColor' : 'none'} />
-              </button>
-            </div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Name</label>
-              <input className={input} value={p.name} onChange={(e) => set(i, { name: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="space-y-1"><label className="text-xs ad-mut">Price</label>
-                <input className={input} value={p.price} onChange={(e) => set(i, { price: e.target.value })} /></div>
-              <div className="space-y-1"><label className="text-xs ad-mut">Note (from, /mo…)</label>
-                <input className={input} value={p.priceNote} onChange={(e) => set(i, { priceNote: e.target.value })} /></div>
-            </div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Billing line</label>
-              <input className={input} value={p.billing} onChange={(e) => set(i, { billing: e.target.value })} /></div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Description</label>
-              <textarea rows={2} className={input} value={p.description} onChange={(e) => set(i, { description: e.target.value })} /></div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Badge (e.g. Best value)</label>
-              <input className={input} value={p.tag} onChange={(e) => set(i, { tag: e.target.value })} /></div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Features (one per line)</label>
-              <textarea rows={5} className={input} value={p.items.join('\n')}
-                onChange={(e) => set(i, { items: e.target.value.split('\n').filter((s: string) => s.trim()) })} /></div>
-            <div className="space-y-1"><label className="text-xs ad-mut">Button label</label>
-              <input className={input} value={p.ctaLabel} onChange={(e) => set(i, { ctaLabel: e.target.value })} /></div>
-            <div className="text-[11px] ad-soft">Last updated {fmtDateTime(p.updatedAt)}</div>
-          </div>
-        ))}
-      </div>
+      {when[page] && <p className="ad-hint" style={{ marginTop: 18 }}>Last saved {fmtDateTime(when[page])}</p>}
+      <SaveBar dirty={changed.length > 0} busy={busy} onSave={save} onDiscard={() => setDraft(saved)} label="Save prices" note={changed.map((k) => labels[k]).join(', ')} />
     </div>
   )
 }

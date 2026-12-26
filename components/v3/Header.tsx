@@ -34,7 +34,7 @@ export const STRIP_PAGES = ['/', '/services', '/services/web-development']
 const renderBold = (s: string) =>
   s.split('**').map((part, i) => (i % 2 === 1 ? <b key={i}>{part}</b> : <span key={i}>{part}</span>))
 
-type CompanyCfg = { name: string; tagline: string; logoIcon: string }
+type CompanyCfg = { name: string; tagline: string; logoIcon: string; email?: string }
 type SocialCfg = { platform: string; label: string; href: string }
 
 /* ------------------------------------------------------------------
@@ -241,7 +241,7 @@ export default function Header() {
             Book a free call
           </Link>
           <span className="v-menu-mail">
-            or email <a href="mailto:hello@marrelay.com">hello@marrelay.com</a>
+            or email <a href={`mailto:${company?.email || 'hello@marrelay.com'}`}>{company?.email || 'hello@marrelay.com'}</a>
           </span>
           {socials && socials.length > 0 && (
             <div className="v-menu-soc">

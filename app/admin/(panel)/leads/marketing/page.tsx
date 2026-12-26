@@ -27,8 +27,7 @@ export default function LeadsMarketingPage() {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 14, marginBottom: 20 }}>
         <div>
-          <div className="ad-kicker">Growth</div>
-          <h1>Lead <span className="it">Marketing</span></h1>
+          <h1>Lead sources</h1>
           <p className="ad-mut" style={{ fontSize: 14, marginTop: 6, maxWidth: 560 }}>
             The same leads with their full acquisition story: channels, sources, campaigns, click IDs, and analytics identifiers.
           </p>
@@ -45,7 +44,7 @@ export default function LeadsMarketingPage() {
       </div>
 
       <LeadFilters value={filters} onChange={setFilters} />
-      {bulkMsg && <div className="ad-alert ok" style={{ marginTop: 12 }}>{bulkMsg} {canEdit && <Link href="/admin/leads/trash" style={{ textDecoration: 'underline' }}>Open Delete Folder</Link>}</div>}
+      {bulkMsg && <div className="ad-alert ok" style={{ marginTop: 12 }}>{bulkMsg} {canEdit && <Link href="/admin/leads/trash" style={{ textDecoration: 'underline' }}>Open Deleted leads</Link>}</div>}
       {canEdit && <BulkDeleteBar visibleIds={leads.map((l) => l.id)} selected={sel.selected} selectAll={sel.selectAll} clear={sel.clear}
         onDone={(m) => { setBulkMsg(m); setTimeout(() => setBulkMsg(''), 8000); load() }} />}
 

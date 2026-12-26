@@ -79,9 +79,9 @@ export default function ActivityPage() {
 
   return (
     <div className="ad-page ad-dash">
-      <PageHeader kicker="Settings · Admins only" title="Sign-in activity"
+      <PageHeader title="Sign-in activity"
         description="Every sign-in, sign-out and failed attempt on this portal. Times are shown in Eastern by default; switch the zone if you are travelling."
-        actions={<Link href="/admin/users" className="ad-btn-ghost sm">Access Management <ArrowRight size={14} /></Link>} />
+        actions={<Link href="/admin/users" className="ad-btn-ghost sm">Team access <ArrowRight size={14} /></Link>} />
 
       <div className="ad-filters">
         <Seg value={days} onChange={setDays} options={[{ v: '7', l: '7 days' }, { v: '30', l: '30 days' }, { v: '90', l: '90 days' }, { v: '365', l: '12 months' }]} />
