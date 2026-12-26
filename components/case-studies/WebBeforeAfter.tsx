@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { rimg } from '@/lib/img'
 import { trackCaseStudyInteraction } from '@/analytics/events'
 
 /**
@@ -35,10 +36,9 @@ export default function WebBeforeAfter() {
           <div className="vx-mock-bar"><i /><i /><i /><span>{after ? 'yourbrand.com' : 'yourbrand.com/home-v2-final'}</span></div>
           {after ? (
             <div className="vx-mock-body focus">
-              <span className="vx-mk-kick" />
-              <span className="vx-mk-h" style={{ width: '82%' }} />
-              <span className="vx-mk-h" style={{ width: '58%' }} />
-              <span className="vx-mk-l" style={{ width: '64%' }} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img {...rimg('/assets/scenes/sea-pastel.jpg', '(max-width: 760px) 100vw, 45vw')} alt="" loading="lazy" decoding="async" />
+              <span className="vx-mk-t">One clear promise, and one thing to do next.</span>
               <span className="vx-mk-cta">Book a call</span>
             </div>
           ) : (
@@ -79,8 +79,7 @@ export default function WebBeforeAfter() {
       </div>
 
       <p className="vx-note">
-        Toggle between a cluttered, slow page and a focused, fast one. The figures are invented for illustration. A
-        real project would start from your actual analytics, and the plan would be yours, not this one.
+        Switch between the two. A real project would start from your own analytics.
       </p>
     </div>
   )

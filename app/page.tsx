@@ -110,7 +110,7 @@ export default async function Home() {
       <StudioReels {...ig} />
 
       {/* JOURNAL */}
-      <JournalTeaser image={slots['home-journal-photo']} />
+      <JournalTeaser slots={slots} />
 
       {/* START HERE (lead form: same component, ids and tracking as before) */}
       <section id="start" className="v-wrap v-sec v-sec-b">

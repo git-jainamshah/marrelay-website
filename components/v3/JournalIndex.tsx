@@ -4,14 +4,15 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import MediaCard from './MediaCard'
+import { rimg } from '@/lib/img'
 
 export type PostCard = {
   slug: string; title: string; card: string; excerpt: string; category: string
-  date: string; mins: number; tags: string[]
+  date: string; mins: number; tags: string[]; photo: string
 }
 
-/** Journal index: category chips + search, filtered in the browser. Same /blogs URL. */
-export default function JournalIndex({ posts, image }: { posts: PostCard[]; image: string }) {
+/** Journal index: category tabs + search, filtered in the browser. Same /blogs URL. */
+export default function JournalIndex({ posts }: { posts: PostCard[] }) {
   const [cat, setCat] = useState('All')
   const [q, setQ] = useState('')
   const cats = useMemo(() => ['All', ...Array.from(new Set(posts.map((p) => p.category)))], [posts])
@@ -27,9 +28,9 @@ export default function JournalIndex({ posts, image }: { posts: PostCard[]; imag
   return (
     <>
       <div className="v-jbar" data-reveal>
-        <div className="chips">
+        <div className="cats">
           {cats.map((c) => (
-            <button key={c} type="button" className={`v-chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)} aria-pressed={cat === c}>
+            <button key={c} type="button" className={cat === c ? 'on' : undefined} onClick={() => setCat(c)} aria-pressed={cat === c}>
               {c}
             </button>
           ))}
@@ -41,29 +42,18 @@ export default function JournalIndex({ posts, image }: { posts: PostCard[]; imag
       </div>
 
       {unfiltered && featured && (
-        <div style={{ paddingTop: 'clamp(40px,5vw,64px)' }}>
-          <MediaCard href={`/blogs/${featured.slug}`} className="v-jfeat" data-reveal>
-            <div className="m" data-reveal="wipe">
-              <img src={image} alt="" />
-              <span className="v-label badge">Most read</span>
-            </div>
-            <div className="bd">
-              <div>
-                <div className="v-label mt"><span className="c">{featured.category}</span><span>{featured.date}</span><span>{featured.mins} min read</span></div>
-                <span className="tt">{featured.title}</span>
-                <span className="ex">{featured.excerpt}</span>
-              </div>
-              <span className="go"><i aria-hidden="true">→</i>Read the guide</span>
-            </div>
-          </MediaCard>
-        </div>
+        <MediaCard href={`/blogs/${featured.slug}`} className="v-jtop" data-reveal>
+          <div className="m">{featured.photo && <img {...rimg(featured.photo, '(max-width: 760px) 100vw, 60vw')} alt="" fetchPriority="high" decoding="async" />}</div>
+          <div className="bd">
+            <span className="tt">{featured.title}</span>
+            <span className="ex">{featured.excerpt}</span>
+            <span className="dd">{featured.category} · {featured.mins} min read</span>
+          </div>
+        </MediaCard>
       )}
 
-      <div style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-          <span className="v-label">{unfiltered ? 'All articles' : cat === 'All' ? 'Results' : cat}</span>
-          <span className="v-num">{(unfiltered ? posts.length : filtered.length)} articles</span>
-        </div>
+      <div className="v-jlist">
+        <span className="sr" role="status">{filtered.length} articles</span>
         {filtered.length === 0 && (
           <p style={{ marginTop: 24, fontSize: 17, color: 'var(--v-mut)' }}>
             Nothing matches that yet. Try another word, or{' '}
@@ -72,17 +62,21 @@ export default function JournalIndex({ posts, image }: { posts: PostCard[]; imag
             </button>.
           </p>
         )}
-        <div className="v-pgrid">
-          {grid.map((p) => (
-            <Link key={p.slug} href={`/blogs/${p.slug}`} className="v-pcard">
-              <div className="v-label mt"><span>{p.category}</span><span>{p.mins} min</span></div>
-              <span className="tt">{p.card}</span>
-              <span className="ex">{p.excerpt}</span>
-              <span className="v-num dt">{p.date}</span>
-            </Link>
-          ))}
+        <div className="v-jgrid">
+          {grid.map((p) => <PostTile key={p.slug} p={p} />)}
         </div>
       </div>
     </>
+  )
+}
+
+/** One article: photograph, title, one quiet line. */
+export function PostTile({ p }: { p: Pick<PostCard, 'slug' | 'card' | 'category' | 'mins' | 'photo'> }) {
+  return (
+    <Link href={`/blogs/${p.slug}`} className="v-ptile">
+      <span className="m">{p.photo && <img {...rimg(p.photo, '(max-width: 760px) 40vw, 33vw')} alt="" loading="lazy" decoding="async" />}</span>
+      <span className="tt">{p.card}</span>
+      <span className="dd">{p.category} · {p.mins} min read</span>
+    </Link>
   )
 }

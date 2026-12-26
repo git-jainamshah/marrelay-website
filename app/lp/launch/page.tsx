@@ -2,6 +2,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
+import { rimg } from '@/lib/img'
 import { getSlots } from '@/lib/media-slots-server'
 import { getPackageOverrides } from '@/lib/pricing'
 import { SERVICES_V3 } from '@/lib/v3-content'
@@ -32,9 +33,9 @@ const PROOF = [
 ]
 
 const STEPS = [
-  { n: '01', t: 'Send the form', d: 'The short version of what you need. It takes about a minute.' },
-  { n: '02', t: 'A free 30-minute call', d: 'We reply within one business day with a few times that suit you.' },
-  { n: '03', t: 'A fixed quote, 30% off', d: 'One page: scope, timeline and price. Then you decide, with no pressure either way.' },
+  { t: 'Send the form', d: 'It takes about a minute.' },
+  { t: 'A free 30-minute call', d: 'We reply within one business day.' },
+  { t: 'A fixed quote, 30% off', d: 'Scope, timeline and price on one page. Then you decide.' },
 ]
 
 const FAQS = [
@@ -71,51 +72,32 @@ export default async function LaunchPage() {
   return (
     <>
       {/* HERO - the offer and the form share the first screen */}
-      <section className="lp-hero" id="top">
-        <img src={slots['lp-launch-hero']} alt="City skyline at night" />
-        <div className="scrim" />
-        <div className="v-wrap lp-hero-inner">
-          <div className="lp-pitch">
-            <div className="meta" data-reveal>
-              <span>Digital studio</span>
-              <span>Toronto · Canada &amp; US</span>
-            </div>
-            <h1>
-              <span data-reveal="line" data-delay="1"><span>Get <em className="lp-pc">{OFFER.percent}%</em> off</span></span>
-              <span data-reveal="line" data-delay="2"><span>your first project.</span></span>
-            </h1>
-            <p className="lp-sub" data-reveal data-delay="3">
-              Websites, analytics, ads, social and CAD drawings. Tell us what you need and we will reply within one
-              business day to put a free call in the diary. Your quote comes back as one fixed price with the{' '}
-              {OFFER.percent}% already taken off.
-            </p>
-            <ul className="lp-proof" data-reveal data-delay="4">
-              {PROOF.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            <p className="lp-why" data-reveal data-delay="5">
-              <b>Why {OFFER.percent}%?</b> The first project is how you decide whether to call us again. We would
-              rather earn the second one on the work than win the first one on a pitch.
-            </p>
+      <section className="v-ct v-lp" id="top">
+        <div className="sky">
+          <img {...rimg(slots['lp-launch-photo'])} alt="" fetchPriority="high" decoding="async" />
+        </div>
+        <div className="v-wrap grid">
+          <div className="top">
+            <h1 data-reveal>Get {OFFER.percent}% off your first project.</h1>
+            <p data-reveal data-delay="1">One fixed price, agreed before we start.</p>
           </div>
-
-          <div className="lp-form" data-reveal data-delay="2">
-            <div className="v-start lp-form-card">
-              <div className="r">
-                <Suspense fallback={null}>
-                  <LeadForm
-                    idPrefix="lp"
-                    formId="launch-offer-form"
-                    formType={OFFER.formType}
-                    location="lp-launch"
-                    heading={<>Claim your <span className="it">{OFFER.percent}%</span></>}
-                    blurb="About a minute to fill in. We reply within one business day to set up a free call, and nothing is owed until you accept a quote."
-                    submitLabel={`Claim my ${OFFER.percent}%`}
-                    contextNote={`[${OFFER.percent}% offer] Submitted from the launch offer page.`}
-                  />
-                </Suspense>
-              </div>
-            </div>
+          <div className="fm" data-reveal data-delay="1">
+            <Suspense fallback={null}>
+              <LeadForm
+                idPrefix="lp"
+                formId="launch-offer-form"
+                formType={OFFER.formType}
+                location="lp-launch"
+                heading={<>Claim your {OFFER.percent}%</>}
+                blurb="Takes a minute. Nothing is owed until you accept a quote."
+                submitLabel={`Claim my ${OFFER.percent}%`}
+                contextNote={`[${OFFER.percent}% offer] Submitted from the launch offer page.`}
+              />
+            </Suspense>
           </div>
+          <ul className="after" data-reveal>
+            {PROOF.map((t) => <li key={t}>{t}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -124,8 +106,7 @@ export default async function LaunchPage() {
         <div className="lp-lead" data-reveal>
           <h2 className="v-h2">What the {OFFER.percent}% actually saves you.</h2>
           <p className="v-body">
-            These are our starting packages, straight off the pricing pages, with the discount applied. Bigger
-            projects get quoted on the call, and the same {OFFER.percent}% comes off those too.
+            Our starting packages with the discount applied. Bigger projects get the same {OFFER.percent}% off.
           </p>
         </div>
 
@@ -148,24 +129,17 @@ export default async function LaunchPage() {
         </p>
       </section>
 
-      {/* HOW IT WORKS - three beats, one row */}
+      {/* HOW IT WORKS */}
       <section className="v-wrap v-sec lp-sec">
         <div className="lp-lead" data-reveal>
           <h2 className="v-h2">From form to fixed quote.</h2>
         </div>
-        <div className="lp-steps" data-reveal>
+        <ol className="v-four tint three" data-reveal>
           {STEPS.map((st) => (
-            <div key={st.n} className="lp-step">
-              <span className="n">{st.n}</span>
-              <span className="t">{st.t}</span>
-              <span className="d">{st.d}</span>
-            </div>
+            <li key={st.t}><span className="t">{st.t}</span><span className="d">{st.d}</span></li>
           ))}
-        </div>
-        <p className="lp-closing" data-reveal>
-          <Link href="#top">The form is back at the top</Link> whenever you are ready. Nothing is owed until you
-          accept a quote.
-        </p>
+        </ol>
+        <p className="v-aside" data-reveal><Link href="#top">Back to the form</Link></p>
       </section>
 
       {/* FAQ */}

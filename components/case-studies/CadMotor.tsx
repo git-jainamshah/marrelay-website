@@ -226,8 +226,7 @@ export default function CadMotor() {
       </div>
 
       <p className="vx-note">
-        Drag <b>Explode</b> to pull the assembly apart, <b>Tilt</b> to change the view, and toggle spin, labels, or
-        dimensions. A sample motor with invented figures: a real drawing would come from your actual geometry and tolerances.
+        Drag <b>Explode</b> to pull it apart. A real drawing would come from your own geometry and tolerances.
       </p>
     </div>
   )

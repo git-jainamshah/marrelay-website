@@ -67,15 +67,14 @@ export default function DataDashboard() {
               <rect x={x - 6} y={top0 - 18} width={bw + 12} height={base - top0 + 18} fill="transparent" />
               <rect className={`bar${on ? ' on' : ''}${dim ? ' dim' : ''}`} x={x} y={y} width={bw} height={bh} />
               <text className="val" x={x + bw / 2} y={y - 8} textAnchor="middle">{v.toLocaleString()}</text>
-              <text className="cat" x={x + bw / 2} y={H - 10} textAnchor="middle">{c.k.toUpperCase()}</text>
+              <text className="cat" x={x + bw / 2} y={H - 10} textAnchor="middle">{c.k}</text>
             </g>
           )
         })}
       </svg>
 
       <p className="vx-note">
-        Switch the metric, tap a bar to focus a channel. Sample numbers only: the point is that once tracking is clean,
-        you can finally see which channels earn and which just spend.
+        Tap a bar to focus a channel. With clean tracking you can see which ones earn and which just spend.
       </p>
     </div>
   )

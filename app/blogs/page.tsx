@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { postPhotoKey } from '@/lib/media-slots'
 import { POSTS, sortByPopularity, formatPostDate } from '@/lib/blog'
-import { getSlot } from '@/lib/media-slots-server'
+import { getSlots } from '@/lib/media-slots-server'
 import JournalIndex, { PostCard } from '@/components/v3/JournalIndex'
 import { getViewCounts } from '@/lib/blog/views-server'
 import { plainText } from '@/lib/blog/richtext'
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogsPage() {
-  const [views, image] = await Promise.all([getViewCounts(), getSlot('home-journal-photo')])
+  const [views, slots] = await Promise.all([getViewCounts(), getSlots()])
   // Most-read first (real view counts), exactly as before; the top post is featured.
   const posts: PostCard[] = sortByPopularity(POSTS, views).map((p) => ({
     slug: p.slug,
@@ -34,27 +35,18 @@ export default async function BlogsPage() {
     date: formatPostDate(p.date),
     mins: p.readMinutes,
     tags: p.tags,
+    photo: slots[postPhotoKey(p.slug)] ?? '',
   }))
 
   return (
     <section className="v-wrap v-top v-sec-b">
-      <div className="v-crumb">
-        <Link href="/">Home</Link><span>/</span><span className="here">Journal</span>
+      <div className="v-pr-head">
+        <h1 data-reveal>Journal</h1>
+        <p data-reveal data-delay="1">Straight answers on websites, tracking, ads and drawings.</p>
       </div>
-      <div className="v-phead">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <span className="v-kick">The Marrelay journal</span>
-          <h1 className="v-big" data-reveal data-delay="1">Journal</h1>
-        </div>
-        <p data-reveal data-delay="2" style={{ maxWidth: '24em' }}>
-          Practical guides on websites, analytics, ads and engineering files. Written by the people who do the work,
-          with primary sources linked.
-        </p>
-      </div>
-      <JournalIndex posts={posts} image={image} />
-      <p className="v-body" style={{ marginTop: 48 }}>
-        More guides are on the way. Got a question you want answered properly?{' '}
-        <Link href="/contact" className="v-link" style={{ fontSize: 'inherit' }}>Ask us</Link> and we may write it up.
+      <JournalIndex posts={posts} />
+      <p className="v-aside">
+        Got a question you want answered properly? <Link href="/contact">Ask us</Link> and we may write it up.
       </p>
     </section>
   )

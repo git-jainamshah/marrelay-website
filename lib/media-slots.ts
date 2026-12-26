@@ -27,9 +27,8 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'home-hero-photo', page: 'Home page', pageUrl: '/', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/stairs-sunset.jpg' },
   { key: 'home-intro-photo', page: 'Home page', pageUrl: '/', section: 'Statement photo', kind: 'photo', defaultPath: '/assets/scenes/pink-wall-curve.jpg' },
   { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background photo', kind: 'photo', defaultPath: '/assets/scenes/white-forms-blue.jpg' },
-  { key: 'home-journal-photo', page: 'Home page', pageUrl: '/', section: 'Journal - featured article photo', kind: 'photo', defaultPath: '/assets/scenes/white-alley.jpg' },
   // ---- Campaign landing pages ----
-  { key: 'lp-launch-hero', page: 'Landing: 30% offer', pageUrl: '/lp/launch', section: 'Hero background photo', kind: 'photo', defaultPath: '/assets/lp/photo-3.jpg' },
+  { key: 'lp-launch-photo', page: 'Landing: 30% offer', pageUrl: '/lp/launch', section: 'Hero background photo', kind: 'photo', defaultPath: '/assets/scenes/white-house-hill.jpg' },
   // ---- Service pages (hero background; also used by the home services showcase) ----
   { key: 'service-web-hero', page: 'Service: Web Development', pageUrl: '/services/web-development', section: 'Studio loop video (plays behind the Launch Sprint band)', kind: 'video', defaultPath: '/assets/web-dev-bg.mp4' },
   { key: 'service-data-hero', page: 'Service: Data & Analytics', pageUrl: '/services/data-analytics', section: 'Studio loop video (plays behind the Launch Sprint band)', kind: 'video', defaultPath: '/assets/analytics-bg.mp4' },
@@ -60,11 +59,16 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'pricing-photo', page: 'Pricing page', pageUrl: '/pricing', section: 'Any project - photo', kind: 'photo', defaultPath: '/assets/scenes/white-wall-sky.jpg' },
   // ---- Services overview ----
   { key: 'services-banner', page: 'Services overview page', pageUrl: '/services', section: 'Top banner', kind: 'photo', defaultPath: '/assets/business-services-banner-bg.jpg' },
-  // ---- Blog ----
-  { key: 'blogs-banner', page: 'Blog page', pageUrl: '/blogs', section: 'Top banner', kind: 'photo', defaultPath: '/assets/blogs-banner-bg.jpg' },
-  { key: 'blog-card-1', page: 'Blog page', pageUrl: '/blogs', section: 'Blog card 1 image', kind: 'photo', defaultPath: '/assets/blog-1.jpg' },
-  { key: 'blog-card-2', page: 'Blog page', pageUrl: '/blogs', section: 'Blog card 2 image', kind: 'photo', defaultPath: '/assets/blog-2.jpg' },
-  { key: 'blog-card-3', page: 'Blog page', pageUrl: '/blogs', section: 'Blog card 3 image', kind: 'photo', defaultPath: '/assets/blog-3.jpg' },
+  // ---- Journal: one photo per article, key is post-<slug> ----
+  { key: 'post-cheapest-way-to-start-a-business-online', page: 'Journal', pageUrl: '/blogs/cheapest-way-to-start-a-business-online', section: 'Cheapest way to start online - photo', kind: 'photo', defaultPath: '/assets/scenes/white-alley.jpg' },
+  { key: 'post-how-much-does-a-small-business-website-cost', page: 'Journal', pageUrl: '/blogs/how-much-does-a-small-business-website-cost', section: 'Website cost - photo', kind: 'photo', defaultPath: '/assets/scenes/blue-door.jpg' },
+  { key: 'post-website-redesign-without-losing-seo', page: 'Journal', pageUrl: '/blogs/website-redesign-without-losing-seo', section: 'Redesign without losing rankings - photo', kind: 'photo', defaultPath: '/assets/scenes/house-heath.jpg' },
+  { key: 'post-wordpress-vs-webflow-vs-custom-built', page: 'Journal', pageUrl: '/blogs/wordpress-vs-webflow-vs-custom-built', section: 'WordPress vs Webflow vs custom - photo', kind: 'photo', defaultPath: '/assets/scenes/door-arched.jpg' },
+  { key: 'post-google-consent-mode-v2-in-3-steps', page: 'Journal', pageUrl: '/blogs/google-consent-mode-v2-in-3-steps', section: 'Google Consent Mode - photo', kind: 'photo', defaultPath: '/assets/scenes/lone-tree-snow.jpg' },
+  { key: 'post-core-web-vitals-for-non-developers', page: 'Journal', pageUrl: '/blogs/core-web-vitals-for-non-developers', section: 'Core Web Vitals - photo', kind: 'photo', defaultPath: '/assets/scenes/sail-dusk.jpg' },
+  { key: 'post-dwg-vs-step-vs-stl-cad-file-formats-explained', page: 'Journal', pageUrl: '/blogs/dwg-vs-step-vs-stl-cad-file-formats-explained', section: 'CAD file formats - photo', kind: 'photo', defaultPath: '/assets/scenes/stairs-wood.jpg' },
+  { key: 'post-chatgpt-ads-conversion-tracking-setup', page: 'Journal', pageUrl: '/blogs/chatgpt-ads-conversion-tracking-setup', section: 'ChatGPT ads tracking - photo', kind: 'photo', defaultPath: '/assets/scenes/path-green.jpg' },
+  { key: 'post-new-ways-to-advertise-ai-assistants', page: 'Journal', pageUrl: '/blogs/new-ways-to-advertise-ai-assistants', section: 'New ways to advertise - photo', kind: 'photo', defaultPath: '/assets/scenes/boat-teal.jpg' },
   // ---- Case studies ----
   { key: 'case-studies-banner', page: 'Case Studies page', pageUrl: '/case-studies', section: 'Top banner image', kind: 'photo', defaultPath: '/assets/sample-project-bg.jpg' },
   // ---- Project pages ----
@@ -72,3 +76,6 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'project-analytics-video', page: 'Project: Analytics & Tagging', pageUrl: '/projects/analytics-tagging', section: 'Top banner video', kind: 'video', defaultPath: '/assets/analytics-bg.mp4' },
   { key: 'project-eng-video', page: 'Project: Engineering Drawings', pageUrl: '/projects/engineering-drawings', section: 'Top banner video', kind: 'video', defaultPath: '/assets/engineering-drawings-bg.mp4' },
 ]
+
+/** Media slot holding an article's photo. Empty string if the article has none yet. */
+export const postPhotoKey = (slug: string) => `post-${slug}`

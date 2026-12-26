@@ -16,24 +16,15 @@ export interface CaseStudyData {
   accentClass: string
   contactQuery: string
   category: string
-  crumb: string
   h1: ReactNode
+  /** One line under the headline: the situation. */
+  short: string
   summary: string
-  heroStats: { v: ReactNode; k: string }[]
-  challengeKicker: string
   challenge: string[]
-  approachIntro: string
   approach: { title: string; text: string; time: string }[]
-  buildIntro: string
-  build: { title: string; text: string; tags: string[] }[]
-  outcomeTagline: string
-  outcomeH3: ReactNode
+  build: { title: string; text: string; tags?: string[] }[]
   outcomeText: string
   outcomeMetrics: { v: ReactNode; sup?: string; k: string }[]
-  quote: string
-  quoteAttribution: string
-  ctaH2: ReactNode
-  ctaText: string
   /** page-specific interactive demo */
   interactive?: ReactNode
   interactiveTitle?: ReactNode
@@ -68,159 +59,116 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
   }
 
   const idx = Math.max(0, CASES_V3.findIndex((c) => c.url === `/projects/${data.slug}`))
-  const svcTools = SERVICES_V3.find((x) => x.param === data.contactQuery)?.tools ?? []
+  const svc = SERVICES_V3.find((x) => x.param === data.contactQuery)
   const heroPoster = poster || slotDefault(CASES_V3[idx].poster)
-  const nav = [
-    { k: 'Previous', arrow: '←', c: CASES_V3[(idx + CASES_V3.length - 1) % CASES_V3.length] },
-    { k: 'Next', arrow: '→', c: CASES_V3[(idx + 1) % CASES_V3.length] },
-  ]
+  const others = CASES_V3.filter((_, i) => i !== idx)
 
   return (
-    <>
+    <div style={{ ['--tint' as string]: svc?.tint }}>
       <AccentSetter accentClass={data.accentClass} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       {/* HERO */}
-      <section className="v-phero tall svc-hero">
+      <section className="v-phero svc-hero slim v-cs-hero">
         {heroPoster && <img {...rimg(heroPoster)} alt="" fetchPriority="high" decoding="async" />}
         <div className="scrim"></div>
-        <div className="v-wrap inner" style={{ gap: 28 }}>
-          <span className="v-label" data-reveal>Case study · {data.category} · Worked example</span>
-          <h1 data-reveal data-delay="1" style={{ maxWidth: '11em' }}>{data.h1}</h1>
-          <div className="v-meta-grid" data-reveal data-delay="2">
-            {data.heroStats.map((s, i) => (
-              <div key={i}><span className="v-label">{s.k}</span><span>{s.v}</span></div>
-            ))}
-            <div><span className="v-label">Format</span><span>Worked example</span></div>
+        <div className="v-wrap inner">
+          <h1 data-reveal data-delay="1">{data.h1}</h1>
+          <div className="foot" data-reveal data-delay="2">
+            <p>{data.short}</p>
+            <div className="ctas">
+              <Link href={contactHref} className="btn btn-light">Start a project like this <span aria-hidden="true">→</span></Link>
+              <Link href={svc?.url ?? '/services'} className="v-link">See the service</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* LEDE */}
-      <section className="v-wrap v-sec">
-        <p data-reveal style={{ fontSize: 'clamp(26px,3.2vw,48px)', lineHeight: 1.15, letterSpacing: '-.04em', maxWidth: '22em' }}>
-          {data.summary}
-        </p>
-        <p className="v-note" style={{ marginTop: 24 }} data-reveal>An imagined scenario · not a past project or a promise of results</p>
-      </section>
-
-      {/* THE SCENARIO */}
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal><span className="v-label">{data.challengeKicker}</span></div>
-          <div className="r" data-reveal style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            {data.challenge.map((p, i) => (
-              <p key={i} style={{ fontSize: 18, lineHeight: 1.65, color: 'var(--v-ink-2)' }}>{p}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* INTERACTIVE SKETCH (existing widget) */}
+      {/* TRY IT: the working sketch comes first, the reading after */}
       {data.interactive && (
         <section className="v-wrap v-sec">
           <div className="v-head" data-reveal>
-            <div>
-              <span className="v-kick">Interactive sketch</span>
-              <h2 className="v-h2-sm">{data.interactiveTitle ?? 'A quick interactive sketch'}</h2>
-            </div>
-            <p className="v-body">
-              Have a play. It&apos;s a rough, made-up illustration of the kind of thing we&apos;d explore with you, not a
-              real deliverable or a fixed method.
-            </p>
+            <h2 className="v-h2">{data.interactiveTitle ?? 'Try it.'}</h2>
+            <p className="v-body">An imagined project. The figures are made up.</p>
           </div>
           <div className="v-sketch" data-reveal>{data.interactive}</div>
         </section>
       )}
 
-      {/* THE APPROACH */}
+      {/* THE PROBLEM */}
       <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l sticky" data-reveal>
-            <span className="v-kick">The approach</span>
-            <p className="v-body">{data.approachIntro}</p>
-          </div>
-          <div className="r v-steps sm">
-            {data.approach.map((st, i) => (
-              <div key={i} className="v-step" data-reveal>
-                <span className="n">0{i + 1}</span>
-                <div className="b">
-                  <span className="t">{st.title}</span>
-                  <span className="d">{st.text}</span>
-                  <span className="w">{st.time}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT WE'D BUILD */}
-      <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal>
-            <span className="v-kick">What we&apos;d build</span>
-            <p className="v-body">{data.buildIntro}</p>
-          </div>
-          <div className="r">
-            <div className="v-rows compact">
-              {data.build.map((d) => (
-                <div key={d.title} className="v-row" data-reveal>
-                  <span className="k">{d.title}</span>
-                  <span className="v">{d.text}</span>
-                </div>
-              ))}
+        <div className="v-ab-story" data-reveal>
+          <p className="big">{data.summary}</p>
+          <details className="v-qa">
+            <summary>Read the full scenario</summary>
+            <div>
+              {data.challenge.map((t, i) => <p key={i}>{t}</p>)}
+              <p>{data.outcomeText}</p>
             </div>
-            <ToolsRow tools={svcTools} label="Tools used in this example" />
-          </div>
+          </details>
         </div>
       </section>
 
-      {/* OUTCOME */}
+      {/* THE PLAN */}
       <section className="v-wrap v-sec">
         <div className="v-head" data-reveal>
-          <div>
-            <span className="v-label">{data.outcomeTagline}</span>
-            <h2 className="v-h2-sm">{data.outcomeH3}</h2>
-          </div>
-          <p className="v-body" style={{ maxWidth: '30em' }}>{data.outcomeText}</p>
+          <h2 className="v-h2">How we would do it.</h2>
         </div>
-        <div className="v-outcomes">
-          {data.outcomeMetrics.map((o, i) => (
-            <div key={i} data-reveal data-delay={String(i + 1)}>
-              <b>{o.v}{o.sup}</b>
-              <span>{o.k}</span>
-            </div>
+        <ol className="v-four brief" data-reveal>
+          {data.approach.map((st) => (
+            <li key={st.title}>
+              <span className="t">{st.title}</span>
+              <span className="d">{st.text}</span>
+              <span className="w">{st.time.replace('-', ' to ')}</span>
+            </li>
           ))}
+        </ol>
+      </section>
+
+      {/* THE AIM */}
+      <section className="v-wrap v-sec">
+        <div className="v-head" data-reveal>
+          <h2 className="v-h2">What we would aim for.</h2>
+          <p className="v-body">A goal, not a promise or a past result.</p>
         </div>
-        <p className="v-note" style={{ marginTop: 24 }}>Made-up example figures · the kind of outcome we&apos;d aim for, not a promise or a real result</p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 40 }} data-reveal>
-          <Link href={contactHref} className="btn btn-dark">Start a project like this <span aria-hidden="true">→</span></Link>
-          <Link href="/pricing" className="btn btn-ghost">See pricing</Link>
+        <div className="v-facts" data-reveal>
+          {data.outcomeMetrics.map((o) => <div key={o.k}><b>{o.v}{o.sup}</b><span>{o.k}</span></div>)}
         </div>
       </section>
 
-      {/* MORE CASE STUDIES */}
-      <section className="v-wrap v-sec v-sec-b">
-        <div className="v-head" style={{ alignItems: 'baseline', marginBottom: 28 }} data-reveal>
-          <span className="v-kick">More case studies</span>
-          <Link href="/case-studies" className="v-link">All case studies →</Link>
+      {/* WHAT YOU GET */}
+      <section className="v-wrap v-sec">
+        <div className="v-ab-faq">
+          <h2 className="v-h2" data-reveal>What you would get.</h2>
+          <div data-reveal>
+            {data.build.map((d) => (
+              <details key={d.title} className="v-qa">
+                <summary>{d.title}</summary>
+                <div><p>{d.text}</p></div>
+              </details>
+            ))}
+            <ToolsRow tools={svc?.tools ?? []} label="Tools" />
+          </div>
         </div>
-        <div className="v-work-grid v-cs-nav">
-          {nav.map(({ k, arrow, c }) => (
-            <MediaCard key={k} href={c.url} data-reveal="wipe">
-              <div className="m">
-                <SlotMedia src={slotDefault(c.poster)} />
-                <div className="ov">
-                  <div className="hd"><span className="v-label">{k}</span><span className="v-label">{c.cat}</span></div>
-                  <div className="ft"><span>{c.title}</span><span className="ac">{arrow}</span></div>
-                </div>
-              </div>
+      </section>
+
+      {/* THE OTHER TWO */}
+      <section className="v-wrap v-sec v-sec-b">
+        <div className="v-head" data-reveal>
+          <h2 className="v-h2">Two more examples.</h2>
+          <Link href="/case-studies" className="v-link">See all →</Link>
+        </div>
+        <div className="v-cs two">
+          {others.map((c) => (
+            <MediaCard key={c.key} href={c.url} data-reveal>
+              <div className="m"><SlotMedia src={slotDefault(c.poster)} /></div>
+              <span className="tt">{c.title}</span>
+              <span className="dd">{c.cat}</span>
             </MediaCard>
           ))}
         </div>
       </section>
-    </>
+    </div>
   )
 }

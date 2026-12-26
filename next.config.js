@@ -38,6 +38,8 @@ const nextConfig = {
     return [
       // Landing pages live under /lp/* so they are easy to identify.
       { source: '/launch', destination: '/lp/launch', permanent: true },
+      // The "coming soon" page never got its content.
+      { source: '/abstracts', destination: '/case-studies', permanent: false },
       { source: '/landing-page/launch', destination: '/lp/launch', permanent: true },
     ]
   },

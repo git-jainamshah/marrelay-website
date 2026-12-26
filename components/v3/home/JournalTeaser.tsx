@@ -1,12 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import { POSTS, sortByPopularity } from '@/lib/blog'
+import { postPhotoKey } from '@/lib/media-slots'
+import type { SlotValues } from '@/lib/media-slots-server'
 import { getViewCounts } from '@/lib/blog/views-server'
 import MediaCard from '../MediaCard'
 import { rimg } from '@/lib/img'
 
 /** Home journal section: the four most-read guides, the first one with a photo. */
-export default async function JournalTeaser({ image }: { image: string }) {
+export default async function JournalTeaser({ slots }: { slots: SlotValues }) {
   const [feat, ...rest] = sortByPopularity(POSTS, await getViewCounts())
   if (!feat) return null
 
@@ -18,7 +20,7 @@ export default async function JournalTeaser({ image }: { image: string }) {
       </div>
       <div className="v-jr">
         <MediaCard href={`/blogs/${feat.slug}`} data-reveal>
-          <div className="m"><img {...rimg(image, '(max-width: 760px) 100vw, 50vw')} alt="" loading="lazy" decoding="async" /></div>
+          <div className="m"><img {...rimg(slots[postPhotoKey(feat.slug)], '(max-width: 760px) 100vw, 50vw')} alt="" loading="lazy" decoding="async" /></div>
           <span className="tt">{feat.title}</span>
           <span className="dd">{feat.category} · {feat.readMinutes} min read</span>
         </MediaCard>

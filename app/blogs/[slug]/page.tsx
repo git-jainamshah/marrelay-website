@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { postPhotoKey } from '@/lib/media-slots'
+import { rimg } from '@/lib/img'
+import { PostTile } from '@/components/v3/JournalIndex'
 import { notFound } from 'next/navigation'
-import { POSTS, getPost, postSlugs, tocOf, relatedPosts, formatPostDate } from '@/lib/blog'
+import { getPost, postSlugs, tocOf, relatedPosts, formatPostDate } from '@/lib/blog'
 import { blockText } from '@/lib/blog/types'
 import { getViewCounts } from '@/lib/blog/views-server'
 import { BlockView } from '@/components/blog/Blocks'
 import ArticleClient, { ArticleCta, ShareButtons, ArticleToc } from '@/components/blog/ArticleClient'
-import { getSlot } from '@/lib/media-slots-server'
-import { sortByPopularity } from '@/lib/blog'
+import { getSlots } from '@/lib/media-slots-server'
 import { MoneyProvider, CurrencySwitcher } from '@/components/blog/Money'
 import { getRates } from '@/lib/money/rates'
 import { MONEY_RE, plainText } from '@/lib/blog/richtext'
@@ -62,11 +64,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   // calls and skip matches. Search the serialised blocks once instead.
   const hasPrices = MONEY_RE.test(JSON.stringify(post.blocks))
   MONEY_RE.lastIndex = 0
-  const related = relatedPosts(post.slug, 2, views)
+  const related = relatedPosts(post.slug, 3, views)
   const toc = tocOf(post)
-  // The most-read article carries the journal banner photo, as in the v3 design.
-  const isTop = sortByPopularity(POSTS, views)[0]?.slug === post.slug
-  const banner = isTop ? await getSlot('home-journal-photo') : ''
+  const slots = await getSlots()
+  const banner = slots[postPhotoKey(post.slug)]
 
   const ld = {
     '@context': 'https://schema.org',
@@ -133,15 +134,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
       <article>
         <header className="v-wrap v-top-sm">
-          <div className="v-crumb">
-            <Link href="/">Home</Link><span>/</span><Link href="/blogs">Journal</Link><span>/</span>
-            <span className="here">{post.category}</span>
-          </div>
           <div className="v-art-head">
-            <div className="v-label mt" data-reveal>
-              <span className="pill">{post.category}</span>
-              <span>{formatPostDate(post.date)}</span><span>·</span><span>{post.readMinutes} min read</span>
-            </div>
+            <p className="mt" data-reveal>
+              <Link href="/blogs">Journal</Link> · {post.category} · {post.readMinutes} min read
+            </p>
             <h1 data-reveal data-delay="1">{post.title}</h1>
             <p className="ex" data-reveal data-delay="2">{plainText(post.excerpt)}</p>
           </div>
@@ -149,16 +145,16 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <div className="who">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className="av"><img src="/assets/marrelay-mark.png" alt="" /></span>
-              <span><b>{post.author.name}</b><small>{post.author.role}</small></span>
+              <span><b>{post.author.name}</b><small>{formatPostDate(post.updated ?? post.date)}</small></span>
             </div>
             <ShareButtons slug={post.slug} title={post.title} />
           </div>
         </header>
 
-        {isTop && banner && (
+        {banner && (
           <div className="v-wrap" style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="v-art-banner" data-reveal><img src={banner} alt="" /></div>
+            <div className="v-art-banner" data-reveal><img {...rimg(banner)} alt="" fetchPriority="high" decoding="async" /></div>
           </div>
         )}
 
@@ -183,11 +179,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             </div>
 
             <section className="v-dark v-art-cta">
-              <span className="v-kick">Work with us</span>
               <h3>Want this handled for you?</h3>
               <p>
-                We are a small digital studio in Toronto. If you would rather not do this yourself, we set it up properly,
-                at a fixed price, and hand you everything.
+                We set it up properly, at a fixed price, and hand you everything.
               </p>
               <ArticleCta slug={post.slug} title={post.title} />
             </section>
@@ -197,17 +191,13 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
       {related.length > 0 && (
         <section className="v-wrap v-sec v-sec-b">
-          <div className="v-head" style={{ alignItems: 'baseline', marginBottom: 8 }} data-reveal>
-            <span className="v-kick">Keep reading</span>
+          <div className="v-head" data-reveal>
+            <h2 className="v-h2">Keep reading.</h2>
             <Link href="/blogs" className="v-link">All articles →</Link>
           </div>
-          <div className="v-pgrid">
+          <div className="v-jgrid">
             {related.map((r) => (
-              <Link key={r.slug} href={`/blogs/${r.slug}`} className="v-pcard rel" data-reveal>
-                <div className="v-label mt"><span>{r.category}</span><span>{r.readMinutes} min</span></div>
-                <span className="tt">{r.cardTitle ?? r.title}</span>
-                <span className="ex">{plainText(r.excerpt)}</span>
-              </Link>
+              <PostTile key={r.slug} p={{ slug: r.slug, card: r.cardTitle ?? r.title, category: r.category, mins: r.readMinutes, photo: slots[postPhotoKey(r.slug)] ?? '' }} />
             ))}
           </div>
         </section>

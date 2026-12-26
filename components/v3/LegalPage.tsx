@@ -4,7 +4,7 @@ import { formatLegalDate, sanitizeHtml } from '@/lib/admin/legal-defaults'
 type Doc = { html: string; updatedAt: string }
 
 /**
- * Splits the admin-authored legal HTML at each <h2> into numbered sections.
+ * Splits the admin-authored legal HTML at each <h2> into sections.
  * The HTML itself is unchanged and still sanitised exactly as before: this
  * only decides where each section starts, for the v3 layout and contents list.
  */
@@ -17,7 +17,7 @@ function splitSections(html: string) {
     const m = p.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/i)
     const heading = m ? m[1].replace(/<[^>]+>/g, '').trim() : `Section ${i + 1}`
     const body = m ? p.slice(m[0].length) : p
-    return { id: `lg-${i}`, n: String(i + 1).padStart(2, '0'), heading, body }
+    return { id: `lg-${i}`, heading, body }
   })
   return { intro, sections }
 }
@@ -49,7 +49,7 @@ export default function LegalPage({
             <span className="v-label">Contents</span>
             <nav>
               {sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`}><span>{s.n}</span>{s.heading}</a>
+                <a key={s.id} href={`#${s.id}`}>{s.heading}</a>
               ))}
             </nav>
           </aside>
@@ -59,7 +59,6 @@ export default function LegalPage({
           {introHtml && <div className="v-lsec"><div className="c legal-copy" dangerouslySetInnerHTML={{ __html: introHtml }} /></div>}
           {sections.map((s) => (
             <div key={s.id} id={s.id} className="v-lsec">
-              <span className="n">{s.n}</span>
               <div className="c">
                 <h2>{s.heading}</h2>
                 <div className="legal-copy" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} dangerouslySetInnerHTML={{ __html: s.body }} />
