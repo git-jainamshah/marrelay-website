@@ -48,7 +48,10 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'case-data-photo', page: 'Case study cards', pageUrl: '/case-studies', section: 'Data & Analytics card (home and case studies)', kind: 'photo', defaultPath: '/assets/scenes/patchwork-fields.jpg' },
   { key: 'case-eng-photo', page: 'Case study cards', pageUrl: '/case-studies', section: 'Engineering & CAD card (home and case studies)', kind: 'photo', defaultPath: '/assets/scenes/stairs-white.jpg' },
   // ---- About ----
-  { key: 'about-image', page: 'About page', pageUrl: '/about', section: 'Full-width photo', kind: 'photo', defaultPath: '/assets/crowd.jpg' },
+  { key: 'about-hero-photo', page: 'About page', pageUrl: '/about', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/house-russet.jpg' },
+  { key: 'about-talk-photo', page: 'About page', pageUrl: '/about', section: 'Promise 1: you talk to the people doing the work', kind: 'photo', defaultPath: '/assets/scenes/chairs-sea.jpg' },
+  { key: 'about-yours-photo', page: 'About page', pageUrl: '/about', section: 'Promise 2: everything is yours', kind: 'photo', defaultPath: '/assets/scenes/keys-door.jpg' },
+  { key: 'about-small-photo', page: 'About page', pageUrl: '/about', section: 'Promise 3: we stay small', kind: 'photo', defaultPath: '/assets/scenes/boat-still.jpg' },
   // ---- Contact ----
   { key: 'contact-form-image', page: 'Contact page', pageUrl: '/contact', section: 'Form side photo', kind: 'photo', defaultPath: '/assets/contact-us-form.jpg' },
   { key: 'contact-sky-video', page: 'Contact page', pageUrl: '/contact', section: 'Moving sky behind the headline', kind: 'video', defaultPath: '/assets/scenes/clouds-pink.mp4' },

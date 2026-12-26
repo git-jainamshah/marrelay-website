@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getSlot } from '@/lib/media-slots-server'
+import { getSlots } from '@/lib/media-slots-server'
+import { rimg } from '@/lib/img'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -31,26 +32,14 @@ const FAQ = [
   },
 ]
 
-const PRINCIPLES = [
-  {
-    n: '01',
-    t: 'You talk to the people doing the work.',
-    b: 'No account managers, no handoffs. If we are the wrong fit, we will say so on the first call and point you somewhere better.',
-  },
-  {
-    n: '02',
-    t: 'Everything is yours at the end.',
-    b: 'Code, files, accounts and keys, handed over when we finish. Nothing quietly stops working the day you stop paying us.',
-  },
-  {
-    n: '03',
-    t: 'We stay small.',
-    b: 'Fewer projects at once, and senior attention on each one. That is the trade, and we made it on purpose.',
-  },
+const PROMISES = [
+  { slot: 'about-talk-photo', t: 'You talk to the people doing the work.', b: 'No account managers. If we are the wrong fit, we say so on the first call.' },
+  { slot: 'about-yours-photo', t: 'Everything is yours at the end.', b: 'Code, files, accounts and keys, handed over when we finish.' },
+  { slot: 'about-small-photo', t: 'We stay small.', b: 'Fewer projects at once, with senior attention on each one.' },
 ]
 
 export default async function AboutPage() {
-  const image = await getSlot('about-image')
+  const slots = await getSlots()
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -63,92 +52,99 @@ export default async function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <section className="v-wrap v-top">
-        <div className="v-crumb">
-          <Link href="/">Home</Link><span>/</span><span className="here">About</span>
+
+      {/* HERO */}
+      <section className="v-phero svc-hero slim v-ab-hero">
+        <img {...rimg(slots['about-hero-photo'])} alt="" fetchPriority="high" decoding="async" />
+        <div className="scrim"></div>
+        <div className="v-wrap inner">
+          <h1 data-reveal data-delay="1">Putting a fixed price back on tech work.</h1>
+          <div className="foot" data-reveal data-delay="2">
+            <p>We are a small Toronto studio. You get one number, agreed before we start.</p>
+            <div className="ctas">
+              <Link href="/contact" className="btn btn-light">Book a free call <span aria-hidden="true">→</span></Link>
+              <Link href="/pricing" className="v-link">See pricing</Link>
+            </div>
+          </div>
         </div>
-        <span className="v-kick">About the studio</span>
-        <h1 className="v-about-h1" data-reveal data-delay="1">
-          We started Marrelay to put a fixed price back on tech work.
-        </h1>
-        <p className="v-about-lede" data-reveal data-delay="2">
-          Almost everyone in this industry bills by the hour. Almost every project runs long. The client pays for
-          both. We think that is backwards.
-        </p>
       </section>
 
-      <div className="v-wrap" style={{ marginTop: 'clamp(56px,7vw,96px)' }}>
-        <div className="v-about-img" data-reveal="wipe">
-          <img src={image} alt="People moving through a Toronto station" />
-        </div>
-      </div>
-
+      {/* WHY: two lines that say it faster than a paragraph */}
       <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal><span className="v-kick">Why we started</span></div>
-          <div className="r v-story" data-reveal>
-            <p>
-              We spent years building websites for other people, and then wiring up the analytics behind them. That
-              second part meant we were usually the ones who could see what a project had really cost by the end.
-            </p>
-            <p>
-              The pattern rarely changed. Work gets scoped in hours. The hours run out before the work is finished.
-              The timeline moves, the invoices keep arriving, and the client quietly covers the difference. Nobody
-              sets out to do that. It is just what happens when the clock is the product.
-            </p>
-            <p>
-              We thought someone should go back to naming a price and standing behind it. So in 2026 we started
-              Marrelay with that one thing fixed, and built the rest of the studio around it.
-            </p>
-            <p>
-              Fixed-price work used to be ordinary in this industry. We would like it to be ordinary again.
-            </p>
-          </div>
+        <div className="v-head" data-reveal>
+          <h2 className="v-h2">Hours climb. Our price does not.</h2>
         </div>
+        <figure className="v-bill" data-reveal>
+          <div className="plot" role="img" aria-label="Illustration: a bill by the hour starts low and climbs past the agreed price by launch. A Marrelay price stays level from kickoff to launch.">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path className="fill" d="M0 88H14V80H27V70H39V59H52V46H65V34H78V21H90V10H100V100H0Z" />
+              <path className="hr" d="M0 88H14V80H27V70H39V59H52V46H65V34H78V21H90V10H100" />
+              <path className="fx" d="M0 56H100" />
+            </svg>
+            <span className="lb a">Billed by the hour</span>
+            <span className="lb b">Marrelay</span>
+          </div>
+          <figcaption><span>Kickoff</span><span>Launch</span></figcaption>
+        </figure>
+        <p className="v-bill-n" data-reveal>If the work takes longer than we thought, that is our problem, not yours.</p>
       </section>
 
-      <section className="v-wrap v-sec v-statement" data-reveal>
-        <p>
-          One number, agreed before anything starts. If the work takes longer than we thought, that is our problem,
-          not yours.
-        </p>
-      </section>
-
+      {/* THREE PROMISES */}
       <section className="v-wrap v-sec">
-        <div className="v-split">
-          <div className="l" data-reveal>
-            <span className="v-kick">How we work</span>
-          </div>
-          <div className="r" style={{ borderTop: '1px solid var(--v-ink)' }}>
-            {PRINCIPLES.map((p) => (
-              <div key={p.n} className="v-prin" data-reveal>
-                <span className="n">{p.n}</span>
-                <span className="t">{p.t}</span>
-                <span className="b">{p.b}</span>
-              </div>
-            ))}
-          </div>
+        <div className="v-head" data-reveal>
+          <h2 className="v-h2">What you can count on.</h2>
+        </div>
+        <ul className="v-prom">
+          {PROMISES.map((p, i) => (
+            <li key={p.slot} data-reveal data-delay={String(i + 1)}>
+              <span className="m"><img {...rimg(slots[p.slot], '(max-width: 760px) 40vw, 33vw')} alt="" loading="lazy" decoding="async" /></span>
+              <span className="tx"><b>{p.t}</b><span>{p.b}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* STORY */}
+      <section className="v-wrap v-sec">
+        <div className="v-ab-story" data-reveal>
+          <p className="big">
+            We spent years building websites and watching the bill outgrow the estimate. In 2026 we started Marrelay to
+            name a price and stand behind it.
+          </p>
+          <details className="v-qa">
+            <summary>Read the full story</summary>
+            <div>
+              <p>
+                We spent years building websites for other people, and then wiring up the analytics behind them. That
+                second part meant we were usually the ones who could see what a project had really cost by the end.
+              </p>
+              <p>
+                The pattern rarely changed. Work gets scoped in hours. The hours run out before the work is finished.
+                The timeline moves, the invoices keep arriving, and the client quietly covers the difference. Nobody
+                sets out to do that. It is just what happens when the clock is the product.
+              </p>
+              <p>
+                We thought someone should go back to naming a price and standing behind it. So we started Marrelay with
+                that one thing fixed, and built the rest of the studio around it.
+              </p>
+              <p>Fixed-price work used to be ordinary in this industry. We would like it to be ordinary again.</p>
+            </div>
+          </details>
         </div>
       </section>
 
+      {/* QUESTIONS */}
       <section className="v-wrap v-sec v-sec-b">
-        <div className="v-split">
-          <div className="l sticky" data-reveal>
-            <span className="v-kick">Common questions</span>
-            <h2 className="v-h2-sm">The short version.</h2>
-          </div>
-          <div className="r" data-reveal style={{ borderTop: '1px solid var(--v-ink)' }}>
+        <div className="v-ab-faq">
+          <h2 className="v-h2" data-reveal>Good to know.</h2>
+          <div data-reveal>
             {FAQ.map((f) => (
-              <div key={f.q} className="v-prin">
-                <span className="t">{f.q}</span>
-                <span className="b">{f.a}</span>
-              </div>
+              <details key={f.q} className="v-qa">
+                <summary>{f.q}</summary>
+                <div><p>{f.a}</p></div>
+              </details>
             ))}
           </div>
-        </div>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 48 }} data-reveal>
-          <Link href="/contact" className="btn btn-dark">Book a discovery call <span aria-hidden="true">→</span></Link>
-          <Link href="/services" className="btn btn-ghost">See what we do</Link>
         </div>
       </section>
     </>
