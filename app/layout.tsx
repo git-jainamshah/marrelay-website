@@ -121,8 +121,8 @@ const buildOrgLd = (c: { name: string; email: string; phone?: string; logoIcon: 
     'Marrelay is a Toronto-based digital studio that designs, builds and grows websites, analytics, SEO, social and engineering/CAD work for startups and small businesses across Canada and the United States. Projects run on a fixed budget agreed up front, not hourly billing, and clients own all code, files and accounts.',
   slogan: 'One fixed price, agreed before we start.',
   url: SITE_URL,
-  logo: `${SITE_URL}${c.logoIcon || '/assets/marrelay-mark.png'}`,
-  image: `${SITE_URL}${c.logoFull || '/assets/marrelay-header.png'}`,
+  logo: new URL(c.logoIcon || '/assets/marrelay-mark.png', SITE_URL).href,
+  image: new URL(c.logoFull || '/assets/marrelay-header.png', SITE_URL).href,
   email: c.email || 'hello@marrelay.com',
   ...(c.phone ? { telephone: c.phone } : {}),
   address: {

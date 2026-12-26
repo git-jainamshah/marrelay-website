@@ -3,6 +3,7 @@
  * pure slot registry stays importable from client components).
  */
 import { SLOT_DEFS } from './media-slots'
+import { UPLOADED } from './img'
 
 export type SlotValues = Record<string, string>
 
@@ -15,7 +16,7 @@ export async function getSlots(): Promise<SlotValues> {
     const overrides = await getSetting<SlotValues>('media_slots')
     if (overrides) {
       for (const [k, v] of Object.entries(overrides)) {
-        if (values[k] !== undefined && typeof v === 'string' && v.startsWith('/')) values[k] = v
+        if (values[k] !== undefined && typeof v === 'string' && (v.startsWith('/') || UPLOADED.test(v))) values[k] = v
       }
     }
   } catch { /* no DB - defaults */ }

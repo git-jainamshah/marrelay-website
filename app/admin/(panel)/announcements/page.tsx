@@ -224,7 +224,7 @@ export default function AnnouncementsPage() {
                   {promo.template === 'picture' && (
                     <div className="span2">
                       <MediaField label="Picture" value={promo.imageUrl} onChange={(p) => setPromo({ ...promo, imageUrl: p })}
-                        hint="Pick one already in Storage, or upload from this computer. Landscape images look best." />
+                        hint="Pick one from Files, or upload from this computer. Landscape images look best." />
                     </div>
                   )}
                   <div><label className="ad-label">{promo.template === 'signup' ? 'Submit button' : 'Main button'}</label>

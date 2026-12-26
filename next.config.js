@@ -1,8 +1,11 @@
+// Photos uploaded in the admin are resized like the built-in ones, but only from our own store.
+const blobStore = (process.env.BLOB_READ_WRITE_TOKEN?.split('_')[3] || process.env.BLOB_STORE_ID?.replace(/^store_/, '') || '').toLowerCase()
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: [],
+    remotePatterns: blobStore ? [{ protocol: 'https', hostname: `${blobStore}.public.blob.vercel-storage.com` }] : [],
     unoptimized: false,
     // the defaults, plus 2560 so full-width photos stay sharp on large and high density screens
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840],

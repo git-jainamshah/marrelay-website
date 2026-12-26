@@ -2,16 +2,19 @@
 
 /**
  * Pick an image for anything that needs one (promo pop-up, logos). Two ways:
- * choose from what is already in Storage, or upload from this computer.
- * Returns the file's site path, e.g. /uploads/promo.jpg.
+ * choose from what is already in Files, or upload from this computer.
+ * Returns the file's site path, or its full address if it was uploaded.
  */
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react'
 import { Upload, Images, X, Check, Film } from 'lucide-react'
 import { useToast } from './Toast'
-import { fmtBytes } from './StorageMeter'
+import { fmtBytes } from '@/lib/admin/bytes'
+import { uploadFile } from '@/lib/admin/upload'
+import { type SiteFile } from '@/lib/admin/files-types'
+import { rimg } from '@/lib/img'
 
-type Media = { id: number; filename: string; relPath: string; kind: 'photo' | 'video'; size: number; addedAt: string }
+type Media = SiteFile
 
 export function MediaField({ value, onChange, label, hint, accept = 'photo' }: { value: string; onChange: (path: string) => void; label: string; hint?: string; accept?: 'photo' | 'video' | 'any' }) {
   const [open, setOpen] = useState(false)
@@ -46,7 +49,7 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
   const [drag, setDrag] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
-  const load = () => fetch('/api/admin/media', { cache: 'no-store' }).then((r) => r.json()).then((d) => setMedia(d.media || []))
+  const load = () => fetch('/api/admin/media', { cache: 'no-store' }).then((r) => r.json()).then((d) => setMedia((d.media || []).filter((m: Media) => !m.deleted && m.kind !== 'file')))
   useEffect(() => { load() }, [])
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -58,14 +61,12 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
 
   async function upload(f: File) {
     setBusy(true)
-    const fd = new FormData()
-    fd.append('file', f)
-    const r = await fetch('/api/admin/media', { method: 'POST', body: fd })
-    const d = await r.json().catch(() => ({}))
+    try {
+      const file = await uploadFile(f)
+      toast({ title: 'Uploaded', detail: `${file.filename} is now in Files and selected here.` })
+      onPick(file.relPath)
+    } catch (e: any) { toast({ kind: 'err', title: 'Not uploaded', detail: e.message }) }
     setBusy(false)
-    if (!r.ok) { toast({ kind: 'err', title: 'Upload failed', detail: d.error || 'Try a smaller file.' }); return }
-    toast({ title: 'Uploaded', detail: `${f.name} is now in Storage and selected here.` })
-    onPick(d.relPath)
   }
 
   return (
@@ -73,7 +74,7 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
       <div className="ad-modal wide ad-picker" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Choose media">
         <header className="ad-picker-head">
           <div className="ad-seg small">
-            <button type="button" className={tab === 'library' ? 'on' : ''} onClick={() => setTab('library')}><Images size={14} /> From Storage</button>
+            <button type="button" className={tab === 'library' ? 'on' : ''} onClick={() => setTab('library')}><Images size={14} /> From Files</button>
             <button type="button" className={tab === 'upload' ? 'on' : ''} onClick={() => setTab('upload')}><Upload size={14} /> Upload from this computer</button>
           </div>
           <button className="ad-icon-btn" onClick={onClose} aria-label="Close"><X size={16} /></button>
@@ -87,8 +88,8 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
             ) : (
               <div className="ad-picker-grid">
                 {list.map((m) => (
-                  <button type="button" key={m.id} className={`ad-picker-tile${sel === m.relPath ? ' on' : ''}`} onClick={() => setSel(m.relPath)} onDoubleClick={() => onPick(m.relPath)} title={m.filename}>
-                    <span className="img">{m.kind === 'video' ? <><video src={m.relPath} muted playsInline preload="metadata" /><i className="vid"><Film size={12} /></i></> : <img src={m.relPath} alt="" loading="lazy" />}</span>
+                  <button type="button" key={m.relPath} className={`ad-picker-tile${sel === m.relPath ? ' on' : ''}`} onClick={() => setSel(m.relPath)} onDoubleClick={() => onPick(m.relPath)} title={m.filename}>
+                    <span className="img">{m.kind === 'video' ? <><video src={m.relPath} muted playsInline preload="metadata" /><i className="vid"><Film size={12} /></i></> : <img {...rimg(m.relPath, '160px')} alt="" loading="lazy" />}</span>
                     <span className="nm">{m.filename}</span>
                     <span className="sz">{fmtBytes(m.size)}</span>
                     {sel === m.relPath && <span className="chk"><Check size={12} /></span>}
@@ -113,7 +114,7 @@ export default function MediaPicker({ onPick, onClose, accept = 'photo' }: { onP
             <b>{busy ? 'Uploading…' : 'Drop a file here'}</b>
             <span>or</span>
             <button className="ad-btn sm" disabled={busy} onClick={() => fileRef.current?.click()}>Choose a file</button>
-            <small>Up to 200 MB. It goes into Storage and is selected here when done.</small>
+            <small>Up to 200 MB. It goes into Files and is selected here when done.</small>
           </div>
         )}
       </div>

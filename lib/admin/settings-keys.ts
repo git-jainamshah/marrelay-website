@@ -22,7 +22,7 @@ export const SETTING_LABELS: Record<SettingKey, string> = {
   lead_email_template: 'Lead email template',
 }
 
-/** Site storage ceiling, in bytes. 1 GB by default; only admins may change it. */
+/** Room for uploads, in bytes. 1 GB is what Vercel's free plan includes; admins change it after an upgrade. */
 export const DEFAULT_STORAGE_LIMIT_BYTES = 1024 * 1024 * 1024
 export type StorageCfg = { limitBytes: number }
 

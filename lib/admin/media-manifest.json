@@ -1,361 +1,1384 @@
 {
- "generatedAt": "2026-12-26T23:02:02.227Z",
  "files": [
   {
-   "filename": "analytics-bg.mp4",
-   "relPath": "/assets/analytics-bg.mp4",
+   "path": "/.well-known/gpc.json",
+   "name": "gpc.json",
+   "kind": "file",
+   "size": 39,
+   "addedAt": "2026-12-26T05:58:13.000Z",
+   "uses": [
+    {
+     "label": "Read by search engines and other services"
+    }
+   ]
+  },
+  {
+   "path": "/5148fbc520316c3b053893b1e7a969c4.txt",
+   "name": "5148fbc520316c3b053893b1e7a969c4.txt",
+   "kind": "file",
+   "size": 33,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Read by search engines and other services"
+    }
+   ]
+  },
+  {
+   "path": "/assets/analytics-bg.mp4",
+   "name": "analytics-bg.mp4",
    "kind": "video",
-   "mime": "video/mp4",
    "size": 30081378,
-   "modifiedAt": "2026-12-10T04:52:20.156Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "arch-curve.jpg",
-   "relPath": "/assets/arch-curve.jpg",
+   "path": "/assets/arch-curve.jpg",
+   "name": "arch-curve.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 406888,
-   "modifiedAt": "2026-12-10T04:52:20.160Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "arch-tunnel.jpg",
-   "relPath": "/assets/arch-tunnel.jpg",
+   "path": "/assets/arch-tunnel.jpg",
+   "name": "arch-tunnel.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 305281,
-   "modifiedAt": "2026-12-10T04:52:20.164Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "blog-banner.jpg",
-   "relPath": "/assets/blog-banner.jpg",
+   "path": "/assets/blog-banner.jpg",
+   "name": "blog-banner.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 526820,
-   "modifiedAt": "2026-12-10T04:52:20.164Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "blogs-banner-bg.jpg",
-   "relPath": "/assets/blogs-banner-bg.jpg",
+   "path": "/assets/blogs-banner-bg.jpg",
+   "name": "blogs-banner-bg.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 728459,
-   "modifiedAt": "2026-12-10T04:52:20.164Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "business-services-banner-bg.jpg",
-   "relPath": "/assets/business-services-banner-bg.jpg",
+   "path": "/assets/brands/adobe-mark.png",
+   "name": "adobe-mark.png",
    "kind": "photo",
-   "mime": "image/jpeg",
+   "size": 6103,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/autocad-mark.png",
+   "name": "autocad-mark.png",
+   "kind": "photo",
+   "size": 5259,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/autodesk-mark.png",
+   "name": "autodesk-mark.png",
+   "kind": "photo",
+   "size": 15046,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/bing-ads-mark.png",
+   "name": "bing-ads-mark.png",
+   "kind": "photo",
+   "size": 28775,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/bing-mark.png",
+   "name": "bing-mark.png",
+   "kind": "photo",
+   "size": 4491,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/contentful-mark.svg",
+   "name": "contentful-mark.svg",
+   "kind": "photo",
+   "size": 1905,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/dassault-mark.png",
+   "name": "dassault-mark.png",
+   "kind": "photo",
+   "size": 9387,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/figma-mark.svg",
+   "name": "figma-mark.svg",
+   "kind": "photo",
+   "size": 1088,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/fusion-mark.png",
+   "name": "fusion-mark.png",
+   "kind": "photo",
+   "size": 2879,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/ga4-mark.png",
+   "name": "ga4-mark.png",
+   "kind": "photo",
+   "size": 3644,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/gmail-mark.png",
+   "name": "gmail-mark.png",
+   "kind": "photo",
+   "size": 6284,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/google-ads-mark.png",
+   "name": "google-ads-mark.png",
+   "kind": "photo",
+   "size": 8281,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/google-mark.png",
+   "name": "google-mark.png",
+   "kind": "photo",
+   "size": 8469,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/gtm-mark.png",
+   "name": "gtm-mark.png",
+   "kind": "photo",
+   "size": 7806,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/instagram-mark.svg",
+   "name": "instagram-mark.svg",
+   "kind": "photo",
+   "size": 2092,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/inventor-mark.png",
+   "name": "inventor-mark.png",
+   "kind": "photo",
+   "size": 2358,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/linkedin-mark.svg",
+   "name": "linkedin-mark.svg",
+   "kind": "photo",
+   "size": 602,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/meta-mark.svg",
+   "name": "meta-mark.svg",
+   "kind": "photo",
+   "size": 1320,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/microsoft-mark.png",
+   "name": "microsoft-mark.png",
+   "kind": "photo",
+   "size": 6520,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/ms-teams-mark.png",
+   "name": "ms-teams-mark.png",
+   "kind": "photo",
+   "size": 8216,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/nextjs-mark.svg",
+   "name": "nextjs-mark.svg",
+   "kind": "photo",
+   "size": 315,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/onetrust-icon-mark.png",
+   "name": "onetrust-icon-mark.png",
+   "kind": "photo",
+   "size": 5542,
+   "addedAt": "2026-11-14T17:59:43.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/onetrust-mark.png",
+   "name": "onetrust-mark.png",
+   "kind": "photo",
+   "size": 31913,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/openai-mark.png",
+   "name": "openai-mark.png",
+   "kind": "photo",
+   "size": 13066,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/openai-wordmark.png",
+   "name": "openai-wordmark.png",
+   "kind": "photo",
+   "size": 29425,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/outlook-mark.png",
+   "name": "outlook-mark.png",
+   "kind": "photo",
+   "size": 9217,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/react-mark.svg",
+   "name": "react-mark.svg",
+   "kind": "photo",
+   "size": 2921,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/search-console-mark.png",
+   "name": "search-console-mark.png",
+   "kind": "photo",
+   "size": 5680,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/shopify-mark.svg",
+   "name": "shopify-mark.svg",
+   "kind": "photo",
+   "size": 1227,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/solidworks-mark.png",
+   "name": "solidworks-mark.png",
+   "kind": "photo",
+   "size": 38991,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/tealium-mark.png",
+   "name": "tealium-mark.png",
+   "kind": "photo",
+   "size": 9645,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/brands/tiktok-mark.svg",
+   "name": "tiktok-mark.svg",
+   "kind": "photo",
+   "size": 701,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/webflow-mark.svg",
+   "name": "webflow-mark.svg",
+   "kind": "photo",
+   "size": 287,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/wordpress-mark.svg",
+   "name": "wordpress-mark.svg",
+   "kind": "photo",
+   "size": 1050,
+   "addedAt": "2026-11-14T17:30:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/brands/yahoo-mark.png",
+   "name": "yahoo-mark.png",
+   "kind": "photo",
+   "size": 20534,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    }
+   ]
+  },
+  {
+   "path": "/assets/business-services-banner-bg.jpg",
+   "name": "business-services-banner-bg.jpg",
+   "kind": "photo",
    "size": 426636,
-   "modifiedAt": "2026-12-10T04:52:20.168Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "city-blue.jpg",
-   "relPath": "/assets/city-blue.jpg",
+   "path": "/assets/city-blue.jpg",
+   "name": "city-blue.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 385368,
-   "modifiedAt": "2026-12-10T04:52:20.168Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "city-night.jpg",
-   "relPath": "/assets/city-night.jpg",
+   "path": "/assets/city-night.jpg",
+   "name": "city-night.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 176559,
-   "modifiedAt": "2026-12-10T04:52:20.172Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "contact-us-banner-bg.jpg",
-   "relPath": "/assets/contact-us-banner-bg.jpg",
+   "path": "/assets/contact-us-banner-bg.jpg",
+   "name": "contact-us-banner-bg.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 302035,
-   "modifiedAt": "2026-12-10T04:52:20.172Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "contact-us-form.jpg",
-   "relPath": "/assets/contact-us-form.jpg",
+   "path": "/assets/contact-us-form.jpg",
+   "name": "contact-us-form.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 573801,
-   "modifiedAt": "2026-12-10T04:52:20.172Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "crowd.jpg",
-   "relPath": "/assets/crowd.jpg",
+   "path": "/assets/crowd.jpg",
+   "name": "crowd.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 163343,
-   "modifiedAt": "2026-12-10T04:52:20.172Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "engineering-drawings-bg.mp4",
-   "relPath": "/assets/engineering-drawings-bg.mp4",
+   "path": "/assets/engineering-drawings-bg.mp4",
+   "name": "engineering-drawings-bg.mp4",
    "kind": "video",
-   "mime": "video/mp4",
    "size": 38721252,
-   "modifiedAt": "2026-12-10T04:52:20.244Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "hero-loop-full.mp4",
-   "relPath": "/assets/hero-loop-full.mp4",
+   "path": "/assets/hero-loop-full.mp4",
+   "name": "hero-loop-full.mp4",
    "kind": "video",
-   "mime": "video/mp4",
    "size": 16571637,
-   "modifiedAt": "2026-12-10T04:52:20.276Z"
+   "addedAt": "2026-11-14T06:05:11.000Z",
+   "uses": []
   },
   {
-   "filename": "hero-loop.mp4",
-   "relPath": "/assets/hero-loop.mp4",
+   "path": "/assets/hero-loop.mp4",
+   "name": "hero-loop.mp4",
    "kind": "video",
-   "mime": "video/mp4",
    "size": 2848787,
-   "modifiedAt": "2026-12-10T04:52:20.280Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "marrelay-header.png",
-   "relPath": "/assets/marrelay-header.png",
+   "path": "/assets/lp/photo-1.jpg",
+   "name": "photo-1.jpg",
    "kind": "photo",
-   "mime": "image/png",
+   "size": 156897,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/lp/photo-2.jpg",
+   "name": "photo-2.jpg",
+   "kind": "photo",
+   "size": 362384,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/lp/photo-3.jpg",
+   "name": "photo-3.jpg",
+   "kind": "photo",
+   "size": 171548,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/marrelay-header.png",
+   "name": "marrelay-header.png",
+   "kind": "photo",
    "size": 36948,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
-   "filename": "marrelay-logo-red-gradient-alt.jpg",
-   "relPath": "/assets/marrelay-logo-red-gradient-alt.jpg",
+   "path": "/assets/marrelay-logo-red-gradient-alt.jpg",
+   "name": "marrelay-logo-red-gradient-alt.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 36266,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "marrelay-logo-red-gradient.jpg",
-   "relPath": "/assets/marrelay-logo-red-gradient.jpg",
+   "path": "/assets/marrelay-logo-red-gradient.jpg",
+   "name": "marrelay-logo-red-gradient.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 36421,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "marrelay-logo-sunset-gradient.jpg",
-   "relPath": "/assets/marrelay-logo-sunset-gradient.jpg",
+   "path": "/assets/marrelay-logo-sunset-gradient.jpg",
+   "name": "marrelay-logo-sunset-gradient.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 39878,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "marrelay-logo-white.png",
-   "relPath": "/assets/marrelay-logo-white.png",
+   "path": "/assets/marrelay-logo-white.png",
+   "name": "marrelay-logo-white.png",
    "kind": "photo",
-   "mime": "image/png",
    "size": 33316,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    }
+   ]
   },
   {
-   "filename": "marrelay-mark-on-white.jpg",
-   "relPath": "/assets/marrelay-mark-on-white.jpg",
+   "path": "/assets/marrelay-mark-on-white.jpg",
+   "name": "marrelay-mark-on-white.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 29492,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "marrelay-mark.png",
-   "relPath": "/assets/marrelay-mark.png",
+   "path": "/assets/marrelay-mark.png",
+   "name": "marrelay-mark.png",
    "kind": "photo",
-   "mime": "image/png",
    "size": 20137,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
-   "filename": "marrelay-official-logo.png",
-   "relPath": "/assets/marrelay-official-logo.png",
+   "path": "/assets/marrelay-official-logo.png",
+   "name": "marrelay-official-logo.png",
    "kind": "photo",
-   "mime": "image/png",
    "size": 33572,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
-   "filename": "marrelay-only-logo.png",
-   "relPath": "/assets/marrelay-only-logo.png",
+   "path": "/assets/marrelay-only-logo.png",
+   "name": "marrelay-only-logo.png",
    "kind": "photo",
-   "mime": "image/png",
    "size": 53999,
-   "modifiedAt": "2026-12-10T04:52:20.284Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
-   "filename": "office-dark-hero.png",
-   "relPath": "/assets/office-dark-hero.png",
+   "path": "/assets/office-dark-hero.png",
+   "name": "office-dark-hero.png",
    "kind": "photo",
-   "mime": "image/png",
    "size": 468794,
-   "modifiedAt": "2026-12-10T04:52:20.288Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "sample-project-bg.jpg",
-   "relPath": "/assets/sample-project-bg.jpg",
+   "path": "/assets/sample-project-bg.jpg",
+   "name": "sample-project-bg.jpg",
    "kind": "photo",
-   "mime": "image/jpeg",
    "size": 491720,
-   "modifiedAt": "2026-12-10T04:52:20.288Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
   },
   {
-   "filename": "web-dev-bg.mp4",
-   "relPath": "/assets/web-dev-bg.mp4",
+   "path": "/assets/scenes/CREDITS.md",
+   "name": "CREDITS.md",
+   "kind": "file",
+   "size": 4031,
+   "addedAt": "2026-12-10T05:57:25.000Z",
+   "uses": [
+    {
+     "label": "Record of where the photos came from"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/arch-green-door.jpg",
+   "name": "arch-green-door.jpg",
+   "kind": "photo",
+   "size": 229122,
+   "addedAt": "2026-12-25T22:56:27.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/blue-door.jpg",
+   "name": "blue-door.jpg",
+   "kind": "photo",
+   "size": 221038,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/boat-lost.jpg",
+   "name": "boat-lost.jpg",
+   "kind": "photo",
+   "size": 468123,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": [
+    {
+     "label": "Link previews and browser icons"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/boat-still.jpg",
+   "name": "boat-still.jpg",
+   "kind": "photo",
+   "size": 245434,
+   "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/boat-teal.jpg",
+   "name": "boat-teal.jpg",
+   "kind": "photo",
+   "size": 239324,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/chairs-sea.jpg",
+   "name": "chairs-sea.jpg",
+   "kind": "photo",
+   "size": 314312,
+   "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/desk-window.jpg",
+   "name": "desk-window.jpg",
+   "kind": "photo",
+   "size": 152715,
+   "addedAt": "2026-12-26T05:58:13.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/door-arched.jpg",
+   "name": "door-arched.jpg",
+   "kind": "photo",
+   "size": 188724,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/drafting-hands.jpg",
+   "name": "drafting-hands.jpg",
+   "kind": "photo",
+   "size": 287560,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/field-hd.jpg",
+   "name": "field-hd.jpg",
+   "kind": "photo",
+   "size": 308917,
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/field-hd.mp4",
+   "name": "field-hd.mp4",
    "kind": "video",
-   "mime": "video/mp4",
+   "size": 11916257,
+   "cuts": [
+    "/assets/scenes/field-hd-sm.mp4",
+    "/assets/scenes/field-hd.av1.mp4",
+    "/assets/scenes/field-hd-sm.av1.mp4"
+   ],
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/friends-pink-sky.jpg",
+   "name": "friends-pink-sky.jpg",
+   "kind": "photo",
+   "size": 232252,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/hills-hd.jpg",
+   "name": "hills-hd.jpg",
+   "kind": "photo",
+   "size": 287678,
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": [
+    {
+     "label": "Admin"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/hills-hd.mp4",
+   "name": "hills-hd.mp4",
+   "kind": "video",
+   "size": 8317715,
+   "cuts": [
+    "/assets/scenes/hills-hd-sm.mp4",
+    "/assets/scenes/hills-hd.av1.mp4",
+    "/assets/scenes/hills-hd-sm.av1.mp4"
+   ],
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/house-field.jpg",
+   "name": "house-field.jpg",
+   "kind": "photo",
+   "size": 327916,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/house-heath.jpg",
+   "name": "house-heath.jpg",
+   "kind": "photo",
+   "size": 156165,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/house-russet.jpg",
+   "name": "house-russet.jpg",
+   "kind": "photo",
+   "size": 360955,
+   "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/keys-door.jpg",
+   "name": "keys-door.jpg",
+   "kind": "photo",
+   "size": 108012,
+   "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/lone-tree-snow.jpg",
+   "name": "lone-tree-snow.jpg",
+   "kind": "photo",
+   "size": 162510,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/oia-hd.jpg",
+   "name": "oia-hd.jpg",
+   "kind": "photo",
+   "size": 538115,
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/oia-hd.mp4",
+   "name": "oia-hd.mp4",
+   "kind": "video",
+   "size": 11106275,
+   "cuts": [
+    "/assets/scenes/oia-hd-sm.mp4",
+    "/assets/scenes/oia-hd.av1.mp4",
+    "/assets/scenes/oia-hd-sm.av1.mp4"
+   ],
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/patchwork-fields.jpg",
+   "name": "patchwork-fields.jpg",
+   "kind": "photo",
+   "size": 797625,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/path-green.jpg",
+   "name": "path-green.jpg",
+   "kind": "photo",
+   "size": 425576,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/phone-shadow.jpg",
+   "name": "phone-shadow.jpg",
+   "kind": "photo",
+   "size": 46872,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/pink-hd.jpg",
+   "name": "pink-hd.jpg",
+   "kind": "photo",
+   "size": 112977,
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/pink-hd.mp4",
+   "name": "pink-hd.mp4",
+   "kind": "video",
+   "size": 5386767,
+   "cuts": [
+    "/assets/scenes/pink-hd-sm.mp4",
+    "/assets/scenes/pink-hd.av1.mp4",
+    "/assets/scenes/pink-hd-sm.av1.mp4"
+   ],
+   "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/pink-wall-curve.jpg",
+   "name": "pink-wall-curve.jpg",
+   "kind": "photo",
+   "size": 352948,
+   "addedAt": "2026-12-10T06:25:59.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/road-fields.jpg",
+   "name": "road-fields.jpg",
+   "kind": "photo",
+   "size": 599289,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/sail-dusk.jpg",
+   "name": "sail-dusk.jpg",
+   "kind": "photo",
+   "size": 95893,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/sand-dusk.jpg",
+   "name": "sand-dusk.jpg",
+   "kind": "photo",
+   "size": 367743,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/sea-horizon.jpg",
+   "name": "sea-horizon.jpg",
+   "kind": "photo",
+   "size": 169828,
+   "addedAt": "2026-12-25T22:56:27.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/sea-pastel.jpg",
+   "name": "sea-pastel.jpg",
+   "kind": "photo",
+   "size": 59098,
+   "addedAt": "2026-12-26T00:32:50.000Z",
+   "uses": [
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/spiral-blue.jpg",
+   "name": "spiral-blue.jpg",
+   "kind": "photo",
+   "size": 289324,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/stairs-sunset.jpg",
+   "name": "stairs-sunset.jpg",
+   "kind": "photo",
+   "size": 392969,
+   "addedAt": "2026-12-10T06:25:59.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/stairs-white.jpg",
+   "name": "stairs-white.jpg",
+   "kind": "photo",
+   "size": 235949,
+   "addedAt": "2026-12-25T23:59:10.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/stairs-wood.jpg",
+   "name": "stairs-wood.jpg",
+   "kind": "photo",
+   "size": 101924,
+   "addedAt": "2026-12-26T00:32:50.000Z",
+   "uses": [
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/tree-hill.jpg",
+   "name": "tree-hill.jpg",
+   "kind": "photo",
+   "size": 281134,
+   "addedAt": "2026-12-26T00:32:50.000Z",
+   "uses": [
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    }
+   ]
+  },
+  {
+   "path": "/assets/scenes/white-alley.jpg",
+   "name": "white-alley.jpg",
+   "kind": "photo",
+   "size": 567323,
+   "addedAt": "2026-12-25T22:56:27.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/white-forms-blue.jpg",
+   "name": "white-forms-blue.jpg",
+   "kind": "photo",
+   "size": 276623,
+   "addedAt": "2026-12-10T06:25:59.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/white-house-hill.jpg",
+   "name": "white-house-hill.jpg",
+   "kind": "photo",
+   "size": 306765,
+   "addedAt": "2026-12-26T14:28:19.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/white-teal-sky.jpg",
+   "name": "white-teal-sky.jpg",
+   "kind": "photo",
+   "size": 357307,
+   "addedAt": "2026-12-25T22:56:27.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/white-wall-sky.jpg",
+   "name": "white-wall-sky.jpg",
+   "kind": "photo",
+   "size": 450115,
+   "addedAt": "2026-12-25T22:56:27.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/web-dev-bg.mp4",
+   "name": "web-dev-bg.mp4",
+   "kind": "video",
    "size": 36311879,
-   "modifiedAt": "2026-12-10T04:52:20.356Z"
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": []
+  },
+  {
+   "path": "/llms.txt",
+   "name": "llms.txt",
+   "kind": "file",
+   "size": 3194,
+   "addedAt": "2026-11-17T04:14:33.000Z",
+   "uses": [
+    {
+     "label": "Read by search engines and other services"
+    }
+   ]
+  },
+  {
+   "path": "/ms66603784.txt",
+   "name": "ms66603784.txt",
+   "kind": "file",
+   "size": 186,
+   "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Read by search engines and other services"
+    }
+   ]
+  },
+  {
+   "path": "/geo/",
+   "name": "Country, state and city lists",
+   "kind": "file",
+   "size": 2291613,
+   "count": 199,
+   "addedAt": "2026-12-26T20:01:30.000Z",
+   "uses": [
+    {
+     "label": "Careers page",
+     "href": "/careers"
+    }
+   ]
   }
  ],
- "references": {
-  "/assets/marrelay-mark.png": [
-   {
-    "file": "app/blogs/[slug]/page.tsx",
-    "label": "Blogs / [Slug]",
-    "line": 94
-   },
-   {
-    "file": "app/blogs/[slug]/page.tsx",
-    "label": "Blogs / [Slug]",
-    "line": 150
-   },
-   {
-    "file": "app/layout.tsx",
-    "label": "Site metadata / social sharing image",
-    "line": 124
-   },
-   {
-    "file": "components/Footer.tsx",
-    "label": "Footer (site-wide)",
-    "line": 16
-   },
-   {
-    "file": "components/Footer.tsx",
-    "label": "Footer (site-wide)",
-    "line": 43
-   },
-   {
-    "file": "components/Navbar.tsx",
-    "label": "Navigation bar (site-wide)",
-    "line": 225
-   },
-   {
-    "file": "components/Navbar.tsx",
-    "label": "Navigation bar (site-wide)",
-    "line": 323
-   },
-   {
-    "file": "components/consent/Consent.tsx",
-    "label": "Component: consent/Consent",
-    "line": 132
-   },
-   {
-    "file": "components/v3/Footer.tsx",
-    "label": "Component: v3/Footer",
-    "line": 19
-   },
-   {
-    "file": "components/v3/Footer.tsx",
-    "label": "Component: v3/Footer",
-    "line": 106
-   },
-   {
-    "file": "components/v3/Header.tsx",
-    "label": "Component: v3/Header",
-    "line": 128
-   },
-   {
-    "file": "lib/lead-alerts.ts",
-    "label": "lib/lead-alerts.ts",
-    "line": 125
-   },
-   {
-    "file": "lib/site-config.ts",
-    "label": "lib/site-config.ts",
-    "line": 25
-   }
-  ],
-  "/assets/marrelay-header.png": [
-   {
-    "file": "app/layout.tsx",
-    "label": "Site metadata / social sharing image",
-    "line": 69
-   },
-   {
-    "file": "app/layout.tsx",
-    "label": "Site metadata / social sharing image",
-    "line": 76
-   },
-   {
-    "file": "app/layout.tsx",
-    "label": "Site metadata / social sharing image",
-    "line": 125
-   },
-   {
-    "file": "app/lp/launch/page.tsx",
-    "label": "Lp / Launch",
-    "line": 23
-   },
-   {
-    "file": "lib/og.ts",
-    "label": "lib/og.ts",
-    "line": 14
-   },
-   {
-    "file": "lib/site-config.ts",
-    "label": "lib/site-config.ts",
-    "line": 24
-   }
-  ],
-  "/assets/hero-loop.mp4": [
-   {
-    "file": "components/Hero.tsx",
-    "label": "Home - hero",
-    "line": 8
-   }
-  ],
-  "/assets/office-dark-hero.png": [
-   {
-    "file": "components/PageHero.tsx",
-    "label": "Component: PageHero",
-    "line": 18
-   },
-   {
-    "file": "components/home/Proof.tsx",
-    "label": "Component: home/Proof",
-    "line": 2
-   }
-  ],
-  "/assets/contact-us-form.jpg": [
-   {
-    "file": "components/home/MiniCta.tsx",
-    "label": "Component: home/MiniCta",
-    "line": 14
-   }
-  ],
-  "/assets/web-dev-bg.mp4": [
-   {
-    "file": "lib/media-slots.ts",
-    "label": "lib/media-slots.ts",
-    "line": 71
-   }
-  ],
-  "/assets/analytics-bg.mp4": [
-   {
-    "file": "lib/media-slots.ts",
-    "label": "lib/media-slots.ts",
-    "line": 72
-   }
-  ],
-  "/assets/engineering-drawings-bg.mp4": [
-   {
-    "file": "lib/media-slots.ts",
-    "label": "lib/media-slots.ts",
-    "line": 73
-   }
-  ]
- }
+ "missing": []
 }

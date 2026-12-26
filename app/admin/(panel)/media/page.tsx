@@ -5,15 +5,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { RefreshCw, Upload, FolderOpen, Replace } from 'lucide-react'
 import { Modal, Section } from '@/components/admin/ui'
 import { SLOT_DEFS, SlotDef } from '@/lib/media-slots'
-import StorageMeter from '@/components/admin/StorageMeter'
+import { fmtBytes } from '@/lib/admin/bytes'
+import { uploadFile, UPLOADS_OFF } from '@/lib/admin/upload'
+import { type SiteFile } from '@/lib/admin/files-types'
+import { rimg } from '@/lib/img'
 
-type Media = {
-  id: number; filename: string; relPath: string; kind: 'photo' | 'video'
-  size: number; addedAt: string; modifiedAt: string
-  links: { file: string; label: string; line: number }[]
-}
-
-const fmtSize = (b: number) => b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
+type Media = SiteFile
 const TRANSPARENT_EXTS = ['png', 'svg', 'webp', 'avif', 'gif']
 const isTransparentCapable = (p: string) => TRANSPARENT_EXTS.includes(p.split('.').pop()?.toLowerCase() ?? '')
 
@@ -26,7 +23,7 @@ function Thumb({ path, kind, size = 78 }: { path: string; kind: 'photo' | 'video
       style={{ width: size * 1.66, height: size, flexShrink: 0, overflow: 'hidden', background: isTransparentCapable(path) ? undefined : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {kind === 'video'
         ? <video src={path} style={{ width: '100%', height: '100%', objectFit: 'cover' }} muted playsInline preload="metadata" />
-        : <img src={path} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+        : <img {...rimg(path, '160px')} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
     </div>
   )
 }
@@ -46,9 +43,9 @@ export default function ManageMediaPage() {
   const load = () => {
     setLoading(true)
     fetch('/api/admin/media').then((r) => r.json()).then((d) => {
-      setMedia(d.media || [])
+      setMedia((d.media || []).filter((m: Media) => !m.deleted))
       setSlots(d.slots || {})
-      setWritable(d.storageWritable !== false)
+      setWritable(!!d.storage?.uploads?.on)
     }).finally(() => setLoading(false))
   }
   useEffect(load, [])
@@ -97,15 +94,14 @@ export default function ManageMediaPage() {
 
   async function uploadAndAssign(def: SlotDef, file: File) {
     setBusy(true)
-    const fd = new FormData()
-    fd.append('file', file)
-    const res = await fetch('/api/admin/media', { method: 'POST', body: fd })
-    const d = await res.json()
-    if (!res.ok) {
+    try {
+      const up = await uploadFile(file)
+      if (up.kind !== def.kind) throw new Error(`${up.filename} is in Files, but this spot needs a ${def.kind}.`)
+      await saveSlot(def, up.relPath)
+    } catch (e: any) {
       setBusy(false)
-      return flash('err', d.error || 'Upload failed.')
+      flash('err', e.message)
     }
-    await saveSlot(def, d.relPath)
     load()
   }
 
@@ -122,7 +118,6 @@ export default function ManageMediaPage() {
       </div>
 
       {toast && <div className={`ad-alert ${toast.kind}`} style={{ marginBottom: 16 }}>{toast.msg}</div>}
-      <div style={{ marginBottom: 18 }}><StorageMeter media={media} compact /></div>
       {loading && <p className="ad-mut" style={{ fontSize: 14 }}>Loading…</p>}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -172,7 +167,7 @@ export default function ManageMediaPage() {
             Pick any {changing.kind === 'video' ? 'video' : 'picture'} - reuse is fine, a file can live in many spots.
           </p>
           <div className="ad-tabs" style={{ margin: '4px 0 16px' }}>
-            <button className={`ad-tab ${mode === 'library' ? 'active' : ''}`} onClick={() => setMode('library')}><FolderOpen size={14} /> From Storage</button>
+            <button className={`ad-tab ${mode === 'library' ? 'active' : ''}`} onClick={() => setMode('library')}><FolderOpen size={14} /> From Files</button>
             <button className={`ad-tab ${mode === 'upload' ? 'active' : ''}`} onClick={() => setMode('upload')}><Upload size={14} /> Upload new</button>
           </div>
 
@@ -183,23 +178,23 @@ export default function ManageMediaPage() {
                   const selected = chosenPath === c.relPath
                   const isCurrent = (slots[changing.key] ?? changing.defaultPath) === c.relPath
                   return (
-                    <button key={c.id} onClick={() => setChosenPath(c.relPath)} className="ad-tile"
+                    <button key={c.relPath} onClick={() => setChosenPath(c.relPath)} className="ad-tile"
                       style={{ cursor: 'pointer', padding: 0, outline: selected ? '3px solid var(--brand)' : 'none', opacity: isCurrent ? 0.55 : 1 }}>
                       <div className={`ad-thumb ${isTransparentCapable(c.relPath) ? 'ad-checker' : ''}`} style={{ aspectRatio: '4/3', background: isTransparentCapable(c.relPath) ? undefined : 'var(--ink)' }}>
                         {c.kind === 'video'
-                          ? <video src={`${c.relPath}?v=${c.size}`} muted playsInline preload="metadata" />
-                          : <img src={`${c.relPath}?v=${c.size}`} alt={c.filename} loading="lazy" style={{ objectFit: 'contain' }} />}
+                          ? <video src={c.relPath} muted playsInline preload="metadata" />
+                          : <img {...rimg(c.relPath, '160px')} alt={c.filename} loading="lazy" style={{ objectFit: 'contain' }} />}
                       </div>
                       <div style={{ padding: '6px 8px', fontSize: 12.5, textAlign: 'left' }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>{c.filename}</div>
                         <div className="ad-soft">
-                          {isCurrent ? 'current' : c.links.length ? `used ${c.links.length}x` : 'unused'} · {fmtSize(c.size)}
+                          {isCurrent ? 'current' : c.links.length ? `used ${c.links.length}x` : 'unused'} · {fmtBytes(c.size)}
                         </div>
                       </div>
                     </button>
                   )
                 })}
-                {choices.length === 0 && <p className="ad-soft" style={{ fontSize: 13.5 }}>No {changing.kind === 'video' ? 'videos' : 'pictures'} in Storage yet.</p>}
+                {choices.length === 0 && <p className="ad-soft" style={{ fontSize: 13.5 }}>No {changing.kind === 'video' ? 'videos' : 'pictures'} in Files yet.</p>}
               </div>
               <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
                 <button disabled={busy} onClick={() => setChanging(null)} className="ad-btn-ghost">Cancel</button>
@@ -213,8 +208,7 @@ export default function ManageMediaPage() {
             <>
               {!writable && (
                 <div className="ad-alert err" style={{ marginBottom: 12 }}>
-                  Uploading new files needs writable storage (works on a persistent server, or after the Blob storage upgrade).
-                  Re-pointing to existing Storage files works everywhere.
+                  {UPLOADS_OFF}
                 </div>
               )}
               <input ref={fileRef} type="file" accept={changing.kind === 'video' ? 'video/*' : 'image/*'} className="ad-input" style={{ padding: 8 }} />
