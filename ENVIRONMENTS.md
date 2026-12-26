@@ -219,17 +219,22 @@ set up, or if Instagram is unavailable, the same frames show our own photographs
 and link to the profile. Adding the token is the only step: no code change.
 
 1. The Instagram account must be a Professional one (Business or Creator).
-2. In https://developers.facebook.com create an app, add the Instagram product
-   with "API setup with Instagram login", add the account and generate a token
-   (permission: `instagram_business_basic`).
+2. In https://developers.facebook.com open the app (owned by the business
+   portfolio), use case "Manage messaging & content on Instagram" > Customize >
+   "API setup with Unified login". Create a configuration, then under "Generate
+   access tokens" add the account as an Instagram Tester, accept the invite in
+   Instagram, and generate a token. The site only needs `instagram_basic`.
+   App Review is not needed for our own account.
 3. In Vercel > Settings > Environment Variables add it as
    `INSTAGRAM_ACCESS_TOKEN` (mark it Sensitive), then redeploy.
 
 If Meta asks for a data deletion address: choose "Data deletion instructions URL"
 and give `https://www.marrelay.com/data-deletion`.
 
-Tokens last 60 days. The site renews its own weekly and keeps the newest in the
-settings table (`instagram_token`). Setting a new value in Vercel replaces it.
+Unified login tokens expire only if the configuration says so; if one stops
+working, generate a new one. Older "Instagram login" tokens (starting `IG`) last
+60 days: the site renews those weekly and keeps the newest in the settings table
+(`instagram_token`). Setting a new value in Vercel replaces it.
 
 ## Cookie consent (replaces Cookiebot)
 
