@@ -838,3 +838,24 @@ html:has(.v-apply[open]) { overflow: hidden; }
   .v3 .v-join em::before { content: '\00a0\00b7\00a0'; }
   .v3 .v-join i { right: 4px; }
 }
+
+/* homepage hero: three videos on trial (previews only, see HeroSky.tsx) */
+.v3 .v-valley .sc-a { --t: 74, 48, 66; background: #8d7684; }
+.v3 .v-valley .sc-b { --t: 34, 52, 78; background: #8b9bb0; }
+.v3 .v-valley .sc-c { --t: 70, 40, 88; background: #8a7396; }
+.v3 .v-valley .sky[class*="sc-"]::after { background: linear-gradient(180deg, rgba(var(--t), .56) 0%, rgba(var(--t), .36) 36%, rgba(var(--t), 0) 60%), linear-gradient(0deg, #fff 0%, rgba(255,255,255,.86) 9%, rgba(255,255,255,.5) 22%, rgba(255,255,255,0) 42%); }
+.v3 .v-valley .sc-a img, .v3 .v-valley .sc-a video, .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video, .v3 .v-valley .sc-c img, .v3 .v-valley .sc-c video { top: 0; height: 100%; }
+.v3 .v-try { position: absolute; z-index: 3; right: max(20px, calc((100vw - 1360px) / 2)); top: 60%; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(20, 24, 32, .34); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.v3 .v-try button { min-width: 44px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #fff; font: 400 14px var(--v-sans); cursor: pointer; }
+.v3 .v-try button[aria-pressed="true"] { background: #fff; color: #111; }
+@media (max-width: 760px) {
+  .v3 .v-valley .sky[class*="sc-"]::after { background: linear-gradient(180deg, rgba(var(--t), .56) 0%, rgba(var(--t), .4) 40%, rgba(var(--t), 0) 62%), linear-gradient(0deg, #fff 0%, #fff 6%, rgba(255,255,255,.86) 18%, rgba(255,255,255,.58) 32%, rgba(255,255,255,0) 48%); }
+  /* the dunes are darker, so they need less shade */
+  .v3 .v-valley .sky.sc-a::after { background: linear-gradient(180deg, rgba(var(--t), .44) 0%, rgba(var(--t), .24) 42%, rgba(var(--t), 0) 60%), linear-gradient(0deg, #fff 0%, #fff 6%, rgba(255,255,255,.86) 18%, rgba(255,255,255,.58) 32%, rgba(255,255,255,0) 48%); }
+  /* lift the hills clear of the words below them */
+  .v3 .v-valley .sc-b { background: #fff; }
+  .v3 .v-valley .sc-b img, .v3 .v-valley .sc-b video { top: -13%; height: 100%; object-position: 72% 50%; -webkit-mask-image: linear-gradient(#000 68%, transparent 97%); mask-image: linear-gradient(#000 68%, transparent 97%); }
+  .v3 .v-try { right: 20px; top: 50%; }
+  .v3 .v-try button { min-height: 44px; }
+  .v3 .v-try button span { display: none; }
+}

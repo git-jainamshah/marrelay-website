@@ -7,6 +7,7 @@ import { SERVICES_V3, CASES_V3, PROCESS_V3, startingPrice } from '@/lib/v3-conte
 import { SlotMedia } from '@/components/v3/Media'
 import SkyVideo from '@/components/v3/SkyVideo'
 import HeroMotion from '@/components/v3/HeroMotion'
+import HeroSky from '@/components/v3/home/HeroSky'
 import MediaCard from '@/components/v3/MediaCard'
 import ServiceTiles, { ServiceTile } from '@/components/v3/home/ServiceTiles'
 import StudioReels from '@/components/v3/StudioReels'
@@ -37,13 +38,15 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="v-phero v-hero v-valley" id="top">
-        <div className="sky">
-          <SkyVideo
-            src={slots['home-sky-video']}
-            small={slots['home-sky-video'] === VALLEY ? VALLEY.replace('.mp4', '-sm.mp4') : undefined}
-            poster={slots['home-sky-photo']}
-          />
-        </div>
+        {process.env.VERCEL_ENV === 'production' ? (
+          <div className="sky">
+            <SkyVideo
+              src={slots['home-sky-video']}
+              small={slots['home-sky-video'] === VALLEY ? VALLEY.replace('.mp4', '-sm.mp4') : undefined}
+              poster={slots['home-sky-photo']}
+            />
+          </div>
+        ) : <HeroSky />}
         <div className="mist" aria-hidden="true"><i></i><i></i></div>
         <HeroMotion />
         <div className="v-wrap inner">

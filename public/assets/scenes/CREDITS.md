@@ -43,3 +43,6 @@ of every photo is known.
 | boat-lost.jpg | https://www.pexels.com/photo/18744015/ | see source page |
 | clouds-valley.mp4, clouds-valley-sm.mp4, clouds-valley.jpg | https://www.pexels.com/video/sea-of-low-lying-clouds-covers-the-mountains-valley-4287970/ | Pexels (mirrored, looped) |
 | field-white.mp4, field-white.jpg | https://www.pexels.com/video/6120413/ | Pexels (looped) |
+| dunes-dusk.mp4, dunes-dusk-sm.mp4, dunes-dusk.jpg | https://www.pexels.com/video/8774553/ | Pexels (graded, looped) |
+| hills-clouds.mp4, hills-clouds-sm.mp4, hills-clouds.jpg | https://www.pexels.com/video/852433/ | Pexels (graded, looped) |
+| violet-sea.mp4, violet-sea-sm.mp4, violet-sea.jpg | https://www.pexels.com/video/9209847/ | Pexels (graded, looped) |
