@@ -36,11 +36,16 @@ Instagram account assigned to it, and these permissions: `instagram_basic`, `ins
 `instagram_manage_comments`, `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_posts`,
 `pages_manage_engagement`. Switch the app to **Live**: posts made by an app in development are hidden from the public.
 
-**LinkedIn.** Create an app at https://www.linkedin.com/developers/apps and link it to the company page.
-- *Personal profile:* add the products "Share on LinkedIn" and "Sign In with LinkedIn using OpenID Connect", then make a
-  token with `openid`, `profile` and `w_member_social`. No review.
-- *Company page:* request the "Community Management API" and make a token with `w_organization_social`. LinkedIn reviews
-  this, so apply first and use the personal profile, or post by hand, while you wait.
+**LinkedIn.** The two routes need two separate apps (https://www.linkedin.com/developers/apps):
+- *Personal profile:* on the app's Products tab add "Share on LinkedIn" and "Sign In with LinkedIn using OpenID Connect",
+  then make a token with `openid`, `profile` and `w_member_social`. For `LINKEDIN_AUTHOR`, open
+  `https://api.linkedin.com/v2/userinfo` with that token: the ID is the `sub` value.
+- *Company page:* request the "Community Management API" from a new app linked to the company page **with no other
+  products on it**: LinkedIn does not grant it to an app that already has some. The token needs `w_organization_social`.
+  LinkedIn reviews this, so use the personal profile, or post by hand, while you wait.
+
+The Client ID and Client Secret are not the access token, and this site needs neither. Never paste a secret or a token
+into a chat or a file: the token goes only into Vercel.
 
 The token tool is under Docs and tools > OAuth token tools. When a token runs out, the alert email says so.
 Put a reminder in the calendar for day 55.
