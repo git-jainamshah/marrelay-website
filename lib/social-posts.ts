@@ -142,6 +142,12 @@ export async function nextDue(): Promise<string | null> {
   return (await q1<{ id: string }>("SELECT id FROM social_posts WHERE status = 'approved' AND publish_on <= $1 ORDER BY publish_on LIMIT 1", [today()]))?.id ?? null
 }
 
+/** Takes today's one automatic slot. Only the first call each day gets it, however often the schedule fires. */
+export async function takeToday(): Promise<boolean> {
+  return (await run(`INSERT INTO settings (key, value) VALUES ('social_last_run', $1)
+    ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = now() WHERE settings.value <> excluded.value`, [JSON.stringify(today())])) > 0
+}
+
 /** Marks a post as going out. Only one caller can win, so a post never goes out twice. */
 export async function claim(id: string, from: string[]): Promise<SocialPost | null> {
   await ensureTable()

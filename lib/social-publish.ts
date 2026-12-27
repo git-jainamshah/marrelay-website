@@ -27,7 +27,7 @@ export function missingFor(c: Channel): string[] {
 /** Meta's APIs. The token goes in a header, so it never ends up in an address or a log. */
 async function meta(base: string, path: string, token: string, body?: Record<string, string>) {
   const r = await fetch(`${base}/${path}`, {
-    method: body ? 'POST' : 'GET', cache: 'no-store', signal: AbortSignal.timeout(20000),
+    method: body ? 'POST' : 'GET', cache: 'no-store', signal: AbortSignal.timeout(15000),
     headers: { Authorization: `Bearer ${token}`, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body),
   })
   const d = await r.json().catch(() => ({}))
@@ -62,13 +62,13 @@ const publishers: Record<Channel, (p: SocialPost) => Promise<string | undefined>
     const author = env('LINKEDIN_AUTHOR')
     const headers = { Authorization: `Bearer ${env('LINKEDIN_ACCESS_TOKEN')}`, 'Linkedin-Version': env('LINKEDIN_VERSION') || '202608', 'X-Restli-Protocol-Version': '2.0.0', 'Content-Type': 'application/json' }
     const call = async (path: string, body: unknown) => {
-      const r = await fetch(`https://api.linkedin.com/rest/${path}`, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store', signal: AbortSignal.timeout(20000) })
+      const r = await fetch(`https://api.linkedin.com/rest/${path}`, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store', signal: AbortSignal.timeout(15000) })
       if (r.status === 401) throw new Error('The LinkedIn token has expired. They last 60 days: make a new one (see SOCIAL.md).')
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || `LinkedIn answered ${r.status}.`)
       return r
     }
     const { value } = await (await call('images?action=initializeUpload', { initializeUploadRequest: { owner: author } })).json()
-    const up = await fetch(value.uploadUrl, { method: 'PUT', headers: { Authorization: headers.Authorization, 'Content-Type': 'image/jpeg' }, body: new Uint8Array(await renderCard(p.draft)), signal: AbortSignal.timeout(20000) })
+    const up = await fetch(value.uploadUrl, { method: 'PUT', headers: { Authorization: headers.Authorization, 'Content-Type': 'image/jpeg' }, body: new Uint8Array(await renderCard(p.draft)), signal: AbortSignal.timeout(15000) })
     if (!up.ok) throw new Error(`LinkedIn did not take the graphic (${up.status}).`)
     const r = await call('posts', {
       author, commentary: littleText(captionFor('linkedin', p.draft, p.id, SITE_URL)), visibility: 'PUBLIC',
@@ -99,6 +99,13 @@ const publishers: Record<Channel, (p: SocialPost) => Promise<string | undefined>
 }
 const altText = (p: SocialPost) => [p.draft.headline, ...p.draft.points].join('. ').slice(0, 900)
 
+/** The routes get 60 seconds. Stopping before that leaves time to save the result and send the alert. */
+const LIMIT = Number(process.env.SOCIAL_LIMIT_MS) || 45000
+const within = <T,>(ms: number, p: Promise<T>) => {
+  let t: ReturnType<typeof setTimeout>
+  return Promise.race([p, new Promise<never>((_, no) => { t = setTimeout(() => no(new Error('This took too long. Look at the network first: it may have gone through.')), ms) })]).finally(() => clearTimeout(t))
+}
+
 /**
  * Sends one post to the networks it has not reached yet. Safe to call again
  * after a failure: networks that already have it are skipped.
@@ -108,12 +115,14 @@ export async function publish(id: string, from: string[]): Promise<{ post: Socia
   const post = await claim(id, from)
   if (!post) return { error: 'This post is not ready to go out, or is already going out.' }
   const results: Results = { ...post.results }
-  // one at a time, saved as it goes: a crash can never forget what is already public
-  for (const c of post.draft.channels.filter((x) => !results[x]?.ok)) {
+  // All at once, so one slow network cannot use up the time of the others. Saves queue behind
+  // each other: a crash never forgets what is already public.
+  let saved: Promise<unknown> = Promise.resolve()
+  await Promise.all(post.draft.channels.filter((x) => !results[x]?.ok).map(async (c) => {
     const at = new Date().toISOString()
-    try { results[c] = { ok: true, url: await publishers[c](post), at } } catch (e) { results[c] = { ok: false, error: e instanceof Error ? e.message : 'Unknown problem.', at } }
-    await saveResults(id, results, post.draft.channels, false)
-  }
+    try { results[c] = { ok: true, url: await within(LIMIT, publishers[c](post)), at } } catch (e) { results[c] = { ok: false, error: e instanceof Error ? e.message : 'Unknown problem.', at } }
+    await (saved = saved.then(() => saveResults(id, results, post.draft.channels, false)))
+  }))
   await saveResults(id, results, post.draft.channels, true)
   const failed = post.draft.channels.filter((c) => !results[c]?.ok)
   if (failed.length) await tellTeam(post, failed.map((c) => `${CHANNEL_NAMES[c]}: ${results[c]?.error}`))
