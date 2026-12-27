@@ -157,7 +157,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         {banner && (
           <div className="v-wrap" style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="v-art-banner" data-reveal><img {...rimg(banner)} alt="" fetchPriority="high" decoding="async" /></div>
+            <div className="v-art-banner" data-reveal><img {...rimg(banner)} data-slot={postPhotoKey(post.slug)} alt="" fetchPriority="high" decoding="async" /></div>
           </div>
         )}
 

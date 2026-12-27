@@ -112,8 +112,8 @@ async function readFiles() {
   const linksFor = (p: string, inCode: FileUse[] = []): FileUse[] => {
     const out = new Map<string, FileUse>()
     for (const s of SLOT_DEFS) {
-      if (slots[s.key] === p) out.set(s.key, { label: `${s.page}: ${s.section}`, href: s.pageUrl })
-      else if (s.defaultPath === p) out.set(s.key, { label: `Kept as the original for ${s.page}: ${s.section}`, href: s.pageUrl })
+      if (slots[s.key] === p) out.set(s.key, { label: `${s.page}: ${s.section}`, href: `/admin/media?page=${s.pageUrl}&spot=${s.key}` })
+      else if (s.defaultPath === p) out.set(s.key, { label: `Kept as the original for ${s.page}: ${s.section}`, href: `/admin/media?page=${s.pageUrl}&spot=${s.key}` })
     }
     inCode.forEach((u) => out.set(u.label, u))
     written.forEach((w) => { if (w.text.includes(p)) out.set(w.label, { label: w.label }) })

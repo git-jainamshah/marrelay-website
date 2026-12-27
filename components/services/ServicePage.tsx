@@ -120,7 +120,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
 
       {/* HERO */}
       <section className="v-phero svc-hero slim">
-        <img {...rimg(poster)} alt="" fetchPriority="high" decoding="async" />
+        <img {...rimg(poster)} data-slot={v3.posterSlot} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <HeroMotion />
         <div className="v-wrap inner">
@@ -139,7 +139,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <nav className="v-wrap v-more" aria-label="Other services">
         {SERVICES_V3.filter((s) => s.key !== v3.key).map((s) => (
           <Link key={s.key} href={s.url} data-dl-event="cta_click" data-dl-location="service_rail">
-            <span className="m"><img {...rimg(slots[s.posterSlot], '(max-width: 760px) 44vw, 140px')} alt="" decoding="async" /></span>
+            <span className="m"><img {...rimg(slots[s.posterSlot], '(max-width: 760px) 44vw, 140px')} data-slot={s.posterSlot} alt="" decoding="async" /></span>
             <span className="tx"><b>{s.full}</b><span>{s.hook}</span></span>
           </Link>
         ))}
@@ -149,7 +149,7 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
         {/* WHAT DO YOU NEED: the examples of work double as the start of a brief */}
         <section className="v-wrap v-sec">
           <div className="v-duo">
-            <div className="ph" data-reveal="wipe"><img {...rimg(slots[v3.detailSlot], '(max-width: 760px) 100vw, 45vw')} alt="" loading="lazy" decoding="async" /></div>
+            <div className="ph" data-reveal="wipe"><img {...rimg(slots[v3.detailSlot], '(max-width: 760px) 100vw, 45vw')} data-slot={v3.detailSlot} alt="" loading="lazy" decoding="async" /></div>
             <div data-reveal>
               <h2 className="v-h2">Tick what you need.</h2>
               <p className="v-body">We price it as one project.</p>

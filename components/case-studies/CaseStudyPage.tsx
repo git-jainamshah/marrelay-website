@@ -8,9 +8,7 @@ import { SlotMedia } from '@/components/v3/Media'
 import MediaCard from '@/components/v3/MediaCard'
 import { CASES_V3, SERVICES_V3 } from '@/lib/v3-content'
 import ToolsRow from '@/components/v3/ToolsRow'
-import { SLOT_DEFS } from '@/lib/media-slots'
-
-const slotDefault = (key: string) => SLOT_DEFS.find((s) => s.key === key)?.defaultPath ?? ''
+import type { SlotValues } from '@/lib/media-slots-server'
 
 export interface CaseStudyData {
   slug: string
@@ -36,7 +34,7 @@ export interface CaseStudyData {
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://www.marrelay.com'
 
-export default function CaseStudyPage({ data, media, poster }: { data: CaseStudyData; media: string; poster?: string }) {
+export default function CaseStudyPage({ data, slots }: { data: CaseStudyData; slots: SlotValues }) {
   const contactHref = `/contact?service=${data.contactQuery}`
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -61,7 +59,7 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
 
   const idx = Math.max(0, CASES_V3.findIndex((c) => c.url === `/projects/${data.slug}`))
   const svc = SERVICES_V3.find((x) => x.param === data.contactQuery)
-  const heroPoster = poster || slotDefault(CASES_V3[idx].poster)
+  const hero = CASES_V3[idx].poster
   const others = CASES_V3.filter((_, i) => i !== idx)
 
   return (
@@ -72,7 +70,7 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
 
       {/* HERO */}
       <section className="v-phero svc-hero slim v-cs-hero">
-        {heroPoster && <img {...rimg(heroPoster)} alt="" fetchPriority="high" decoding="async" />}
+        <img {...rimg(slots[hero])} data-slot={hero} alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <HeroMotion />
         <div className="v-wrap inner">
@@ -164,7 +162,7 @@ export default function CaseStudyPage({ data, media, poster }: { data: CaseStudy
         <div className="v-cs two">
           {others.map((c) => (
             <MediaCard key={c.key} href={c.url} data-reveal>
-              <div className="m"><SlotMedia src={slotDefault(c.poster)} /></div>
+              <div className="m"><SlotMedia src={slots[c.poster]} slot={c.poster} /></div>
               <span className="tt">{c.title}</span>
               <span className="dd">{c.cat}</span>
             </MediaCard>

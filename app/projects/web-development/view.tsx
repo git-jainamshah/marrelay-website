@@ -1,5 +1,6 @@
 'use client'
 
+import type { SlotValues } from '@/lib/media-slots-server'
 import CaseStudyPage, { CaseStudyData } from '@/components/case-studies/CaseStudyPage'
 import WebBeforeAfter from '@/components/case-studies/WebBeforeAfter'
 
@@ -41,6 +42,6 @@ const data: CaseStudyData = {
   seoDescription: 'An illustrative example of how Marrelay would rebuild a slow, hard-to-edit website into a fast, measurable, conversion-focused site a team can run themselves.',
 }
 
-export default function WebDevelopmentPageView({ bannerVideo, poster }: { bannerVideo: string; poster?: string }) {
-  return <CaseStudyPage data={{ ...data, interactive: <WebBeforeAfter /> }} media={bannerVideo} poster={poster} />
+export default function WebDevelopmentPageView({ slots }: { slots: SlotValues }) {
+  return <CaseStudyPage data={{ ...data, interactive: <WebBeforeAfter /> }} slots={slots} />
 }

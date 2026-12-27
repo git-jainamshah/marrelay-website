@@ -11,7 +11,7 @@ const STOPS: [string, string][] = [
 export default function SprintAd({ price, video, image }: { price: string; video: string; image: string }) {
   return (
     <section className="v-dark v-sprint v-sec-gap" aria-label="The Launch Sprint">
-      <div className="sky"><SkyVideo src={video} poster={image} lazy /></div>
+      <div className="sky"><SkyVideo src={video} poster={image} slot="home-sprint" lazy /></div>
       <div className="scrim"></div>
       <div className="v-wrap inner">
         <h2>

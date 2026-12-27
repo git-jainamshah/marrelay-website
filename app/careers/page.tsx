@@ -33,7 +33,7 @@ export default async function CareersPage() {
   return (
     <>
       <section className="v-phero v-field">
-        <div className="sky"><SkyVideo src={slots['careers-sky-video']} poster={slots['careers-sky-photo']} /></div>
+        <div className="sky"><SkyVideo src={slots['careers-sky-video']} poster={slots['careers-sky-photo']} slot="careers-sky" /></div>
         <HeroMotion />
         <div className="v-wrap inner">
           <h1 data-reveal="focus">Small studio. Room to do it well.</h1>

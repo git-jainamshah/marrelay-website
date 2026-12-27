@@ -1,5 +1,6 @@
 'use client'
 
+import type { SlotValues } from '@/lib/media-slots-server'
 import CaseStudyPage, { CaseStudyData } from '@/components/case-studies/CaseStudyPage'
 import DataDashboard from '@/components/case-studies/DataDashboard'
 
@@ -41,6 +42,6 @@ const data: CaseStudyData = {
   seoDescription: 'An illustrative example of how Marrelay would rebuild a broken analytics stack into an accurate, consent-compliant GA4 and server-side tagging setup marketing can trust.',
 }
 
-export default function AnalyticsTaggingPageView({ bannerVideo, poster }: { bannerVideo: string; poster?: string }) {
-  return <CaseStudyPage data={{ ...data, interactive: <DataDashboard /> }} media={bannerVideo} poster={poster} />
+export default function AnalyticsTaggingPageView({ slots }: { slots: SlotValues }) {
+  return <CaseStudyPage data={{ ...data, interactive: <DataDashboard /> }} slots={slots} />
 }

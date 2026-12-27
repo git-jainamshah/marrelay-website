@@ -20,7 +20,7 @@ export default async function JournalTeaser({ slots }: { slots: SlotValues }) {
       </div>
       <div className="v-jr">
         <MediaCard href={`/blogs/${feat.slug}`} data-reveal>
-          <div className="m"><img {...rimg(slots[postPhotoKey(feat.slug)], '(max-width: 760px) 100vw, 50vw')} alt="" loading="lazy" decoding="async" /></div>
+          <div className="m"><img {...rimg(slots[postPhotoKey(feat.slug)], '(max-width: 760px) 100vw, 50vw')} data-slot={postPhotoKey(feat.slug)} alt="" loading="lazy" decoding="async" /></div>
           <span className="tt">{feat.title}</span>
           <span className="dd">{feat.category} · {feat.readMinutes} min read</span>
         </MediaCard>

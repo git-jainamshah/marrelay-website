@@ -56,7 +56,7 @@ export default async function AboutPage() {
 
       {/* HERO */}
       <section className="v-phero svc-hero slim v-ab-hero">
-        <img {...rimg(slots['about-hero-photo'])} alt="" fetchPriority="high" decoding="async" />
+        <img {...rimg(slots['about-hero-photo'])} data-slot="about-hero-photo" alt="" fetchPriority="high" decoding="async" />
         <div className="scrim"></div>
         <HeroMotion />
         <div className="v-wrap inner">
@@ -99,7 +99,7 @@ export default async function AboutPage() {
         <ul className="v-prom">
           {PROMISES.map((p, i) => (
             <li key={p.slot} data-reveal data-delay={String(i + 1)}>
-              <span className="m"><img {...rimg(slots[p.slot], '(max-width: 760px) 40vw, 33vw')} alt="" loading="lazy" decoding="async" /></span>
+              <span className="m"><img {...rimg(slots[p.slot], '(max-width: 760px) 40vw, 33vw')} data-slot={p.slot} alt="" loading="lazy" decoding="async" /></span>
               <span className="tx"><b>{p.t}</b><span>{p.b}</span></span>
             </li>
           ))}

@@ -1,5 +1,6 @@
 'use client'
 
+import type { SlotValues } from '@/lib/media-slots-server'
 import CaseStudyPage, { CaseStudyData } from '@/components/case-studies/CaseStudyPage'
 import CadMotor from '@/components/case-studies/CadMotor'
 
@@ -41,6 +42,6 @@ const data: CaseStudyData = {
   seoDescription: 'An illustrative example of how Marrelay would turn vague sketches into precise, GD&T-toleranced CAD/CAM drawings that reduce rework for small manufacturers.',
 }
 
-export default function EngineeringDrawingsPageView({ bannerVideo, poster }: { bannerVideo: string; poster?: string }) {
-  return <CaseStudyPage data={{ ...data, interactive: <CadMotor /> }} media={bannerVideo} poster={poster} />
+export default function EngineeringDrawingsPageView({ slots }: { slots: SlotValues }) {
+  return <CaseStudyPage data={{ ...data, interactive: <CadMotor /> }} slots={slots} />
 }

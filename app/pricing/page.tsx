@@ -80,10 +80,10 @@ export default async function PricingPage() {
   }
 
   const tabs: PriceTab[] = [
-    { key: 'any', name: 'Any project', tint: '#F1F1F1', img: rimg(slots['pricing-photo'], '(max-width: 760px) 100vw, 36vw'), plans },
+    { key: 'any', name: 'Any project', tint: '#F1F1F1', img: { ...rimg(slots['pricing-photo'], '(max-width: 760px) 100vw, 36vw'), 'data-slot': 'pricing-photo' }, plans },
     ...SERVICES_V3.map((x, i) => ({
       key: x.key, name: x.short, service: x.param, url: x.url, tint: x.tint,
-      img: rimg(slots[x.posterSlot], '(max-width: 760px) 100vw, 36vw'), plans: svc[i],
+      img: { ...rimg(slots[x.posterSlot], '(max-width: 760px) 100vw, 36vw'), 'data-slot': x.posterSlot }, plans: svc[i],
     })),
   ]
 

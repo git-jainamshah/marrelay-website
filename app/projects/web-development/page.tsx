@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import WebDevelopmentPageView from './view'
-import { getSlot } from '@/lib/media-slots-server'
+import { getSlots } from '@/lib/media-slots-server'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -13,6 +13,5 @@ export const metadata: Metadata = {
 }
 
 export default async function WebDevelopmentPage() {
-  const [bannerVideo, poster] = await Promise.all([getSlot('project-web-video'), getSlot('case-web-photo')])
-  return <WebDevelopmentPageView bannerVideo={bannerVideo} poster={poster} />
+  return <WebDevelopmentPageView slots={await getSlots()} />
 }

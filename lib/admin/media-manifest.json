@@ -75,6 +75,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -84,6 +88,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -98,6 +146,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -107,6 +159,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -167,6 +263,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -176,6 +276,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -185,7 +329,60 @@
    "kind": "photo",
    "size": 1905,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/dassault-mark.png",
@@ -216,7 +413,60 @@
    "kind": "photo",
    "size": 1088,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/fusion-mark.png",
@@ -229,6 +479,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -238,6 +492,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -252,6 +550,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -261,6 +563,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -298,6 +644,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -307,6 +657,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -321,6 +715,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -330,6 +728,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -344,6 +786,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -353,6 +799,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -362,7 +852,60 @@
    "kind": "photo",
    "size": 2092,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/inventor-mark.png",
@@ -375,6 +918,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -384,6 +931,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -393,7 +984,60 @@
    "kind": "photo",
    "size": 602,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/meta-mark.svg",
@@ -401,7 +1045,60 @@
    "kind": "photo",
    "size": 1320,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/microsoft-mark.png",
@@ -414,6 +1111,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -423,6 +1124,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -455,7 +1200,60 @@
    "kind": "photo",
    "size": 315,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/onetrust-icon-mark.png",
@@ -463,7 +1261,60 @@
    "kind": "photo",
    "size": 5542,
    "addedAt": "2026-11-14T17:59:43.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/onetrust-mark.png",
@@ -499,6 +1350,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -508,6 +1363,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -548,7 +1447,60 @@
    "kind": "photo",
    "size": 2921,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/search-console-mark.png",
@@ -561,6 +1513,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -570,6 +1526,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -579,7 +1579,60 @@
    "kind": "photo",
    "size": 1227,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/solidworks-mark.png",
@@ -592,6 +1645,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -601,6 +1658,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -615,6 +1716,10 @@
      "label": "Admin"
     },
     {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
      "label": "Home page",
      "href": "/"
     },
@@ -624,6 +1729,50 @@
     },
     {
      "label": "Journal articles"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
     }
    ]
   },
@@ -633,7 +1782,60 @@
    "kind": "photo",
    "size": 701,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/webflow-mark.svg",
@@ -641,7 +1843,60 @@
    "kind": "photo",
    "size": 287,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/wordpress-mark.svg",
@@ -649,7 +1904,60 @@
    "kind": "photo",
    "size": 1050,
    "addedAt": "2026-11-14T17:30:22.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Case studies page",
+     "href": "/case-studies"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Landing: 30% offer",
+     "href": "/lp/launch"
+    },
+    {
+     "label": "Pricing page",
+     "href": "/pricing"
+    },
+    {
+     "label": "Projects / analytics tagging",
+     "href": "/projects/analytics-tagging"
+    },
+    {
+     "label": "Projects / engineering drawings",
+     "href": "/projects/engineering-drawings"
+    },
+    {
+     "label": "Projects / web development",
+     "href": "/projects/web-development"
+    },
+    {
+     "label": "Service: Data & Analytics",
+     "href": "/services/data-analytics"
+    },
+    {
+     "label": "Service: Engineering & CAD",
+     "href": "/services/engineering"
+    },
+    {
+     "label": "Service: SEO & Ads",
+     "href": "/services/seo-ads"
+    },
+    {
+     "label": "Service: Social",
+     "href": "/services/social"
+    },
+    {
+     "label": "Service: Web Development",
+     "href": "/services/web-development"
+    },
+    {
+     "label": "Services page",
+     "href": "/services"
+    }
+   ]
   },
   {
    "path": "/assets/brands/yahoo-mark.png",

@@ -9,7 +9,7 @@ import { rimg } from '@/lib/img'
  * which holds Full HD in far fewer bytes, and as H.264 for browsers without it. Anything uploaded
  * from the admin is played as it is.
  */
-function pick(src: string, v: HTMLVideoElement) {
+export function pick(src: string, v: HTMLVideoElement) {
   if (!/^\/assets\/scenes\/[\w-]+-hd\.mp4$/.test(src)) return src
   const cut = matchMedia('(max-width: 760px)').matches ? '-sm' : ''
   const av1 = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably' ? '.av1' : ''
@@ -27,7 +27,7 @@ function pick(src: string, v: HTMLVideoElement) {
  * The still is sharp and loads first. The footage waits until the page itself has loaded, and until it
  * is nearly on screen, so it never slows anything down; slow connections keep the still.
  */
-export default function SkyVideo({ src, poster, lazy }: { src: string; poster: string; lazy?: boolean }) {
+export default function SkyVideo({ src, poster, lazy, slot }: { src: string; poster: string; lazy?: boolean; slot?: string }) {
   const box = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function SkyVideo({ src, poster, lazy }: { src: string; poster: s
 
   return (
     <>
-      <img {...rimg(poster, '100vw', 80)} alt="" {...(lazy ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} decoding="async" />
+      <img {...rimg(poster, '100vw', 80)} data-slot={slot && `${slot}-photo`} data-slot-video={slot && `${slot}-video`} alt="" {...(lazy ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} decoding="async" />
       <span ref={box} className="vid" aria-hidden="true" />
     </>
   )

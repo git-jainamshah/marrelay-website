@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import MediaCard from './MediaCard'
 import { rimg } from '@/lib/img'
+import { postPhotoKey } from '@/lib/media-slots'
 
 export type PostCard = {
   slug: string; title: string; card: string; excerpt: string; category: string
@@ -43,7 +44,7 @@ export default function JournalIndex({ posts }: { posts: PostCard[] }) {
 
       {unfiltered && featured && (
         <MediaCard href={`/blogs/${featured.slug}`} className="v-jtop" data-reveal>
-          <div className="m">{featured.photo && <img {...rimg(featured.photo, '(max-width: 760px) 100vw, 60vw')} alt="" fetchPriority="high" decoding="async" />}</div>
+          <div className="m">{featured.photo && <img {...rimg(featured.photo, '(max-width: 760px) 100vw, 60vw')} data-slot={postPhotoKey(featured.slug)} alt="" fetchPriority="high" decoding="async" />}</div>
           <div className="bd">
             <span className="tt">{featured.title}</span>
             <span className="ex">{featured.excerpt}</span>
@@ -74,7 +75,7 @@ export default function JournalIndex({ posts }: { posts: PostCard[] }) {
 export function PostTile({ p }: { p: Pick<PostCard, 'slug' | 'card' | 'category' | 'mins' | 'photo'> }) {
   return (
     <Link href={`/blogs/${p.slug}`} className="v-ptile">
-      <span className="m">{p.photo && <img {...rimg(p.photo, '(max-width: 760px) 40vw, 33vw')} alt="" loading="lazy" decoding="async" />}</span>
+      <span className="m">{p.photo && <img {...rimg(p.photo, '(max-width: 760px) 40vw, 33vw')} data-slot={postPhotoKey(p.slug)} alt="" loading="lazy" decoding="async" />}</span>
       <span className="tt">{p.card}</span>
       <span className="dd">{p.category} · {p.mins} min read</span>
     </Link>

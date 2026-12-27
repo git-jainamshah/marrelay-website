@@ -329,7 +329,7 @@ export default function FilesPage() {
               {unused(open) ? <p className="ad-mut">Safe to delete, unless you’ve shared its link in an email or ad.</p> : (
                 <ul>{open.links.slice(0, 8).map((l) => <li key={l.label}>{l.href ? <a href={l.href} target="_blank" rel="noopener">{l.label}</a> : l.label}</li>)}{open.links.length > 8 && <li>and {open.links.length - 8} more</li>}</ul>
               )}
-              {!unused(open) && open.source === 'site' && open.links.some((l) => l.label.includes(': ')) && <p className="ad-mut">To swap it, use <a href="/admin/media">Photos & videos</a>.</p>}
+              {!unused(open) && open.source === 'site' && open.links.some((l) => l.label.includes(': ')) && <p className="ad-mut">To use a different one, open the spot above and pick another.</p>}
               <div className="acts">
                 {!open.relPath.endsWith('/') && <>
                   <a className="ad-btn-ghost sm" href={open.relPath} target="_blank" rel="noopener"><ExternalLink size={14} /> Open</a>

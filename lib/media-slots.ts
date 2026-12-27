@@ -7,6 +7,9 @@
  * "media_slots") - no file copying, so it works on serverless too. The same
  * file can serve any number of slots.
  *
+ * Every picture that comes from a slot carries data-slot="<key>" on the page. That is how
+ * Admin > Photos & videos finds it, so a slot no page shows can't be edited there: remove it here.
+ *
  * Site pages resolve values server-side via getSlot()/getSlots() with the
  * default below as fallback, so the site never breaks without a database.
  */
@@ -55,7 +58,6 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'contact-sky-photo', page: 'Contact page', pageUrl: '/contact', section: 'Still shown before the sky plays', kind: 'photo', defaultPath: '/assets/scenes/pink-hd.jpg' },
   // ---- Pricing ----
   { key: 'pricing-photo', page: 'Pricing page', pageUrl: '/pricing', section: 'Any project - photo', kind: 'photo', defaultPath: '/assets/scenes/white-wall-sky.jpg' },
-  // ---- Services overview ----
   // ---- Journal: one photo per article, key is post-<slug> ----
   { key: 'post-cheapest-way-to-start-a-business-online', page: 'Journal', pageUrl: '/blogs/cheapest-way-to-start-a-business-online', section: 'Cheapest way to start online - photo', kind: 'photo', defaultPath: '/assets/scenes/white-alley.jpg' },
   { key: 'post-how-much-does-a-small-business-website-cost', page: 'Journal', pageUrl: '/blogs/how-much-does-a-small-business-website-cost', section: 'Website cost - photo', kind: 'photo', defaultPath: '/assets/scenes/blue-door.jpg' },
@@ -66,11 +68,6 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'post-dwg-vs-step-vs-stl-cad-file-formats-explained', page: 'Journal', pageUrl: '/blogs/dwg-vs-step-vs-stl-cad-file-formats-explained', section: 'CAD file formats - photo', kind: 'photo', defaultPath: '/assets/scenes/stairs-wood.jpg' },
   { key: 'post-chatgpt-ads-conversion-tracking-setup', page: 'Journal', pageUrl: '/blogs/chatgpt-ads-conversion-tracking-setup', section: 'ChatGPT ads tracking - photo', kind: 'photo', defaultPath: '/assets/scenes/path-green.jpg' },
   { key: 'post-new-ways-to-advertise-ai-assistants', page: 'Journal', pageUrl: '/blogs/new-ways-to-advertise-ai-assistants', section: 'New ways to advertise - photo', kind: 'photo', defaultPath: '/assets/scenes/boat-teal.jpg' },
-  // ---- Case studies ----
-  // ---- Project pages ----
-  { key: 'project-web-video', page: 'Project: Web Development', pageUrl: '/projects/web-development', section: 'Top banner video', kind: 'video', defaultPath: '/assets/web-dev-bg.mp4' },
-  { key: 'project-analytics-video', page: 'Project: Analytics & Tagging', pageUrl: '/projects/analytics-tagging', section: 'Top banner video', kind: 'video', defaultPath: '/assets/analytics-bg.mp4' },
-  { key: 'project-eng-video', page: 'Project: Engineering Drawings', pageUrl: '/projects/engineering-drawings', section: 'Top banner video', kind: 'video', defaultPath: '/assets/engineering-drawings-bg.mp4' },
 ]
 
 /** Media slot holding an article's photo. Empty string if the article has none yet. */

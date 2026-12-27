@@ -56,6 +56,6 @@ export async function getSitePages(): Promise<SitePage[]> {
   ]
   return pages.map((p) => {
     const n = SLOT_DEFS.filter((s) => s.pageUrl === p.path).length
-    return n ? { ...p, edit: [...(p.edit ?? []), { label: n === 1 ? '1 photo' : `${n} photos and videos`, href: '/admin/media' }] } : p
+    return n ? { ...p, edit: [...(p.edit ?? []), { label: n === 1 ? '1 photo' : `${n} photos and videos`, href: `/admin/media?page=${p.path}` }] } : p
   })
 }

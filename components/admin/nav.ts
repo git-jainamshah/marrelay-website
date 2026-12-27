@@ -32,7 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/admin/pages', label: 'Site map', icon: MapIcon, hint: 'Every page in one place, with a link to edit it', keywords: 'pages sitemap urls links check broken google' },
       { href: '/admin/announcements', label: 'Top bar & pop-up', icon: Megaphone, hint: 'The message above the menu, and the promo pop-up', keywords: 'announcement banner offer promo bar pill toggle' },
       { href: '/admin/pricing', label: 'Prices', icon: DollarSign, hint: 'Package prices shown on the site', keywords: 'pricing packages cost plans' },
-      { href: '/admin/media', label: 'Photos & videos', icon: ImageIcon, hint: 'Swap the photos and videos used on each page', keywords: 'manage media images slots hero' },
+      { href: '/admin/media', label: 'Photos & videos', icon: ImageIcon, hint: 'Open a page and swap its photos and videos', keywords: 'manage media images slots hero' },
       { href: '/admin/storage', label: 'Files', icon: HardDrive, hint: 'Space used, uploads, and every file', keywords: 'storage upload assets space usage' },
       { href: '/admin/legal', label: 'Legal pages', icon: ScrollText, hint: 'Edit the terms, privacy and cookie pages', keywords: 'policy legal tos terms privacy cookies' },
       { href: '/admin/analytics', label: 'Tracking & SEO', icon: LineChart, hint: 'Tag managers, scripts and search settings', keywords: 'gtm ga4 scripts tags robots' },

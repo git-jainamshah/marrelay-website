@@ -21,6 +21,6 @@ export const metadata: Metadata = {
 export default async function Services() {
   const slots = await getSlots()
   const pkgs = await Promise.all(SERVICES_V3.map((s) => getPackageOverrides(s.pricingKey)))
-  const items = SERVICES_V3.map((s, i) => ({ key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], price: startingPrice(pkgs[i]).price, unit: startingPrice(pkgs[i]).unit || (s.key === 'eng' ? 'per drawing' : '') }))
+  const items = SERVICES_V3.map((s, i) => ({ key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], slot: s.posterSlot, price: startingPrice(pkgs[i]).price, unit: startingPrice(pkgs[i]).unit || (s.key === 'eng' ? 'per drawing' : '') }))
   return <ServicesView items={items} />
 }

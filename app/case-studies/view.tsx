@@ -15,7 +15,7 @@ export default function CaseStudiesPageView({ slots }: { slots: SlotValues }) {
       <div className="v-cs">
         {CASES_V3.map((c, i) => (
           <MediaCard key={c.key} href={c.url} data-reveal data-delay={String(i + 1)}>
-            <div className="m"><SlotMedia src={slots[c.poster]} /></div>
+            <div className="m"><SlotMedia src={slots[c.poster]} slot={c.poster} /></div>
             <span className="tt">{c.title}</span>
             <span className="dd">{c.cat}</span>
           </MediaCard>

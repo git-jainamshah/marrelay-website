@@ -39,7 +39,10 @@ const read = (file) => {
   const text = fs.readFileSync(file, 'utf8')
   const imports = [...text.matchAll(/(?:from|import|require\(|import\()\s*['"]([^'"]+)['"]/g)].map((m) => resolve(file, m[1])).filter((p) => p && code.test(p))
   const slots = file.endsWith('lib/media-slots.ts')
-  const info = { imports, refs: slots ? [] : [...new Set(text.match(REF) || [])], prefixes: slots ? [] : [...text.matchAll(PREFIX)].map((m) => m[1]) }
+  // const B = '/assets/brands/' ... B + 'figma-mark.svg'
+  const joined = [...text.matchAll(/const (\w+) = ['"](\/assets\/[\w\-./]*\/)['"]/g)]
+    .flatMap(([, name, dir]) => [...text.matchAll(new RegExp(`\\b${name} \\+ ['"]([\\w\\-.]+)['"]`, 'g'))].map((m) => dir + m[1]))
+  const info = { imports, refs: slots ? [] : [...new Set([...(text.match(REF) || []), ...joined])], prefixes: slots ? [] : [...text.matchAll(PREFIX)].map((m) => m[1]) }
   parsed.set(file, info)
   return info
 }

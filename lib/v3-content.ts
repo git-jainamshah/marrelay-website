@@ -181,11 +181,11 @@ export const serviceByParam = (param: string) => SERVICES_V3.find((s) => s.param
 
 /** Case studies: copy for cards and navigation. The pages keep their own detailed content. */
 export const CASES_V3 = [
-  { key: 'web', cat: 'Web development', url: '/projects/web-development', slot: 'project-web-video', poster: 'case-web-photo',
+  { key: 'web', cat: 'Web development', url: '/projects/web-development', poster: 'case-web-photo',
     title: 'A website that sells, not just sits there.', desc: 'Rebuilding a slow, hard-to-edit site into a fast one the team can run themselves.' },
-  { key: 'data', cat: 'Data & analytics', url: '/projects/analytics-tagging', slot: 'project-analytics-video', poster: 'case-data-photo',
+  { key: 'data', cat: 'Data & analytics', url: '/projects/analytics-tagging', poster: 'case-data-photo',
     title: 'Stop guessing. Measure what works.', desc: 'Turning an untrusted analytics stack into accurate GA4 and server-side tagging.' },
-  { key: 'eng', cat: 'Engineering & CAD', url: '/projects/engineering-drawings', slot: 'project-eng-video', poster: 'case-eng-photo',
+  { key: 'eng', cat: 'Engineering & CAD', url: '/projects/engineering-drawings', poster: 'case-eng-photo',
     title: 'Drawings that leave no room to guess.', desc: 'Precise CAD documentation that cuts rework and helps small shops win bigger jobs.' },
 ]
 

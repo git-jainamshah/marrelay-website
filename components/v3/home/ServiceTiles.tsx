@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ViewItemList from '@/analytics/ViewItemList'
 import { rimg } from '@/lib/img'
 
-export type ServiceTile = { key: string; full: string; hook: string; url: string; price: string; unit: string; image: string }
+export type ServiceTile = { key: string; full: string; hook: string; url: string; price: string; unit: string; image: string; slot: string }
 
 /**
  * The five services as photographs: name, price, tap. On desktop the tile
@@ -16,7 +16,7 @@ export default function ServiceTiles({ items, listName }: { items: ServiceTile[]
       <div className="v-tiles" data-list-name={listName} data-reveal>
         {items.map((s) => (
           <Link key={s.key} href={s.url} data-service-key={s.key}>
-            <img {...rimg(s.image, '(max-width: 760px) 100vw, 45vw')} alt="" loading="lazy" decoding="async" />
+            <img {...rimg(s.image, '(max-width: 760px) 100vw, 45vw')} data-slot={s.slot} alt="" loading="lazy" decoding="async" />
             <span className="tx">
               <span className="nm">{s.full}</span>
               <span className="hk">{s.hook}</span>

@@ -28,7 +28,7 @@ export default async function Home() {
 
   const services: ServiceTile[] = SERVICES_V3.map((s, i) => {
     const sp = startingPrice(svcPkgs[i])
-    return { key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], price: sp.price, unit: sp.unit || (s.key === 'eng' ? 'per drawing' : '') }
+    return { key: s.key, full: s.full, hook: s.hook, url: s.url, image: slots[s.posterSlot], slot: s.posterSlot, price: sp.price, unit: sp.unit || (s.key === 'eng' ? 'per drawing' : '') }
   })
   const sprintPrice = homePkgs[0]?.price || '$2,400'
 
@@ -36,7 +36,7 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section className="v-phero v-hero v-valley" id="top">
-        <div className="sky"><SkyVideo src={slots['home-sky-video']} poster={slots['home-sky-photo']} /></div>
+        <div className="sky"><SkyVideo src={slots['home-sky-video']} poster={slots['home-sky-photo']} slot="home-sky" /></div>
         <div className="mist" aria-hidden="true"><i></i><i></i></div>
         <HeroMotion />
         <div className="v-wrap inner">
@@ -73,7 +73,7 @@ export default async function Home() {
         <div className="v-work-grid light">
           {CASES_V3.map((c, i) => (
             <MediaCard key={c.key} href={c.url} data-reveal data-delay={String(i + 1)}>
-              <div className="m"><SlotMedia src={slots[c.poster]} sizes="(max-width: 680px) 100vw, 33vw" /></div>
+              <div className="m"><SlotMedia src={slots[c.poster]} slot={c.poster} sizes="(max-width: 680px) 100vw, 33vw" /></div>
               <span className="tt">{c.title}</span>
               <span className="dd">{c.cat}</span>
             </MediaCard>

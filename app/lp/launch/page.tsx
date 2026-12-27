@@ -75,7 +75,7 @@ export default async function LaunchPage() {
       {/* HERO - the offer and the form share the first screen */}
       <section className="v-ct v-lp" id="top">
         <div className="sky">
-          <img {...rimg(slots['lp-launch-photo'])} alt="" fetchPriority="high" decoding="async" />
+          <img {...rimg(slots['lp-launch-photo'])} data-slot="lp-launch-photo" alt="" fetchPriority="high" decoding="async" />
         </div>
         <HeroMotion />
         <div className="v-wrap grid">

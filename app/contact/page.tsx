@@ -28,7 +28,7 @@ export default async function ContactPage() {
   const where = [company.addressLine1, company.addressLine2].filter(Boolean).join(', ') || 'Toronto, Canada'
   return (
     <section className="v-ct" id="form">
-      <div className="sky"><SkyVideo src={slots['contact-sky-video']} poster={slots['contact-sky-photo']} /></div>
+      <div className="sky"><SkyVideo src={slots['contact-sky-video']} poster={slots['contact-sky-photo']} slot="contact-sky" /></div>
       <HeroMotion />
       <div className="v-wrap grid">
         <div className="top">

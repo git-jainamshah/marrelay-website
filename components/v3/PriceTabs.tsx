@@ -8,7 +8,7 @@ import { PlanLink } from '@/components/services/Brief'
 
 export type PriceTab = {
   key: string; name: string; tint: string; plans: PackageOverride[]
-  img: ImgHTMLAttributes<HTMLImageElement>
+  img: ImgHTMLAttributes<HTMLImageElement> & { 'data-slot'?: string }
   /** Lead-form value and page of a single service; absent for "any project". */
   service?: string; url?: string
 }

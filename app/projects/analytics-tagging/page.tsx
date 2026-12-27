@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import AnalyticsTaggingPageView from './view'
-import { getSlot } from '@/lib/media-slots-server'
+import { getSlots } from '@/lib/media-slots-server'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
@@ -13,6 +13,5 @@ export const metadata: Metadata = {
 }
 
 export default async function AnalyticsTaggingPage() {
-  const [bannerVideo, poster] = await Promise.all([getSlot('project-analytics-video'), getSlot('case-data-photo')])
-  return <AnalyticsTaggingPageView bannerVideo={bannerVideo} poster={poster} />
+  return <AnalyticsTaggingPageView slots={await getSlots()} />
 }

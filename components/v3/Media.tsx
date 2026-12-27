@@ -110,7 +110,7 @@ export function BgVideo({ src, poster, className, minWidth }: { src: string; pos
  * Image or video for a media slot. Media slots hold a single path, so the
  * same spot can be a photo or a video depending on what the admin picks.
  */
-export function SlotMedia({ src, poster, alt = '', eager = false, sizes }: { src: string; poster?: string; alt?: string; eager?: boolean; sizes?: string }) {
+export function SlotMedia({ src, poster, alt = '', eager = false, sizes, slot }: { src: string; poster?: string; alt?: string; eager?: boolean; sizes?: string; slot?: string }) {
   if (isVideo(src)) {
     return (
       <>
@@ -119,5 +119,5 @@ export function SlotMedia({ src, poster, alt = '', eager = false, sizes }: { src
       </>
     )
   }
-  return <img {...rimg(src, sizes)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  return <img {...rimg(src, sizes)} data-slot={slot} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }
