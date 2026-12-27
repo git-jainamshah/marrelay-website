@@ -47,20 +47,33 @@ async function renewedToken(env: string): Promise<string> {
   }
 }
 
-/** Where to read the account's posts from, for whichever kind of token is set. */
-async function mediaUrl(user?: string): Promise<string | null> {
+/** The account behind the token, for reading the feed and for posting (lib/social-publish.ts). */
+export type InstagramAccount = { base: string; id: string; token: string }
+export async function instagramAccount(user?: string): Promise<InstagramAccount | null> {
   const env = process.env.INSTAGRAM_ACCESS_TOKEN?.trim()
   if (!env) return null
-  if (env.startsWith('IG')) return `${API}/me/media?fields=${encodeURIComponent(FIELDS)}&limit=12&access_token=${encodeURIComponent(await renewedToken(env))}`
+  if (env.startsWith('IG')) return { base: API, id: 'me', token: await renewedToken(env) }
   // Unified login: "me" is a system user, so find the Instagram account it was given
-  const auth = `access_token=${encodeURIComponent(env)}`
-  const r = await fetch(`${FB_API}/me/assigned_instagram_accounts?fields=id,username&${auth}`, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(4000) })
+  const r = await fetch(`${FB_API}/me/assigned_instagram_accounts?fields=id,username&access_token=${encodeURIComponent(env)}`, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(4000) })
   if (!r.ok) { console.error('instagram account: HTTP', r.status); return null }
   const { data = [] } = (await r.json()) as { data?: { id: string; username?: string }[] }
   const account = data.find((a) => a.username?.toLowerCase() === user?.toLowerCase())
   // never show another account's posts under our name
   if (!account) { console.error('instagram account: the token does not cover', user); return null }
-  return `${FB_API}/${account.id}/media?fields=${encodeURIComponent(FIELDS)}&limit=12&${auth}`
+  return { base: FB_API, id: account.id, token: env }
+}
+
+/** The Instagram profile set in Admin > Social & Instagram. */
+export async function instagramProfile() {
+  const socials = await getEnabledSocials().catch(() => [])
+  const href = socials.find((s) => /instagram\.com/i.test(s.href))?.href || SOCIALS[0].href
+  return { href, user: href.match(/instagram\.com\/([^/?#]+)/i)?.[1] || '' }
+}
+
+/** Where to read the account's posts from, for whichever kind of token is set. */
+async function mediaUrl(user?: string): Promise<string | null> {
+  const a = await instagramAccount(user)
+  return a && `${a.base}/${a.id}/media?fields=${encodeURIComponent(FIELDS)}&limit=12&access_token=${encodeURIComponent(a.token)}`
 }
 
 const slide = (m: Item): InstagramSlide => ({
@@ -105,9 +118,7 @@ async function lastGood(user: string): Promise<InstagramPost[]> {
  * and every visitor gets that same copy.
  */
 export async function getInstagram(count = 3): Promise<InstagramFeed> {
-  const socials = await getEnabledSocials().catch(() => [])
-  const href = socials.find((s) => /instagram\.com/i.test(s.href))?.href || SOCIALS[0].href
-  const user = href.match(/instagram\.com\/([^/?#]+)/i)?.[1] || ''
+  const { href, user } = await instagramProfile()
   const feed: InstagramFeed = { href, handle: user ? `@${user}` : 'on Instagram', posts: [] }
   if (!process.env.INSTAGRAM_ACCESS_TOKEN?.trim()) return feed
   try {

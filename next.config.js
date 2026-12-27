@@ -4,6 +4,13 @@ const blobStore = (process.env.BLOB_READ_WRITE_TOKEN?.split('_')[3] || process.e
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // the social graphics read these files while running, so they must ship with those functions
+    outputFileTracingIncludes: Object.fromEntries(['/social-card/*', '/api/cron/social', '/api/admin/social/**'].map((route) => [route, [
+      './lib/admin/fonts/*.ttf', './public/assets/marrelay-mark.png',
+      ...['hills-hd', 'stairs-white', 'white-forms-blue', 'sea-horizon', 'desk-window', 'drafting-hands', 'keys-door', 'road-fields'].map((f) => `./public/assets/scenes/${f}.jpg`),
+    ]])),
+  },
   images: {
     remotePatterns: blobStore ? [{ protocol: 'https', hostname: `${blobStore}.public.blob.vercel-storage.com` }] : [],
     unoptimized: false,
