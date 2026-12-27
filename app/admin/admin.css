@@ -1047,22 +1047,13 @@ body:has(.adm) { background: #fff; }
 @media (max-width: 560px) { .adm .ad-savebar .tx { flex: 1 1 calc(100% - 30px); } }
 .adm .ad-savebar:not(.on) { visibility: hidden; }
 
-/* ---- photos & videos: the page itself, with a button on each picture ---- */
+/* ---- photos & videos: the live site in a frame (its edit buttons live inside it, see PhotoEditor) ---- */
 .adm .ad-ph-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .adm .ad-ph-bar select { flex: 1 1 260px; max-width: 420px; min-width: 0; }
 .adm .ad-ph-bar > a { margin-left: auto; }
 .adm .ad-ph-stage { width: 100%; }
 .adm .ad-ph-page { position: relative; margin: 0 auto; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
-.adm .ad-ph-page iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
-.adm .ad-ph-spot { position: absolute; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 12px; cursor: pointer; transition: box-shadow .2s, background .2s; }
-.adm .ad-ph-spot button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font: 500 14px/1 var(--sans); white-space: nowrap; cursor: pointer; box-shadow: 0 4px 16px rgba(14, 14, 13, .22); }
-.adm .ad-ph-spot button span { display: none; }
-.adm .ad-ph-spot.new { box-shadow: inset 0 0 0 2px var(--brand); }
-.adm .ad-ph-spot:hover, .adm .ad-ph-spot:focus-within { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px #fff; background: rgba(255, 255, 255, .12); }
-.adm .ad-ph-spot:hover button:first-child, .adm .ad-ph-spot button:first-child:focus-visible { background: var(--ink); color: #fff; }
-.adm .ad-ph-spot:not(.tiny):hover button span, .adm .ad-ph-spot:not(.tiny) button:focus-visible span { display: inline; }
-.adm .ad-ph-spot.tiny { padding: 5px; }
-.adm .ad-ph-spot.tiny button { height: 30px; min-width: 30px; padding: 0 7px; }
+.adm .ad-ph-page iframe { display: block; border: 0; transform-origin: 0 0; }
 .adm .ad-ph-pair { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); }
 .adm .ad-ph-pair > img, .adm .ad-ph-pair > video { width: 100%; aspect-ratio: 3/2; object-fit: cover; background: var(--ink); }
 .adm .ad-ph-pair b { font-weight: 500; }
@@ -1072,3 +1063,16 @@ body:has(.adm) { background: #fff; }
 .adm .ad-ph-bar .ad-seg { flex-wrap: nowrap; }
 .adm .ad-ph-bar .ad-seg button { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .adm .ad-ph-bar .ad-seg svg { margin: 0; }
+
+/* storage against its limit */
+.adm .ad-big { flex-wrap: wrap; }
+.adm .ad-big .ad-link { margin-left: auto; }
+.adm .ad-stack .free { background: var(--paper-3); }
+.adm .ad-lines .free i { background: var(--paper-3); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.adm .ad-lines .free { padding-right: 28px; }
+.adm .ad-lines em small { display: inline-block; min-width: 76px; margin: 0; text-align: right; }
+.adm .ad-over { margin: 18px 0 0; color: var(--brand-ink); }
+@media (max-width: 560px) { .adm .ad-lines em small { min-width: 72px; } .adm .ad-big .ad-link { margin-left: 0; } }
+
+.adm .ad-ph-page iframe { transition: opacity .3s; }
+.adm .ad-ph-page.wait iframe { opacity: .35; }

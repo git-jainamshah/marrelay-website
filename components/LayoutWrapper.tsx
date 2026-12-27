@@ -10,6 +10,7 @@ import AutoTrack from '@/analytics/AutoTrack';
 import PageViews from './PageViews';
 import MobileCta from './v3/MobileCta';
 import ConsentBanner from './consent/Consent';
+import { isEditing } from '@/lib/editing';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -29,12 +30,15 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       </main>
       <Footer />
       <MobileCta />
-      <ConsentBanner />
       <RevealInit />
-      <PromoBanner />
-      <TrafficInit />
-      <AutoTrack />
-      <PageViews />
+      {/* none of these render anything on the server, so leaving them out in the editor changes no markup */}
+      {!isEditing() && <>
+        <ConsentBanner />
+        <PromoBanner />
+        <TrafficInit />
+        <AutoTrack />
+        <PageViews />
+      </>}
     </div>
   );
 }

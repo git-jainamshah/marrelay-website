@@ -6,6 +6,7 @@
  * Fire-and-forget: a tracking failure must never affect the form.
  */
 import { local, session } from '@/analytics/storage'
+import { isEditing } from './editing'
 
 const VID_KEY = 'mr_vid'
 const SID_KEY = 'mr_sid'
@@ -26,6 +27,7 @@ function ids() {
 export type FormEventKind = 'view' | 'start' | 'field' | 'error' | 'submit' | 'success'
 
 function send(body: Record<string, unknown>) {
+  if (isEditing()) return
   try {
     const payload = JSON.stringify({ ...ids(), path: location.pathname, ...body })
     if (navigator.sendBeacon) navigator.sendBeacon('/api/public/fe', new Blob([payload], { type: 'application/json' }))

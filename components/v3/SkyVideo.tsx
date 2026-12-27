@@ -9,9 +9,9 @@ import { rimg } from '@/lib/img'
  * which holds Full HD in far fewer bytes, and as H.264 for browsers without it. Anything uploaded
  * from the admin is played as it is.
  */
-export function pick(src: string, v: HTMLVideoElement) {
+export function pick(src: string, v: HTMLVideoElement, w: Window = window) {
   if (!/^\/assets\/scenes\/[\w-]+-hd\.mp4$/.test(src)) return src
-  const cut = matchMedia('(max-width: 760px)').matches ? '-sm' : ''
+  const cut = w.matchMedia('(max-width: 760px)').matches ? '-sm' : ''
   const av1 = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably' ? '.av1' : ''
   return src.replace('.mp4', `${cut}${av1}.mp4`)
 }

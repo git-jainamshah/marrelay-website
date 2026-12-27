@@ -29,7 +29,7 @@ export async function PUT(req: NextRequest) {
   if (key === 'storage') {
     if (auth.user.role !== 'admin') return NextResponse.json({ error: 'Only administrators can change the storage limit.' }, { status: 403 })
     const gb = Number(value?.limitBytes) / (1024 * 1024 * 1024)
-    if (!isFinite(gb) || gb < 0.1 || gb > 100) return NextResponse.json({ error: 'Storage limit must be between 0.1 and 100 GB.' }, { status: 400 })
+    if (!isFinite(gb) || gb < 0.099 || gb > 100) return NextResponse.json({ error: 'Storage limit must be between 0.1 and 100 GB.' }, { status: 400 })
   }
 
   let toStore = value

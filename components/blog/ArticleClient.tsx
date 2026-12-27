@@ -1,5 +1,6 @@
 'use client'
 
+import { isEditing } from '@/lib/editing'
 import { useEffect, useRef, useState } from 'react'
 import { dlPush } from '@/analytics/datalayer'
 
@@ -19,7 +20,7 @@ export default function ArticleClient({ slug, title, category, readMinutes }: Pr
 
   // Count the view + fire blog_view once per mount.
   useEffect(() => {
-    if (counted.current) return
+    if (counted.current || isEditing()) return
     counted.current = true
 
     dlPush('blog_view', {

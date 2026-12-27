@@ -145,6 +145,8 @@ export default function FilesPage() {
   const { uploads, database, missing } = data.storage
   const dbUsed = database?.used || 0
   const total = sum(data.media) + dbUsed
+  const limit = uploads.limit
+  const free = Math.max(0, limit - total)
   const uploaded = uploads.used + uploads.elsewhere
   const site = data.media.filter((f) => f.source === 'site')
   const parts = [
@@ -179,28 +181,31 @@ export default function FilesPage() {
       {tab === 'overview' && (
         <>
           <section>
-            <div className="ad-big"><b>{fmtBytes(total)}</b><span>in use</span></div>
-            <div className="ad-stack" role="img" aria-label={parts.map((p) => `${p.label} ${fmtBytes(p.bytes)}`).join(', ')}>
-              {parts.filter((p) => p.bytes).map((p) => <i key={p.key} title={`${p.label}: ${fmtBytes(p.bytes)}, ${pct(p.bytes, total)}`} style={{ flexGrow: p.bytes, background: p.color }} />)}
+            <div className="ad-big"><b>{fmtBytes(total)}</b><span>of {fmtBytes(limit)} used</span>{role === 'admin' && <button className="ad-link" onClick={() => setLimitGb(String(+(limit / GB).toFixed(2)))}>Change limit</button>}</div>
+            <div className="ad-stack" role="img" aria-label={[...parts.map((p) => `${p.label} ${fmtBytes(p.bytes)}`), `Free ${fmtBytes(free)}`].join(', ')}>
+              {parts.filter((p) => p.bytes).map((p) => <i key={p.key} title={`${p.label}: ${fmtBytes(p.bytes)}, ${pct(p.bytes, limit)} of your limit`} style={{ flexGrow: p.bytes, background: p.color }} />)}
+              {free > 0 && <i className="free" title={`Free: ${fmtBytes(free)}`} style={{ flexGrow: free }} />}
             </div>
             <ul className="ad-lines">
               {parts.map((p) => (
                 <li key={p.key}><button onClick={p.go}>
-                  <i style={{ background: p.color }} /><b>{p.label}</b><span>{p.n ? p.n.toLocaleString('en-CA') : ''}</span><em>{fmtBytes(p.bytes)}</em><ChevronRight size={16} />
+                  <i style={{ background: p.color }} /><b>{p.label}</b><span>{p.n ? p.n.toLocaleString('en-CA') : ''}</span><em>{fmtBytes(p.bytes)}<small>{pct(p.bytes, limit)}</small></em><ChevronRight size={16} />
                 </button></li>
               ))}
+              <li><div className="free"><i /><b>Free</b><em>{fmtBytes(free)}<small>{pct(free, limit)}</small></em></div></li>
             </ul>
+            {total >= limit * 0.9 && <p className="ad-over" role="status">{total > limit ? `You are ${fmtBytes(total - limit)} over your limit.` : 'You are close to your limit.'} See ways to save space below.</p>}
           </section>
 
           <section>
-            <div className="ad-files-h"><h2>Room left</h2><button className="ad-link" disabled={busy} onClick={async () => { setBusy(true); const d = await load(true); setBusy(false); if (d) toast(d.storage.uploads.error ? { kind: 'err', title: 'Partly updated', detail: d.storage.uploads.error } : { title: 'Up to date' }) }}>{busy ? 'Checking' : 'Check now'}</button></div>
+            <div className="ad-files-h"><h2>Where it’s kept</h2><button className="ad-link" disabled={busy} onClick={async () => { setBusy(true); const d = await load(true); setBusy(false); if (d) toast(d.storage.uploads.error ? { kind: 'err', title: 'Partly updated', detail: d.storage.uploads.error } : { title: 'Up to date' }) }}>{busy ? 'Checking' : 'Check now'}</button></div>
             <div className="ad-rooms">
               <div>
                 <h3>Uploads</h3>
                 {uploads.on ? <>
                   <p className="n">{fmtBytes(Math.max(0, uploads.limit - uploaded))} <span>free of {fmtBytes(uploads.limit)}</span></p>
                   <Bar used={uploaded} limit={uploads.limit} color="#3F5EA8" />
-                  <p>{fmtBytes(uploads.used)} used here{uploads.elsewhere ? `, ${fmtBytes(uploads.elsewhere)} by your other sites` : ''}. {uploads.checkedAt ? `Checked with Vercel ${fmtDate(uploads.checkedAt)}.` : ''} {role === 'admin' && <button className="ad-link" onClick={() => setLimitGb(String(uploads.limit / GB))}>Change limit</button>}</p>
+                  <p>{fmtBytes(uploads.used)} used here{uploads.elsewhere ? `, ${fmtBytes(uploads.elsewhere)} by your other sites` : ''}. {uploads.checkedAt ? `Checked with Vercel ${fmtDate(uploads.checkedAt)}.` : ''}</p>
                 </> : <>
                   <p className="n">Off</p>
                   <Bar used={0} limit={1} color="#3F5EA8" />
@@ -370,14 +375,14 @@ export default function FilesPage() {
 
       {limitGb !== null && (
         <Modal onClose={() => setLimitGb(null)}>
-          <h3>Room for uploads</h3>
-          <p className="ad-mut">Vercel’s free plan includes 1 GB, and going over it cuts off your uploads for 30 days. Raise this only after you upgrade.</p>
+          <h3>Storage limit</h3>
+          <p className="ad-mut">The graph counts photos, videos, files and the database towards this. Uploads stop here too: Vercel’s free plan includes 1 GB of them and cuts them off for 30 days if you go over, so raise it only after you upgrade.</p>
           <label className="ad-label" htmlFor="gb">Limit in GB</label>
           <input id="gb" className="ad-input" inputMode="decimal" autoFocus value={limitGb} onChange={(e) => setLimitGb(e.target.value.replace(/[^\d.]/g, ''))} />
           <div className="ad-ask"><button className="ad-btn-ghost" onClick={() => setLimitGb(null)}>Cancel</button><button className="ad-btn" disabled={busy || !(Number(limitGb) > 0)} onClick={async () => {
             setBusy(true)
             const now = await loadSetting<StorageCfg>('storage')
-            const ok = await saveSetting('storage', { ...now, limitBytes: Math.round(Number(limitGb) * GB) }, { detail: 'New uploads follow it straight away.' })
+            const ok = await saveSetting('storage', { ...now, limitBytes: Math.round(Number(limitGb) * GB) }, { detail: 'The graph and new uploads follow it straight away.' })
             setBusy(false); if (ok) { setLimitGb(null); load() }
           }}>Save</button></div>
         </Modal>

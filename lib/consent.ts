@@ -11,6 +11,7 @@
  * "2.10.i0". model: i = asked first (opt-in rules), o = on until refused.
  */
 import { dropCookies, forgetAnalytics, saveMemory } from '@/analytics/storage'
+import { EDIT_FRAME } from '@/lib/editing'
 import { REGION_COOKIE, type ConsentRegion } from '@/lib/consent-region'
 
 export const CONSENT_COOKIE = 'mr_consent'
@@ -39,7 +40,7 @@ export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell'
  * - GPC switches marketing off everywhere, also over an older yes. Only a yes given
  *   while the signal was on (last digit 1) stands.
  */
-export const CONSENT_HEAD = `(function(w,d,n){var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=r[2]==='1'||n.globalPrivacyControl===true,optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{analytics_storage:G(a),ad_storage:G(m),ad_user_data:G(m),ad_personalization:G(m),personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator);`
+export const CONSENT_HEAD = `(function(w,d,n){var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=r[2]==='1'||n.globalPrivacyControl===true,optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;if(w.name==='${EDIT_FRAME}'&&w.parent!==w){ok=true;a=m=false}w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{analytics_storage:G(a),ad_storage:G(m),ad_user_data:G(m),ad_personalization:G(m),personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator);`
 
 const STRICT: ConsentState = { region: 'gdpr', optIn: true, gpc: false, decided: false, analytics: false, marketing: false }
 

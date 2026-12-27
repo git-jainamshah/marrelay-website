@@ -1,191 +1,162 @@
 /**
- * A real, generated PDF of an invoice or receipt - not a printed web page.
- * Drawn with pdf-lib, so it is a single clean A4 page with proper margins,
- * selectable text and no browser chrome.
+ * An invoice or receipt as a real PDF, not a printed web page: the site's own typeface, selectable
+ * text, and as many A4 pages as the items need.
  */
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
+import { readFile } from 'fs/promises'
+import path from 'path'
+import fontkit from '@pdf-lib/fontkit'
+import { PDFDocument, rgb, setCharacterSpacing, type PDFFont, type PDFPage } from 'pdf-lib'
+import type { Receipt } from './receipt'
 
-const INK = rgb(0.055, 0.055, 0.051)      // #0E0E0D
-const MUT = rgb(0.416, 0.412, 0.392)      // #6A6964
-const RULE = rgb(0.847, 0.839, 0.808)     // #D8D6CE
-const RED = rgb(0.843, 0.149, 0.173)      // #D7262C
-const PAPER = rgb(0.949, 0.945, 0.925)    // #F2F1EC
+const hex = (h: string) => rgb(...([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number]))
+const INK = hex('#0E0E0D'), MUT = hex('#5E5E5E'), RULE = hex('#DEDEDE')
+const W = 595.28, H = 841.89, M = 52, R = W - M
 
-export type ReceiptData = {
-  docTitle: string
-  statusLabel: string
-  isPaid: boolean
-  invoiceNumber: string
-  issueDate: string
-  dueDate?: string
-  projectName?: string
-  company: { name: string; tagline?: string; addressLines: string[]; email?: string; phone?: string }
-  client: { title: string; contact?: string; addressLines: string[]; email?: string; phone?: string }
-  items: { description: string; quantity: number; unitPrice: number; amount: number }[]
-  currencyPrefix: string
-  subtotal: number
-  discountLabel?: string
-  discountAmount?: number
-  taxLabel: string
-  taxAmount: number
-  total: number
-  paid: number
-  balance: number
-  notes?: string
-  footerLine: string
-  contactLine: string
-  siteLine: string
-  logoPng?: Uint8Array | null
-}
-
-const A4 = { w: 595.28, h: 841.89 }
-const M = 48 // margin
-
-export async function buildReceiptPdf(d: ReceiptData): Promise<Uint8Array> {
+export async function buildReceiptPdf(d: Receipt): Promise<Uint8Array> {
   const pdf = await PDFDocument.create()
-  pdf.setTitle(`${d.docTitle} ${d.invoiceNumber}`)
+  pdf.registerFontkit(fontkit)
+  pdf.setTitle(`${d.title} ${d.number}`)
+  pdf.setAuthor(d.from.name)
   pdf.setProducer('Marrelay')
   pdf.setCreator('Marrelay')
+  const [regFile, medFile, mark] = await Promise.all([
+    readFile(path.join(process.cwd(), 'lib/admin/fonts/Geist-Regular.ttf')),
+    readFile(path.join(process.cwd(), 'lib/admin/fonts/Geist-Medium.ttf')),
+    readFile(path.join(process.cwd(), 'public/assets/marrelay-mark.png')),
+  ])
+  const reg = await pdf.embedFont(regFile, { subset: true })
+  const med = await pdf.embedFont(medFile, { subset: true })
+  const logo = await pdf.embedPng(mark)
 
-  const page = pdf.addPage([A4.w, A4.h])
-  const bold = await pdf.embedFont(StandardFonts.HelveticaBold)
-  const reg = await pdf.embedFont(StandardFonts.Helvetica)
-  const money = (n: number) => d.currencyPrefix + (Number(n) || 0).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  let page: PDFPage = pdf.addPage([W, H])
+  let y = H - M
 
-  const right = A4.w - M
-  let y = A4.h - M
-
-  const text = (s: string, x: number, yy: number, o: { font?: PDFFont; size?: number; color?: any } = {}) =>
-    page.drawText(s ?? '', { x, y: yy, font: o.font || reg, size: o.size || 10, color: o.color || INK })
-  const textR = (s: string, xR: number, yy: number, o: { font?: PDFFont; size?: number; color?: any } = {}) => {
-    const f = o.font || reg, sz = o.size || 10
-    page.drawText(s ?? '', { x: xR - f.widthOfTextAtSize(s ?? '', sz), y: yy, font: f, size: sz, color: o.color || INK })
+  type Look = { font?: PDFFont; size?: number; color?: typeof INK; right?: boolean }
+  // large type is set tight, as on the site
+  const tight = (size: number) => (size >= 30 ? -0.045 : size >= 15 ? -0.03 : -0.01) * size
+  const width = (s: string, font: PDFFont, size: number) => font.widthOfTextAtSize(s, size) + tight(size) * Math.max(0, s.length - 1)
+  const put = (s: string, x: number, yy: number, { font = reg, size = 10, color = INK, right }: Look = {}) => {
+    page.pushOperators(setCharacterSpacing(tight(size)))
+    page.drawText(s, { x: right ? x - width(s, font, size) : x, y: yy, font, size, color })
   }
-  const line = (yy: number, color = RULE, thickness = 0.75) =>
-    page.drawLine({ start: { x: M, y: yy }, end: { x: right, y: yy }, thickness, color })
-
-  /* ---- header ---- */
-  if (d.logoPng) {
-    try {
-      const img = await pdf.embedPng(d.logoPng)
-      const h = 26, w = (img.width / img.height) * h
-      page.drawImage(img, { x: M, y: y - h + 4, width: w, height: h })
-      text(d.company.name, M + w + 10, y - 12, { font: bold, size: 17 })
-      if (d.company.tagline) text(d.company.tagline, M + w + 10, y - 25, { size: 9, color: MUT })
-    } catch { text(d.company.name, M, y - 12, { font: bold, size: 17 }) }
-  } else {
-    text(d.company.name, M, y - 12, { font: bold, size: 17 })
-    if (d.company.tagline) text(d.company.tagline, M, y - 25, { size: 9, color: MUT })
-  }
-
-  textR(d.docTitle, right, y - 14, { font: bold, size: 24 })
-  textR(d.invoiceNumber, right, y - 30, { size: 9.5, color: MUT })
-  // status pill
-  const pillText = d.statusLabel.toUpperCase()
-  const pw = reg.widthOfTextAtSize(pillText, 8) + 16
-  page.drawRectangle({ x: right - pw, y: y - 50, width: pw, height: 16, color: d.isPaid ? rgb(0.874, 0.941, 0.898) : rgb(0.984, 0.851, 0.855) })
-  textR(pillText, right - 8, y - 45.5, { size: 8, font: bold, color: d.isPaid ? rgb(0.122, 0.478, 0.247) : RED })
-
-  y -= 66
-  line(y, RED, 1.5)
-  y -= 24
-
-  /* ---- parties ---- */
-  const colW = (A4.w - M * 2) / 3
-  const label = (s: string, x: number) => text(s.toUpperCase(), x, y, { size: 7.5, color: MUT })
-  label('From', M); label('Bill to', M + colW)
-  y -= 14
-
-  let ly = y, ry = y
-  text(d.company.name, M, ly, { font: bold, size: 11 }); ly -= 13
-  for (const l of [...d.company.addressLines, d.company.email, d.company.phone].filter(Boolean) as string[]) {
-    text(l, M, ly, { size: 9.5, color: MUT }); ly -= 12
-  }
-  text(d.client.title, M + colW, ry, { font: bold, size: 11 }); ry -= 13
-  for (const l of [d.client.contact, ...d.client.addressLines, d.client.email, d.client.phone].filter(Boolean) as string[]) {
-    text(l, M + colW, ry, { size: 9.5, color: MUT }); ry -= 12
-  }
-  let dy = y
-  if (d.projectName) { textR('Project', right, dy, { size: 8.5, color: MUT }); dy -= 12; textR(d.projectName, right, dy, { font: bold, size: 10 }); dy -= 15 }
-  textR('Issued', right, dy, { size: 8.5, color: MUT }); dy -= 12; textR(d.issueDate, right, dy, { size: 10 }); dy -= 15
-  if (d.dueDate) { textR('Due', right, dy, { size: 8.5, color: MUT }); dy -= 12; textR(d.dueDate, right, dy, { size: 10 }); dy -= 15 }
-
-  y = Math.min(ly, ry, dy) - 16
-
-  /* ---- items ---- */
-  const cQty = right - 230, cUnit = right - 130, cAmt = right
-  text('DESCRIPTION', M, y, { size: 7.5, color: MUT })
-  textR('QTY', cQty, y, { size: 7.5, color: MUT })
-  textR('UNIT PRICE', cUnit, y, { size: 7.5, color: MUT })
-  textR('AMOUNT', cAmt, y, { size: 7.5, color: MUT })
-  y -= 8
-  line(y, INK, 1)
-  y -= 16
-
-  for (const it of d.items) {
-    // wrap long descriptions rather than letting them collide with Qty
-    const maxW = cQty - M - 60
-    const words = String(it.description || '').split(/\s+/)
-    const lines: string[] = []
+  const line = (x: number, yy: number, color = RULE) => page.drawLine({ start: { x, y: yy }, end: { x: R, y: yy }, thickness: 0.75, color })
+  /** Break to fit, also inside a word that is wider than the column. */
+  const wrap = (s: string, max: number, size = 10, font = reg) => s.split('\n').flatMap((para) => {
+    const out: string[] = []
     let cur = ''
-    for (const w of words) {
-      const t = cur ? `${cur} ${w}` : w
-      if (reg.widthOfTextAtSize(t, 10) > maxW && cur) { lines.push(cur); cur = w } else cur = t
+    for (const word of para.split(/\s+/)) {
+      const next = cur ? `${cur} ${word}` : word
+      if (width(next, font, size) <= max) { cur = next; continue }
+      if (cur) out.push(cur)
+      cur = word
+      while (width(cur, font, size) > max) {
+        let n = cur.length - 1
+        while (n > 1 && width(cur.slice(0, n), font, size) > max) n--
+        out.push(cur.slice(0, n)); cur = cur.slice(n)
+      }
     }
-    if (cur) lines.push(cur)
-
-    text(lines[0] || '', M, y, { size: 10 })
-    textR(String(it.quantity), cQty, y, { size: 10 })
-    textR(money(it.unitPrice), cUnit, y, { size: 10 })
-    textR(money(it.amount), cAmt, y, { size: 10 })
-    for (let i = 1; i < lines.length; i++) { y -= 12; text(lines[i], M, y, { size: 10, color: MUT }) }
-    y -= 12
-    line(y + 4)
-    y -= 14
+    return [...out, cur]
+  })
+  const FLOOR = M + 44 // the footer's space
+  const room = (need: number, then?: () => void) => {
+    if (y - need >= FLOOR) return
+    page = pdf.addPage([W, H])
+    y = H - M
+    put(`${d.title} ${d.number}`, M, y - 8, { color: MUT }); y -= 44
+    then?.()
   }
 
-  /* ---- totals ---- */
-  y -= 6
-  const tl = right - 230
-  const totalRow = (k: string, v: string, o: { big?: boolean; accent?: boolean } = {}) => {
-    text(k, tl, y, { size: o.big ? 11 : 9.5, color: o.big ? INK : MUT, font: o.big ? bold : reg })
-    textR(v, right, y, { size: o.big ? 12 : 10, font: o.big ? bold : reg, color: o.accent ? RED : INK })
-    y -= o.big ? 18 : 15
-  }
-  totalRow('Subtotal', money(d.subtotal))
-  if (d.discountAmount && d.discountAmount > 0) totalRow(d.discountLabel || 'Discount', '- ' + money(d.discountAmount))
-  totalRow(d.taxLabel, money(d.taxAmount))
-  y -= 2
-  page.drawLine({ start: { x: tl, y: y + 8 }, end: { x: right, y: y + 8 }, thickness: 1, color: INK })
-  y -= 6
-  totalRow('Total', money(d.total), { big: true })
-  totalRow('Amount paid', money(d.paid))
-  totalRow('Balance due', money(d.balance), { big: true, accent: d.balance > 0.005 })
+  // ---- who it is from, and what it is ----
+  page.drawImage(logo, { x: M - 2, y: y - 22, width: 26, height: 26 })
+  put(d.from.name, M + 32, y - 14, { font: med, size: 15 })
+  put(d.number, R, y - 13, { color: MUT, right: true })
+  y -= 88
+  put(d.title, M - 2, y, { font: med, size: 46 })
+  const sw = width(d.status, reg, 11)
+  page.drawCircle({ x: R - sw - 11, y: y + 4, size: 3.2, color: hex(d.dot) })
+  put(d.status, R, y, { size: 11, right: true })
+  y -= 28
 
-  /* ---- notes + footer ---- */
-  if (d.notes) {
+  // ---- the facts, in one tinted band ----
+  const facts: [string, string][] = [[d.isPaid ? 'Paid in full' : 'Balance due', d.isPaid ? d.total : d.balance], ['Issued', d.issued], ...(d.due ? [['Due', d.due] as [string, string]] : []), ...(d.project ? [['Project', d.project] as [string, string]] : [])]
+  const first = 172, each = (R - M - first - 18) / Math.max(1, facts.length - 1)
+  const values = facts.map(([, v], i) => (i ? wrap(v, each - 12, 10.5) : [v]))
+  const tall = 58 + (Math.max(...values.map((v) => v.length)) - 1) * 13
+  page.drawRectangle({ x: M, y: y - tall, width: R - M, height: tall, color: hex(d.isPaid ? '#E1EFE8' : '#E3E4EA') })
+  let big = 19
+  while (big > 11 && width(facts[0][1], med, big) > first - 26) big--
+  facts.forEach(([k], i) => {
+    const x = M + 18 + (i ? first + (i - 1) * each : 0)
+    put(k, x, y - 21, { size: 9, color: MUT })
+    values[i].forEach((v, n) => put(v, x, y - (i ? 38 : 41) - n * 13, i ? { size: 10.5 } : { font: med, size: big }))
+  })
+  y -= tall + 34
+
+  // ---- both parties ----
+  const half = (R - M) / 2
+  const party = (label: string, p: Receipt['from'], x: number) => {
+    put(label, x, y, { size: 9, color: MUT })
+    let yy = y - 18
+    wrap(p.name, half - 20, 12, med).forEach((l) => { put(l, x, yy, { font: med, size: 12 }); yy -= 16 })
+    p.lines.flatMap((l) => wrap(l, half - 20)).forEach((l) => { put(l, x, yy, { color: MUT }); yy -= 14 })
+    return yy
+  }
+  y = Math.min(party('From', d.from, M), party('Billed to', d.to, M + half)) - 28
+
+  // ---- items ----
+  const qty = R - 210, unit = R - 105
+  const heads = () => {
+    put('Description', M, y, { size: 9, color: MUT })
+    ;([['Qty', qty], ['Unit price', unit], ['Amount', R]] as [string, number][]).forEach(([s, x]) => put(s, x, y, { size: 9, color: MUT, right: true }))
     y -= 10
-    text('NOTES', M, y, { size: 7.5, color: MUT }); y -= 13
-    const maxW = right - M
-    const words = d.notes.split(/\s+/)
-    let cur = ''
-    for (const w of words) {
-      const t = cur ? `${cur} ${w}` : w
-      if (reg.widthOfTextAtSize(t, 9.5) > maxW && cur) { text(cur, M, y, { size: 9.5, color: MUT }); y -= 12; cur = w } else cur = t
-    }
-    if (cur) { text(cur, M, y, { size: 9.5, color: MUT }); y -= 12 }
+    line(M, y, INK)
+  }
+  heads()
+  for (const it of d.items) {
+    const text = wrap(it.description, qty - M - 44, 10.5)
+    room(24 + text.length * 14, heads)
+    y -= 20
+    text.forEach((l, i) => put(l, M, y - i * 14, { size: 10.5 }))
+    put(it.quantity, qty, y, { size: 10.5, right: true })
+    put(it.unit, unit, y, { size: 10.5, right: true })
+    put(it.amount, R, y, { size: 10.5, right: true })
+    y -= (text.length - 1) * 14 + 12
+    line(M, y)
   }
 
-  // footer pinned to the bottom, so the page always looks composed
-  const fy = M + 40
-  page.drawLine({ start: { x: M, y: fy + 26 }, end: { x: right, y: fy + 26 }, thickness: 0.75, color: RULE })
-  const centre = (s: string, yy: number, o: { size?: number; color?: any; font?: PDFFont } = {}) => {
-    const f = o.font || reg, sz = o.size || 9
-    page.drawText(s, { x: (A4.w - f.widthOfTextAtSize(s, sz)) / 2, y: yy, font: f, size: sz, color: o.color || MUT })
+  // ---- sums ----
+  const rows = d.sums.length + (d.paid ? 1 : 0)
+  room(rows * 19 + 92)
+  y -= 26
+  const left = M + half
+  const sum = (k: string, v: string) => { put(k, left, y, { color: MUT }); put(v, R, y, { size: 10.5, right: true }); y -= 19 }
+  d.sums.forEach(([k, v]) => sum(k, v))
+  y += 5
+  line(left, y, INK)
+  y -= 20
+  put('Total', left, y, { font: med, size: 12 }); put(d.total, R, y, { font: med, size: 12, right: true })
+  y -= 22
+  if (d.paid) sum('Paid so far', d.paid)
+  if (d.owing || d.paid) {
+    y -= 8
+    put('Balance due', left, y, { font: med, size: 12 }); put(d.balance, R, y, { font: med, size: 19, right: true })
+    y -= 20
   }
-  centre(d.footerLine, fy + 12, { size: 9 })
-  centre(d.contactLine, fy, { size: 9 })
-  centre(d.siteLine, fy - 12, { size: 9, font: bold, color: RED })
 
+  if (d.notes) {
+    const text = wrap(d.notes, 380)
+    room(44)
+    y -= 20
+    put('Notes', M, y, { size: 9, color: MUT }); y -= 17
+    text.forEach((l) => { room(14); put(l, M, y); y -= 14 })
+  }
+
+  const all = pdf.getPages()
+  all.forEach((p, i) => {
+    page = p
+    line(M, M + 22)
+    put(`Questions? ${d.email}${d.phone ? `, ${d.phone}` : ''}`, M, M + 4, { size: 9.5, color: MUT })
+    put(all.length > 1 ? `Page ${i + 1} of ${all.length}` : d.site, R, M + 4, { size: 9.5, color: all.length > 1 ? MUT : INK, right: true })
+  })
   return pdf.save()
 }
