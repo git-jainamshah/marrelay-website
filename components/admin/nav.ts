@@ -2,7 +2,7 @@ import {
   LayoutDashboard, Image as ImageIcon, HardDrive, BarChart3, DollarSign,
   Megaphone, Users, Inbox, Building2, Share2, ScrollText,
   LineChart, PhoneCall, Presentation, Wallet, Receipt, PieChart, TrendingUp,
-  Cookie, UserX, FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, GitBranch, Map as MapIcon, Contact, FolderKanban,
+  Cookie, UserX, FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, GitBranch, Map as MapIcon, Contact, FolderKanban, CalendarClock,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -57,6 +57,12 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: '/admin/leads/marketing', label: 'Lead sources', icon: Megaphone, hint: 'Campaign and channel attribution', keywords: 'utm campaign' },
       { href: '/admin/leads/offline', label: 'Offline leads', icon: PhoneCall, hint: 'Add a lead from a call, referral or event', keywords: 'manual phone referral add lead' },
       { href: '/admin/leads/pitches', label: 'Pitches', icon: Presentation, hint: 'Proposals and pitches in flight', keywords: 'proposal deck' },
+    ],
+  },
+  {
+    label: 'Marketing',
+    items: [
+      { href: '/admin/social', label: 'Social posts', icon: CalendarClock, hint: 'Approve daily posts, answer comments, and see which posts bring leads', keywords: 'linkedin instagram facebook meta schedule content calendar publish comments' },
     ],
   },
   {
