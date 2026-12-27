@@ -3,25 +3,18 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { clearRefused, CONSENT_GROUPS, getConsent, openConsent, saveConsent, type ConsentState } from '@/lib/consent'
+import { clearRefused, CONSENT_GROUPS, consentCfg, countShown, getConsent, openConsent, saveConsent, type ConsentState } from '@/lib/consent'
+import { CONSENT_DEFAULTS, DO_NOT_SELL } from '@/lib/consent-settings'
 
-const DO_NOT_SELL = 'Do Not Sell or Share My Personal Information'
-
-// One message everywhere; only the second sentence follows the local rule. No platform
-// names here: those change, and live in CONSENT_GROUPS (lib/consent.ts), shown on /cookies.
+// One message everywhere; only the second sentence follows the local rule. The copy is edited in
+// Admin > Cookie banner. No platform names there: those change, and live in CONSENT_GROUPS, shown on /cookies.
 const EN = {
-  lead: 'We and our partners use cookies to see what works and measure our ads.',
-  optIn: 'Optional ones stay off until you accept.', optOut: 'You can say no at any time.',
-  accept: 'Accept', reject: 'Reject', choose: 'Choose', save: 'Save my choice', policy: 'Cookie Policy',
-  settings: 'Cookie Settings', close: 'Close', honored: 'Opt-out signal honored',
+  policy: 'Cookie Policy', settings: 'Cookie Settings', close: 'Close', honored: 'Opt-out signal honored',
   groups: null as null | Record<string, [string, string]>,
 }
 /** Quebec visitors whose browser is set to French read the banner in French. */
 const FR: typeof EN = {
-  lead: 'Nos partenaires et nous utilisons des témoins pour voir ce qui fonctionne et mesurer nos publicités.',
-  optIn: 'Les témoins facultatifs restent désactivés tant que vous n\'acceptez pas.', optOut: 'Vous pouvez refuser à tout moment.',
-  accept: 'Accepter', reject: 'Refuser', choose: 'Choisir', save: 'Enregistrer mon choix', policy: 'Politique sur les témoins (en anglais)',
-  settings: 'Paramètres des témoins', close: 'Fermer', honored: 'Signal de refus respecté',
+  policy: 'Politique sur les témoins (en anglais)', settings: 'Paramètres des témoins', close: 'Fermer', honored: 'Signal de refus respecté',
   groups: {
     necessary: ['Nécessaires', 'Retiennent ce choix et font fonctionner le site.'],
     analytics: ['Mesure', 'Nous montrent quelles pages sont utiles.'],
@@ -39,7 +32,11 @@ function useConsent() {
   }, [])
   return s
 }
-const isFrench = (s: ConsentState | null) => s?.region === 'quebec' && /^fr/i.test(navigator.language)
+const words = (s: ConsentState | null) => {
+  if (!s) return { ...EN, ...CONSENT_DEFAULTS.en }
+  const fr = s.region === 'quebec' && /^fr/i.test(navigator.language)
+  return fr ? { ...FR, ...consentCfg().fr } : { ...EN, ...consentCfg().en }
+}
 
 /** Shown whenever the browser sends Global Privacy Control. */
 const Honored = ({ text }: { text: string }) => (
@@ -55,7 +52,7 @@ export function ConsentChoices({ inBanner = false }: { inBanner?: boolean }) {
   const [c, setC] = useState({ analytics: false, marketing: false })
   const [saved, setSaved] = useState(false)
   useEffect(() => { if (s) setC({ analytics: s.analytics, marketing: s.marketing }) }, [s])
-  const t = isFrench(s) ? FR : EN
+  const t = words(s)
 
   return (
     <div className="v-ck-set">
@@ -93,7 +90,7 @@ export default function ConsentBanner() {
 
   useEffect(() => {
     clearRefused()
-    if (!getConsent().decided) setOpen(true)
+    if (!getConsent().decided) { setOpen(true); countShown() }
     const reopen = () => { setMore(true); setOpen(true); requestAnimationFrame(() => box.current?.focus()) }
     const close = () => setOpen(false)
     window.addEventListener('mr:consent-open', reopen)
@@ -113,14 +110,19 @@ export default function ConsentBanner() {
   }, [open, more, s])
 
   if (!open || !s) return null
-  const t = isFrench(s) ? FR : EN
+  const t = words(s)
   const policy = <Link href="/cookies">{t.policy}</Link>
-  const settings = <button type="button" className="v-ck-more" onClick={() => setMore(true)}>{s.optIn ? t.choose : 'Settings'}</button>
   // With the privacy signal on, Accept keeps marketing off; only the switch in settings turns it on.
   const accept = () => saveConsent({ analytics: true, marketing: !s.gpc }, 'accept')
   const reject = () => (s.region === 'california'
     ? saveConsent({ analytics: s.analytics, marketing: false }, 'do_not_sell')
     : saveConsent({ analytics: false, marketing: false }, 'reject'))
+  const buttons = {
+    accept: <button key="a" type="button" className="v-ck-btn yes" onClick={accept}>{t.accept}</button>,
+    // California's law sets the words on this one
+    reject: <button key="r" type="button" className="v-ck-btn no" onClick={reject}>{s.region === 'california' ? DO_NOT_SELL : t.reject}</button>,
+    choose: <button key="c" type="button" className="v-ck-more" onClick={() => setMore(true)}>{t.choose}</button>,
+  }
   // leaving the panel without saving: back to the banner if there is still a choice to make
   const leave = () => { setMore(false); if (s.decided) setOpen(false) }
 
@@ -143,9 +145,7 @@ export default function ConsentBanner() {
       </div>
       {more ? <ConsentChoices inBanner /> : (
         <div className={`row ${s.region}`}>
-          <button type="button" className="v-ck-btn yes" onClick={accept}>{t.accept}</button>
-          <button type="button" className="v-ck-btn no" onClick={reject}>{s.region === 'california' ? DO_NOT_SELL : t.reject}</button>
-          {settings}
+          {consentCfg().order.map((b) => buttons[b])}
         </div>
       )}
     </div>

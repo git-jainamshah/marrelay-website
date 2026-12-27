@@ -2464,7 +2464,11 @@
    "kind": "photo",
    "size": 367743,
    "addedAt": "2026-12-25T23:59:10.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
    "path": "/assets/scenes/sea-horizon.jpg",
@@ -2482,32 +2486,7 @@
    "addedAt": "2026-12-26T00:32:50.000Z",
    "uses": [
     {
-     "label": "Home page",
-     "href": "/"
-    },
-    {
-     "label": "Projects / web development",
-     "href": "/projects/web-development"
-    },
-    {
-     "label": "Service: Data & Analytics",
-     "href": "/services/data-analytics"
-    },
-    {
-     "label": "Service: Engineering & CAD",
-     "href": "/services/engineering"
-    },
-    {
-     "label": "Service: SEO & Ads",
-     "href": "/services/seo-ads"
-    },
-    {
-     "label": "Service: Social",
-     "href": "/services/social"
-    },
-    {
-     "label": "Service: Web Development",
-     "href": "/services/web-development"
+     "label": "Every page"
     }
    ]
   },
@@ -2533,7 +2512,11 @@
    "kind": "photo",
    "size": 235949,
    "addedAt": "2026-12-25T23:59:10.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
    "path": "/assets/scenes/stairs-wood.jpg",
@@ -2639,7 +2622,11 @@
    "kind": "photo",
    "size": 450115,
    "addedAt": "2026-12-25T22:56:27.000Z",
-   "uses": []
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
   },
   {
    "path": "/assets/web-dev-bg.mp4",

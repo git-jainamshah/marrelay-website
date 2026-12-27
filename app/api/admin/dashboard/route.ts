@@ -1,4 +1,5 @@
 import { countNewApplicants } from '@/lib/careers-store'
+import { countOpenRequests } from '@/lib/privacy-requests'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/admin/auth'
 import { ensureDb } from '@/lib/admin/db'
@@ -142,7 +143,7 @@ export async function GET(req: NextRequest) {
       totalLeads, newLeads, mediaFiles, activeScripts, tagManagers, activeUsers,
       last7, prev7, delta7: delta(last7, prev7),
       last30, prev30, delta30: delta(last30, prev30),
-      stale, blogViews, newApplicants: await countNewApplicants(),
+      stale, blogViews, newApplicants: await countNewApplicants(), dataRequests: await countOpenRequests(),
     },
     series,
     byStatus,

@@ -1,75 +1,83 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from 'react'
-import { Field } from '@/components/admin/ui'
+import { useEffect, useState, type ReactNode } from 'react'
+import Link from 'next/link'
 import PageHeader from '@/components/admin/PageHeader'
 import SaveBar from '@/components/admin/SaveBar'
 import { HistoryButton } from '@/components/admin/HistoryDrawer'
 import { loadSetting, saveSetting } from '@/lib/admin/client'
 import { MediaField } from '@/components/admin/MediaPicker'
+import { LEGAL_EMAIL } from '@/lib/legal'
 
 type Company = {
-  name: string; tagline: string
-  addressLine1: string; addressLine2: string
-  email: string; phone: string
-  logoFull: string; logoIcon: string
+  name: string; tagline: string; addressLine1: string; addressLine2: string
+  email: string; legalEmail: string; phone: string; logoFull: string; logoIcon: string
 }
+type Txt = Exclude<keyof Company, 'logoFull' | 'logoIcon'>
 
 export default function CompanyPage() {
   const [c, setC] = useState<Company | null>(null)
   const [saved, setSaved] = useState('')
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const take = (v: Company) => { const full = { ...v, legalEmail: v.legalEmail || LEGAL_EMAIL }; setC(full); setSaved(JSON.stringify(full)) }
 
-  useEffect(() => {
-    loadSetting<Company>('company').then((v) => { if (v) { setC(v); setSaved(JSON.stringify(v)) } })
-  }, [])
+  useEffect(() => { loadSetting<Company>('company').then((v) => (v ? take(v) : setFailed(true))).catch(() => setFailed(true)) }, [])
 
-  const dirty = !!c && JSON.stringify(c) !== saved
+  if (!c) return <p className="ad-mut" style={{ fontSize: 14 }}>{failed ? 'The profile could not be loaded. Refresh to try again.' : 'Loading…'}</p>
+  const dirty = JSON.stringify(c) !== saved
   async function save() {
-    if (!c) return
     setBusy(true)
     if (await saveSetting('company', c)) setSaved(JSON.stringify(c))
     setBusy(false)
   }
-
-  if (!c) return <p className="ad-mut" style={{ fontSize: 14 }}>Loading…</p>
-
-  const logoPicker = (field: 'logoFull' | 'logoIcon', label: string, hint: string) => (
-    <MediaField label={label} value={c[field]} onChange={(p) => setC({ ...c, [field]: p })} hint={hint} />
+  const field = (k: Txt, label: string, where: string, type = 'text', placeholder = '') => (
+    <div className="fl">
+      <label className="ad-label" htmlFor={`c-${k}`}>{label}</label>
+      <input id={`c-${k}`} type={type} className="ad-input" value={c[k] ?? ''} placeholder={placeholder} aria-describedby={`c-${k}-w`} onChange={(e) => setC({ ...c, [k]: e.target.value })} />
+      <small id={`c-${k}-w`}>{where}</small>
+    </div>
   )
+  const group = (title: string, children: ReactNode) => <section><h2>{title}</h2><div className="fs">{children}</div></section>
+  const place = [c.addressLine1, c.addressLine2].filter(Boolean).join(', ')
 
   return (
-    <div className="ad-page" style={{ maxWidth: 820 }}>
-      <PageHeader title="Company profile"
-        description="The company details used across the site: footer, navigation, contact info and search-engine data."
-        actions={<HistoryButton settingKey="company" onRestored={(v) => { setC(v); setSaved(JSON.stringify(v)) }} />} />
-
-      <div className="ad-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
-        <Field label="Company name">
-          <input className="ad-input" value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} />
-        </Field>
-        <Field label="Tagline">
-          <input className="ad-input" value={c.tagline} onChange={(e) => setC({ ...c, tagline: e.target.value })} />
-        </Field>
-        <Field label="Address line 1">
-          <input className="ad-input" value={c.addressLine1} onChange={(e) => setC({ ...c, addressLine1: e.target.value })} />
-        </Field>
-        <Field label="Address line 2">
-          <input className="ad-input" value={c.addressLine2} onChange={(e) => setC({ ...c, addressLine2: e.target.value })} />
-        </Field>
-        <Field label="Contact email">
-          <input type="email" className="ad-input" value={c.email} onChange={(e) => setC({ ...c, email: e.target.value })} />
-        </Field>
-        <Field label="Contact phone">
-          <input className="ad-input" value={c.phone} onChange={(e) => setC({ ...c, phone: e.target.value })} placeholder="+1 (___) ___-____" />
-        </Field>
-        <div style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 18 }}>
-          {logoPicker('logoFull', 'Full logo', 'Wide logo - used for link previews & sharing.')}
-          {logoPicker('logoIcon', 'Icon / mark', 'Square mark - used in the navigation bar and footer.')}
+    <div className="ad-page ad-co">
+      <PageHeader title="Company profile" description="Change it once here and it changes across the whole site."
+        actions={<HistoryButton settingKey="company" onRestored={take} />} />
+      <div className="cols">
+        <div>
+          {group('Name', <>
+            {field('name', 'Company name', 'Footer, invoices and Google')}
+            {field('tagline', 'Tagline', 'Next to the logo, at the top of every page')}
+          </>)}
+          {group('How people reach you', <>
+            {field('email', 'Main email', 'Contact page, footer, careers and invoices', 'email')}
+            {field('legalEmail', 'Legal and privacy email', 'Legal pages and data deletion requests', 'email')}
+            {field('phone', 'Phone', 'Contact page and footer. Leave empty to hide it.', 'tel', '+1 (___) ___-____')}
+          </>)}
+          {group('Where you are', <>
+            {field('addressLine1', 'City or street', 'Contact page, footer and invoices')}
+            {field('addressLine2', 'Country', 'Shown after the city')}
+          </>)}
+          {group('Logos', <>
+            <MediaField label="Symbol, square" value={c.logoIcon} onChange={(p) => setC({ ...c, logoIcon: p })} hint="Top menu and footer." />
+            <MediaField label="Full logo, wide" value={c.logoFull} onChange={(p) => setC({ ...c, logoFull: p })} hint="Google and shared links." />
+          </>)}
         </div>
+        <aside aria-label="Preview">
+          <span className="ad-soft">Preview</span>
+          <div className="shown">
+            <div className="top"><img src={c.logoIcon || '/assets/marrelay-mark.png'} alt="" /><b>{c.name || 'Your name'}</b><small>{c.tagline}</small></div>
+            <p className="big">{c.email}</p>
+            <p>{c.phone}{c.phone && <br />}{place}</p>
+            <p className="end">Legal and privacy: {c.legalEmail}</p>
+          </div>
+          <p className="ad-mut">Social links are in <Link href="/admin/socials">Social & Instagram</Link>.</p>
+        </aside>
       </div>
-      <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={() => saved && setC(JSON.parse(saved))} label="Save profile" />
+      <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={() => setC(JSON.parse(saved))} label="Save profile" />
     </div>
   )
 }

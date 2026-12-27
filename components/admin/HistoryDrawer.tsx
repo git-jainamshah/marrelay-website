@@ -28,7 +28,8 @@ function summarize(key: SettingKey, v: any): string {
         return Array.isArray(v) ? v.map((s: any) => `${s.platform}${s.enabled ? '' : ' (hidden)'}`).join(', ').slice(0, 140) : ''
       case 'legal_terms':
       case 'legal_privacy':
-      case 'legal_cookies': {
+      case 'legal_cookies':
+      case 'legal_deletion': {
         const text = String(v?.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
         return `${text.length.toLocaleString()} characters · "${text.slice(0, 90)}…"`
       }

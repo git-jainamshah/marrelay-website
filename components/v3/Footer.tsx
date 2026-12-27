@@ -87,6 +87,13 @@ export default function Footer() {
               <Link href="/contact">Contact us</Link>
             </div>
             <div>
+              <span className="v-label">Legal</span>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/cookies">Cookie Policy</Link>
+              <Link href="/terms">Terms &amp; Conditions</Link>
+              <Link href="/data-deletion">Delete my data</Link>
+            </div>
+            <div>
               <span className="v-label">Contact</span>
               <a href={`mailto:${email}`}>{email}</a>
               {company.phone && <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>{company.phone}</a>}
@@ -104,12 +111,7 @@ export default function Footer() {
 
           <div className="v-foot-base">
             <span className="mk"><img src={company.logoIcon || '/assets/marrelay-mark.png'} alt="" />© {new Date().getFullYear()} {company.name}. Fixed-price digital studio, Toronto.</span>
-            <nav aria-label="Legal">
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="/cookies">Cookie Policy</Link>
-              <Link href="/terms">Terms &amp; Conditions</Link>
-              <ConsentLink />
-            </nav>
+            <nav aria-label="Cookies"><ConsentLink /></nav>
           </div>
         </div>
       </footer>

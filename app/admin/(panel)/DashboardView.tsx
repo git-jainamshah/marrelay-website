@@ -19,7 +19,7 @@ type Stats = {
   kpis: {
     totalLeads: number; newLeads: number; mediaFiles: number; activeScripts: number; tagManagers: number; activeUsers: number
     last7: number; prev7: number; delta7: number | null; last30: number; prev30: number; delta30: number | null
-    stale: number; blogViews: number; newApplicants?: number
+    stale: number; blogViews: number; newApplicants?: number; dataRequests?: number
   }
   series: { date: string; value: number }[]
   byChannel: { label: string; value: number }[]
@@ -78,6 +78,12 @@ export default function DashboardView({ firstName, role }: { firstName: string; 
       {k && k.stale > 0 && (
         <Link href="/admin/leads?status=new" className="ad-attn">
           <b>{k.stale} lead{k.stale === 1 ? '' : 's'} still marked New after 48 hours.</b> Worth a reply before they go cold. <ArrowRight size={14} />
+        </Link>
+      )}
+
+      {k && (k.dataRequests ?? 0) > 0 && (role === 'admin' || role === 'editor') && (
+        <Link href="/admin/data-requests" className="ad-attn">
+          <b>{k.dataRequests} {k.dataRequests === 1 ? 'person is' : 'people are'} waiting for you to delete their data.</b> <ArrowRight size={14} />
         </Link>
       )}
 

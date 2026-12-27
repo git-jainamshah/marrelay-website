@@ -2,7 +2,7 @@ import {
   LayoutDashboard, Image as ImageIcon, HardDrive, BarChart3, DollarSign,
   Megaphone, Users, Inbox, Building2, Share2, ScrollText,
   LineChart, PhoneCall, Presentation, Wallet, Receipt, PieChart, TrendingUp,
-  FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, GitBranch, Map as MapIcon, Contact, FolderKanban,
+  Cookie, UserX, FileText, Briefcase, Workflow, UserCog, History, Activity, Filter, BellRing, GitBranch, Map as MapIcon, Contact, FolderKanban,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -30,11 +30,14 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Website',
     items: [
       { href: '/admin/pages', label: 'Site map', icon: MapIcon, hint: 'Every page in one place, with a link to edit it', keywords: 'pages sitemap urls links check broken google' },
+      { href: '/admin/company', label: 'Company profile', icon: Building2, hint: 'Name, contact details, address and logos', keywords: 'email phone address logo tagline' },
       { href: '/admin/announcements', label: 'Top bar & pop-up', icon: Megaphone, hint: 'The message above the menu, and the promo pop-up', keywords: 'announcement banner offer promo bar pill toggle' },
       { href: '/admin/pricing', label: 'Prices', icon: DollarSign, hint: 'Package prices shown on the site', keywords: 'pricing packages cost plans' },
       { href: '/admin/media', label: 'Photos & videos', icon: ImageIcon, hint: 'Open a page and swap its photos and videos', keywords: 'manage media images slots hero' },
       { href: '/admin/storage', label: 'Files', icon: HardDrive, hint: 'Space used, uploads, and every file', keywords: 'storage upload assets space usage' },
-      { href: '/admin/legal', label: 'Legal pages', icon: ScrollText, hint: 'Edit the terms, privacy and cookie pages', keywords: 'policy legal tos terms privacy cookies' },
+      { href: '/admin/legal', label: 'Legal pages', icon: ScrollText, hint: 'Privacy, cookies, terms and data deletion', keywords: 'policy legal tos terms privacy cookies' },
+      { href: '/admin/consent', label: 'Cookie banner', icon: Cookie, hint: 'The words, the buttons, Google consent and how people answer', keywords: 'consent gdpr gpc opt in opt out onetrust cookiebot gcm' },
+      { href: '/admin/data-requests', label: 'Deletion requests', icon: UserX, hint: 'People who asked you to delete their data', keywords: 'privacy gdpr erase data deletion right to be forgotten' },
       { href: '/admin/analytics', label: 'Tracking & SEO', icon: LineChart, hint: 'Tag managers, scripts and search settings', keywords: 'gtm ga4 scripts tags robots' },
     ],
   },
@@ -70,7 +73,6 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Settings',
     items: [
-      { href: '/admin/company', label: 'Company profile', icon: Building2, hint: 'Name, address, contact details, logos' },
       { href: '/admin/socials', label: 'Social & Instagram', icon: Share2, hint: 'Social links on the site, and the Instagram feed', keywords: 'instagram linkedin feed token' },
       { href: '/admin/notifications', label: 'Lead alerts', icon: BellRing, hint: 'Email the team when a lead arrives', keywords: 'email notification alert outlook microsoft 365 new lead' },
       { href: '/admin/users', label: 'Team access', icon: Users, hint: 'Who can sign in and what they can do', keywords: 'team roles permissions invite' },
@@ -95,8 +97,8 @@ export function visibleGroups(role: string): NavGroup[] {
     } else if (role === 'leads_view' || role === 'leads_edit') {
       items = items.filter((i) => i.href === '/admin' || i.href === '/admin/account' || i.href.startsWith('/admin/analytics/') || isLeads(i.href))
     } else {
-      // applicants are personal details: admins and editors only
-      items = items.filter((i) => !i.href.startsWith('/admin/users') && i.href !== '/admin/versions' && !isFinance(i.href) && (role === 'editor' || i.href !== '/admin/careers/applicants'))
+      // applicants and deletion requests are personal details: admins and editors only
+      items = items.filter((i) => !i.href.startsWith('/admin/users') && i.href !== '/admin/versions' && !isFinance(i.href) && (role === 'editor' || (i.href !== '/admin/careers/applicants' && i.href !== '/admin/data-requests')))
     }
     return { ...g, items }
   }).filter((g) => g.items.length > 0)

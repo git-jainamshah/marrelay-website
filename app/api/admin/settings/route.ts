@@ -4,6 +4,10 @@ import { getSetting, setSetting, audit, recordSettingVersion } from '@/lib/admin
 import { requireUser, requireEditor } from '@/lib/admin/auth'
 import { isSettingKey } from '@/lib/admin/settings-keys'
 import { SETTING_DEFAULTS } from '@/lib/admin/setting-defaults'
+import { cleanConsentCfg } from '@/lib/consent-settings'
+import { builtInLegal, cleanLegal, isLegalKey, LEGAL_EMAIL, readLegal } from '@/lib/legal'
+import { COMPANY_DEFAULTS } from '@/lib/site-config'
+import { EMAIL_RE } from '@/lib/form-validate'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -15,7 +19,10 @@ export async function GET(req: NextRequest) {
   if (!isSettingKey(key)) return NextResponse.json({ error: 'Unknown setting.' }, { status: 400 })
   // Keys added after the database was created have never been seeded, so fall
   // back to the shipped default rather than handing the admin a null.
-  const value = (await getSetting(key)) ?? SETTING_DEFAULTS[key] ?? null
+  const saved = (await getSetting<any>(key)) ?? SETTING_DEFAULTS[key] ?? null
+  const value = isLegalKey(key) ? readLegal(key, saved)
+    : key === 'consent' ? cleanConsentCfg(saved)
+      : key === 'company' ? { ...COMPANY_DEFAULTS, ...saved, legalEmail: saved?.legalEmail || LEGAL_EMAIL } : saved
   return NextResponse.json({ key, value })
 }
 
@@ -33,10 +40,15 @@ export async function PUT(req: NextRequest) {
   }
 
   let toStore = value
-  if (key.startsWith('legal_')) {
-    const { sanitizeHtml } = require('@/lib/admin/legal-defaults') as typeof import('@/lib/admin/legal-defaults')
-    // Any edit auto-refreshes the "Last updated" date
-    toStore = { html: sanitizeHtml(value?.html ?? ''), updatedAt: new Date().toISOString() }
+  if (isLegalKey(key)) {
+    // Any edit refreshes the "Updated" date
+    toStore = { ...cleanLegal(value, builtInLegal(key)), updatedAt: new Date().toISOString() }
+    if (!toStore.html) return NextResponse.json({ error: 'The page needs some text.' }, { status: 400 })
+  }
+  if (key === 'consent') toStore = cleanConsentCfg(value)
+  if (key === 'company') {
+    if (!value?.name?.trim()) return NextResponse.json({ error: 'The company needs a name.' }, { status: 400 })
+    if (!EMAIL_RE.test(value?.email ?? '') || !EMAIL_RE.test(value?.legalEmail ?? '')) return NextResponse.json({ error: 'Both email addresses need to be complete.' }, { status: 400 })
   }
 
   // Version first (captures the pre-change baseline on the very first edit), then write.

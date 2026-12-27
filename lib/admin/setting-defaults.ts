@@ -8,9 +8,10 @@
  *
  * Plain data only - no database imports - so client code can use it too.
  */
-import { COOKIES_DEFAULT_DATE, COOKIES_DEFAULT_HTML } from './legal-defaults'
+import { CONSENT_DEFAULTS } from '../consent-settings'
+
 export const SETTING_DEFAULTS: Record<string, unknown> = {
-  legal_cookies: { html: COOKIES_DEFAULT_HTML, updatedAt: COOKIES_DEFAULT_DATE },
+  consent: CONSENT_DEFAULTS,
   lead_alerts: {
     enabled: true,
     from: 'hello@marrelay.com',

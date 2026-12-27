@@ -50,9 +50,9 @@ export async function getSitePages(): Promise<SitePage[]> {
     })),
     { path: '/lp/launch', title: 'Launch offer', group: 'Campaigns', why: 'For ads only, so it stays out of search on purpose.' },
     { path: '/privacy', title: 'Privacy Policy', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL] },
-    { path: '/cookies', title: 'Cookie Policy', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL] },
+    { path: '/cookies', title: 'Cookie Policy', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL, { label: 'Banner', href: '/admin/consent' }] },
     { path: '/terms', title: 'Terms & Conditions', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL] },
-    { path: '/data-deletion', title: 'Data deletion', group: 'Legal', search: m(0.2) },
+    { path: '/data-deletion', title: 'Delete my data', group: 'Legal', search: m(0.2), edit: [LEGAL, { label: 'Requests', href: '/admin/data-requests' }] },
   ]
   return pages.map((p) => {
     const n = SLOT_DEFS.filter((s) => s.pageUrl === p.path).length

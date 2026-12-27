@@ -27,7 +27,7 @@ import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'
 import { SITE_URL, isProduction } from '@/lib/env'
-import { CONSENT_HEAD } from '@/lib/consent'
+import { consentHead } from '@/lib/consent'
 
 // ISR: pages stay statically served (fast) but refresh within 60s, so
 // admin changes (scripts, pricing, announcement copy) go live within a minute.
@@ -169,8 +169,8 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   // Admin-managed company profile + socials feed the structured data
-  const { getCompany, getEnabledSocials } = require('@/lib/site-config') as typeof import('@/lib/site-config')
-  const [company, socials] = await Promise.all([getCompany(), getEnabledSocials()])
+  const { getCompany, getConsentCfg, getEnabledSocials } = require('@/lib/site-config') as typeof import('@/lib/site-config')
+  const [company, socials, consentCfg] = await Promise.all([getCompany(), getEnabledSocials(), getConsentCfg()])
   const orgLd = buildOrgLd(company, socials.map((s) => s.href))
 
   return (
@@ -181,7 +181,7 @@ export default async function RootLayout({
     >
       <head>
         {/* Consent defaults (all denied) must run before Tag Manager. */}
-        <script dangerouslySetInnerHTML={{ __html: CONSENT_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: consentHead(consentCfg) }} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />

@@ -151,6 +151,11 @@ export const SEARCH_INDEX: SearchDoc[] = [
     description: 'The cookies we use and how to change your choice.',
     keywords: ['cookies', 'cookie policy', 'consent', 'privacy', 'legal'],
   },
+  {
+    title: 'Delete my data', url: '/data-deletion', section: 'Legal',
+    description: 'Ask us to delete the personal information we hold about you.',
+    keywords: ['delete my data', 'data deletion', 'erase', 'privacy', 'personal information', 'gdpr', 'legal'],
+  },
 ]
 
 /** Score + rank docs for a query. Higher score = better match. */

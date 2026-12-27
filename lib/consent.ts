@@ -2,7 +2,7 @@
  * Cookie consent, Marrelay's own. Replaces Cookiebot.
  *
  * 1. middleware.ts sets `mr_region`: which rules apply, and the GPC signal.
- * 2. CONSENT_HEAD, the first script in <head>, turns that plus any saved choice
+ * 2. consentHead(), the first script in <head>, turns that plus any saved choice
  *    into window.mrConsent. Everything else reads that one object: Google
  *    Consent Mode, the Tag Manager loader, our own analytics and the banner.
  * 3. saveConsent() records a choice and tells them all.
@@ -12,6 +12,7 @@
  */
 import { dropCookies, forgetAnalytics, saveMemory } from '@/analytics/storage'
 import { EDIT_FRAME } from '@/lib/editing'
+import { SIGNALS, type ConsentCfg } from '@/lib/consent-settings'
 import { REGION_COOKIE, type ConsentRegion } from '@/lib/consent-region'
 
 export const CONSENT_COOKIE = 'mr_consent'
@@ -26,7 +27,7 @@ export type ConsentState = Consent & {
   region: ConsentRegion
   /** true where the law wants a yes first: Quebec, EU, UK */
   optIn: boolean
-  /** the browser sends Global Privacy Control */
+  /** the browser sends Global Privacy Control, and the admin has not switched it off */
   gpc: boolean
   /** the visitor has made a choice that still counts here */
   decided: boolean
@@ -40,7 +41,7 @@ export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell'
  * - GPC switches marketing off everywhere, also over an older yes. Only a yes given
  *   while the signal was on (last digit 1) stands.
  */
-export const CONSENT_HEAD = `(function(w,d,n){var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=r[2]==='1'||n.globalPrivacyControl===true,optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;if(w.name==='${EDIT_FRAME}'&&w.parent!==w){ok=true;a=m=false}w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};w.gtag('consent','default',{analytics_storage:G(a),ad_storage:G(m),ad_user_data:G(m),ad_personalization:G(m),personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted'});w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator);`
+export const consentHead = (cfg: ConsentCfg) => `(function(w,d,n,cfg){w.mrConsentCfg=cfg;var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=cfg.gpc&&(r[2]==='1'||n.globalPrivacyControl===true),optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;if(w.name==='${EDIT_FRAME}'&&w.parent!==w){ok=true;a=m=false}w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};var S={};Object.keys(cfg.gcm).forEach(function(k){var v=cfg.gcm[k];S[k]=G(v==='always'||(v==='analytics'&&a)||(v==='marketing'&&m))});w.gtag('consent','default',S);w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator,${JSON.stringify(cfg).replace(/</g, '\\u003c')});`
 
 const STRICT: ConsentState = { region: 'gdpr', optIn: true, gpc: false, decided: false, analytics: false, marketing: false }
 
@@ -51,6 +52,27 @@ export function getConsent(): ConsentState {
 
 const word = (b: boolean) => (b ? 'granted' : 'denied')
 
+/** The settings this page was built with. */
+export const consentCfg = (): ConsentCfg => (window as any).mrConsentCfg
+/** The visitor's choice in Google's terms, by the admin's mapping. */
+const googleState = (c: Consent) => Object.fromEntries(SIGNALS.map((s) => {
+  const rule = consentCfg().gcm[s]
+  return [s, word(rule === 'always' || (rule !== 'never' && c[rule]))]
+}))
+
+/** Add one to the tally in Admin > Cookie banner. */
+const post = (body: object) => { fetch('/api/public/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {}) }
+let counted = false
+/** The banner is counted once per arrival: not on a reload or a second page. Needs nothing saved on the device. */
+export function countShown() {
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  let inside = false
+  try { inside = new URL(document.referrer).host === location.host } catch { /* no referrer */ }
+  if (counted || inside || (nav && nav.type !== 'navigate')) return
+  counted = true
+  post({ what: 'shown' })
+}
+
 /** Remove what is not allowed, including anything saved on an earlier visit. */
 export function clearRefused(c: Consent = getConsent()) {
   if (!c.analytics) forgetAnalytics()
@@ -58,8 +80,8 @@ export function clearRefused(c: Consent = getConsent()) {
 }
 
 /**
- * Record a choice. Returns nothing; the page reloads when something that was
- * already running is switched off, because a loaded script cannot be unloaded.
+ * Record a choice. Unless the admin chose otherwise, the page reloads when something
+ * that was already running is switched off, because a loaded script cannot be unloaded.
  */
 export function saveConsent(c: Consent, source: ConsentSource) {
   const w = window as any
@@ -68,19 +90,21 @@ export function saveConsent(c: Consent, source: ConsentSource) {
   const secure = location.protocol === 'https:' ? '; Secure' : ''
   document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${consentMaxAge(value)}; SameSite=Lax${secure}`
   // Safari shortens cookies set by scripts to a week, so the server sets it again.
-  fetch('/api/public/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value }), keepalive: true }).catch(() => {})
+  const answer = source === 'accept' ? 'yes' : source !== 'settings' ? 'no' : c.analytics && c.marketing ? 'yes' : c.analytics || c.marketing ? 'some' : 'no'
+  post({ value, what: before.decided ? `later_${answer}` : answer })
   w.mrConsent = { ...before, ...c, decided: true }
 
-  const state = {
-    analytics_storage: word(c.analytics), ad_storage: word(c.marketing),
-    ad_user_data: word(c.marketing), ad_personalization: word(c.marketing),
-  }
+  const state = googleState(c)
+  const { reload } = consentCfg()
+  const changed = before.analytics !== c.analytics || before.marketing !== c.marketing
+  const lost = (before.analytics && !c.analytics) || (before.marketing && !c.marketing)
+  const restart = (reload === 'always' && changed) || (reload === 'withdraw' && lost)
   const details = {
     consent_source: source, consent_decided: true,
     consent_analytics: word(c.analytics), consent_marketing: word(c.marketing),
     consent_groups: `,C0001,${c.analytics ? 'C0002,' : ''}${c.marketing ? 'C0004,' : ''}`,
   }
-  if ((c.analytics || c.marketing) && w.mrTags?.length) {
+  if ((c.analytics || c.marketing) && w.mrTags?.length && !restart) {
     // Tag Manager has not loaded yet: start it with this choice already in place,
     // exactly like a returning visitor, so this page's own view is counted too.
     const first = w.dataLayer.find((e: any) => e?.[0] === 'consent' && e[1] === 'default')
@@ -93,7 +117,7 @@ export function saveConsent(c: Consent, source: ConsentSource) {
   if (c.analytics) saveMemory()
   clearRefused(c)
 
-  if ((before.analytics && !c.analytics) || (before.marketing && !c.marketing)) {
+  if (restart) {
     // a moment for the update to reach the tags that are still running
     setTimeout(() => location.reload(), 150)
     return
