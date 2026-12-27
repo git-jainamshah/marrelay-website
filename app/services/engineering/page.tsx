@@ -4,7 +4,7 @@ import { mergePackages } from '@/lib/pricing'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Engineering & CAD Drafting in Toronto',
+  title: 'CAD Drafting & Engineering Drawings in Toronto',
   description:
     'Toronto CAD drafting and engineering. Mechanical drafting, blueprints and 3D modelling for founders, fabricators and contractors.',
   alternates: { canonical: '/services/engineering' },

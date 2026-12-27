@@ -41,8 +41,8 @@ export default async function Home() {
         <HeroMotion />
         <div className="v-wrap inner">
           <h1 data-reveal="focus">
-            <span>Websites, data and</span>
-            <span>marketing, for one</span>
+            <span>Websites, data and </span>
+            <span>marketing, for one </span>
             <span>fixed price.</span>
           </h1>
           <div className="foot" data-reveal data-delay="4">
@@ -58,7 +58,7 @@ export default async function Home() {
       {/* SERVICES */}
       <section id="what" className="v-wrap v-sec">
         <div className="v-head" data-reveal>
-          <h2 className="v-h2"><span>Five disciplines.</span><span>One small team.</span></h2>
+          <h2 className="v-h2"><span>Five disciplines. </span><span>One small team.</span></h2>
           <Link href="/pricing" className="v-link">Compare pricing →</Link>
         </div>
         <ServiceTiles items={services} listName="Home services" />

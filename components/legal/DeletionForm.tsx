@@ -2,7 +2,11 @@
 
 import { useState, type FormEvent } from 'react'
 import { local } from '@/analytics/storage'
+import { trackFormFailed, trackFormSent } from '@/analytics/events'
 import { checkEmail, normalizeEmail, tidy } from '@/lib/form-validate'
+
+// counted only as "a request was sent": who asked is never passed to analytics
+const ID = { formId: 'data-deletion-form', formType: 'privacy' }
 
 /** The request form on /data-deletion. Asks only for what we need to find someone. */
 export default function DeletionForm({ email: to }: { email: string }) {
@@ -26,6 +30,8 @@ export default function DeletionForm({ email: to }: { email: string }) {
     try {
       const r = await fetch('/api/data-deletion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, email: normalizeEmail(v.email), visitorId }) })
       setWhy(r.ok ? '' : (await r.json().catch(() => ({}))).error || '')
+      if (r.ok) trackFormSent(ID)
+      else trackFormFailed({ ...ID, status: r.status })
       setState(r.ok ? 'done' : 'failed')
     } catch { setWhy(''); setState('failed') }
   }

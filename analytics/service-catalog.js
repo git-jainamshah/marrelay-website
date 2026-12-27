@@ -73,9 +73,13 @@ export function buildItems(services, totalValue) {
   }))
 }
 
+// the page data calls engineering 'eng'
+const ALIAS = { eng: 'engineering' }
+export const serviceId = (key) => ALIAS[key] || key
+
 /** Single item for a service page (view_item / select_item). */
 export function itemForService(serviceKey, value) {
-  const base = SERVICE_CATALOG[serviceKey]
+  const base = SERVICE_CATALOG[serviceId(serviceKey)]
   if (!base) return null
   return { ...base, price: money(value != null ? value : DEFAULT_VALUE), quantity: 1 }
 }

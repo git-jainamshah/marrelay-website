@@ -301,8 +301,7 @@ Cookiebot tag and cancel the plan.
 
 ## Version history
 
-Admin > Settings > Version history (`/admin/versions`, admins only). It replaced a separate dashboard, so
-`VC_ADMIN_PASSWORD` can be deleted from Vercel once this version is live.
+Admin > Settings > Version history (`/admin/versions`, admins only).
 
 - **Website versions** come from GitHub, using the repository name Vercel supplies. Going back is done with Vercel's
   Instant Rollback; the screen gives the steps for each version. It never changes git.

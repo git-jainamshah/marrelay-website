@@ -10,13 +10,13 @@ import { rimg } from '@/lib/img'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Pricing',
+  title: 'Website, SEO & Analytics Pricing in CAD',
   description:
     'Fixed-price packages for web development, data and analytics, social, SEO and ads, and engineering. A 1-page proposal in 3 working days.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     images: OG_IMAGES,
-    title: 'Marrelay - Pricing',
+    title: 'Website, SEO & Analytics Pricing in CAD | Marrelay',
     description:
       'Fixed-price packages for web development, data & analytics, social, SEO & ads, and engineering. No sales calls required.',
     url: '/pricing',

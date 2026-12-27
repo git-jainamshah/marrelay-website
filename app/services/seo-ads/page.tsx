@@ -4,9 +4,9 @@ import { mergePackages } from '@/lib/pricing'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'SEO & Google Ads in Toronto',
+  title: 'SEO & Google Ads Services in Toronto',
   description:
-    'Toronto SEO and paid ads. Technical SEO, content, and paid search & social that compound - qualified leads at a falling cost, with the math shown weekly.',
+    'Toronto SEO and paid ads. Technical SEO, content, Google Ads and paid social, judged on cost per customer and reported every week.',
   alternates: { canonical: '/services/seo-ads' },
   openGraph: { url: '/services/seo-ads', images: OG_IMAGES },
 }

@@ -11,13 +11,13 @@ import { OG_IMAGES } from '@/lib/og'
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Journal: Web, Analytics & SEO Guides',
   description:
     'Practical guides on analytics, web performance, and engineering/CAD for small and mid-size businesses. Written to be used, not skimmed.',
   alternates: { canonical: '/blogs' },
   openGraph: {
     images: OG_IMAGES,
-    title: 'Marrelay - Blog',
+    title: 'Journal: Web, Analytics & SEO Guides | Marrelay',
     description: 'Practical guides on analytics, web performance, and engineering/CAD for small and mid-size businesses.',
     url: '/blogs',
   },

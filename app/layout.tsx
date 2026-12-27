@@ -36,23 +36,12 @@ export const revalidate = 60
 const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Marrelay - Fixed-Price Web, Data & SEO Studio in Toronto',
-    template: 'Marrelay - %s',
+    default: 'Fixed-Price Web, Data & SEO Studio in Toronto | Marrelay',
+    // the subject first: search results cut the end off, not the start
+    template: '%s | Marrelay',
   },
   description:
     'Marrelay is a Toronto digital studio. Websites, data, SEO, social and CAD for startups in Canada and the US, at one fixed price. Book a free call.',
-  keywords: [
-    'Marrelay',
-    'Marrelay digital studio',
-    'digital studio Toronto',
-    'fixed price web design',
-    'web development Toronto',
-    'startup web design Canada',
-    'data analytics setup',
-    'SEO and Google Ads agency',
-    'social media management',
-    'CAD drafting and engineering drawings',
-  ],
   authors: [{ name: 'Marrelay' }],
   creator: 'Marrelay',
   alternates: {
@@ -60,7 +49,7 @@ const baseMetadata: Metadata = {
   },
   openGraph: {
     siteName: 'Marrelay',
-    title: 'Marrelay - Fixed-Price Web, Data & SEO Studio in Toronto',
+    title: 'Fixed-Price Web, Data & SEO Studio in Toronto | Marrelay',
     description:
       'A Toronto digital studio for startups and small businesses in Canada and the US. Web, data, SEO, social and engineering, at a fixed project price, not by the hour. Weekly demos, and you own everything.',
     type: 'website',
@@ -70,7 +59,7 @@ const baseMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Marrelay - Fixed-Price Web, Data & SEO Studio in Toronto',
+    title: 'Fixed-Price Web, Data & SEO Studio in Toronto | Marrelay',
     description:
       'A Toronto digital studio for startups in Canada and the US. Web, data, SEO, social and engineering, at a fixed project price, not by the hour.',
     images: ['/assets/marrelay-header.png'],
@@ -131,7 +120,6 @@ const buildOrgLd = (c: { name: string; email: string; phone?: string; logoIcon: 
     addressRegion: 'ON',
     addressCountry: 'CA',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 43.6532, longitude: -79.3832 },
   areaServed: [
     { '@type': 'City', name: 'Toronto' },
     { '@type': 'AdministrativeArea', name: 'Ontario' },

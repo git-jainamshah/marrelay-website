@@ -40,15 +40,17 @@ export function createFormTracker(formId: string, formType: string) {
   const seen = new Set<string>()
   const once = (key: string, fn: () => void) => { if (seen.has(key)) return; seen.add(key); fn() }
 
+  // first and last name are one step in the admin
+  const step = (f: string) => ({ firstName: 'name', lastName: 'name', first: 'name', last: 'name', service: 'services' }[f] || f)
   const track = (event: FormEventKind, field?: string) => send({ formId, formType, event, field: field || null })
 
   return {
     view: () => once('view', () => track('view')),
     start: () => once('start', () => track('start')),
     /** A field the visitor actually filled in. Reported once per field. */
-    field: (name: string) => { if (name) once(`f:${name}`, () => track('field', name)) },
+    field: (name: string) => { if (name) once(`f:${step(name)}`, () => track('field', step(name))) },
     /** Validation stopped them. Reported for each offending field, once each. */
-    error: (fields: string[]) => fields.forEach((f) => once(`e:${f}`, () => track('error', f))),
+    error: (fields: string[]) => fields.forEach((f) => once(`e:${step(f)}`, () => track('error', step(f)))),
     submit: () => track('submit'),
     success: () => track('success'),
     /**
@@ -63,8 +65,8 @@ export function createFormTracker(formId: string, formType: string) {
         const els = formEl.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input[name], textarea[name], select[name]')
         els.forEach((el) => {
           const input = el as HTMLInputElement
-          const name = input.name === 'service' ? 'services' : input.name
-          if (!name) return
+          const name = step(input.name)
+          if (!name || input.name === 'website') return
           const filled = input.type === 'checkbox' || input.type === 'radio' ? input.checked : !!(input.value && input.value.trim())
           if (filled) once(`f:${name}`, () => track('field', name))
         })
@@ -79,13 +81,13 @@ export function createFormTracker(formId: string, formType: string) {
       onBlurCapture: (e: React.FocusEvent<HTMLFormElement>) => {
         const t = e.target as unknown as HTMLInputElement | HTMLTextAreaElement
         if (!t?.name || t.type === 'checkbox' || t.type === 'radio') return
-        if (t.value && t.value.trim()) { if (t.name) once(`f:${t.name}`, () => track('field', t.name)) }
+        if (t.value && t.value.trim()) once(`f:${step(t.name)}`, () => track('field', step(t.name)))
       },
       onChangeCapture: (e: React.ChangeEvent<HTMLFormElement>) => {
         const t = e.target as unknown as HTMLInputElement
         if (!t || (t.type !== 'checkbox' && t.type !== 'radio')) return
         if (t.checked) {
-          const name = t.name === 'service' ? 'services' : t.name || 'consent'
+          const name = step(t.name) || 'consent'
           once(`f:${name}`, () => track('field', name))
         }
       },

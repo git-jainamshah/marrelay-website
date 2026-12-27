@@ -29,7 +29,7 @@ const STATUSES: [string, string][] = [
 const SERVICES: [string, string][] = [
   ['web', 'Web Development'], ['data', 'Data & Analytics'], ['social', 'Social'], ['seo', 'SEO & Ads'], ['engineering', 'Engineering'],
 ]
-const CHANNELS = ['Direct', 'Organic Search', 'Paid Search', 'Organic Social', 'Paid Social', 'Paid Video', 'Display', 'Email', 'Referral', 'Affiliates', 'Paid Other', 'Unassigned']
+const CHANNELS = ['Direct', 'Organic Search', 'Paid Search', 'Organic Social', 'Paid Social', 'Organic Video', 'Paid Video', 'AI Assistant', 'Display', 'Email', 'Referral', 'Affiliates', 'Paid Other', 'Unassigned']
 const CLICK_IDS = [
   ['any', 'Any click ID'], ['none', 'No click ID'], ['gclid', 'Google (gclid)'], ['fbclid', 'Meta (fbclid)'],
   ['li_fat_id', 'LinkedIn (li_fat_id)'], ['ttclid', 'TikTok (ttclid)'], ['epik', 'Pinterest (epik)'],

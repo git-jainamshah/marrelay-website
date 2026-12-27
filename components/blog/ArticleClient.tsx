@@ -101,8 +101,8 @@ export function ShareButtons({ slug, title }: { slug: string; title: string }) {
   return (
     <div className="v-share" role="group" aria-label="Share this article">
       <span className="v-label">Share</span>
-      <button type="button" onClick={() => share('linkedin')} aria-label="Share on LinkedIn" title="Share on LinkedIn">in</button>
-      <button type="button" onClick={() => share('x')} aria-label="Share on X" title="Share on X">X</button>
+      <button type="button" onClick={() => share('linkedin')} aria-label="Share on LinkedIn" title="Share on LinkedIn"><span aria-hidden="true">in</span></button>
+      <button type="button" onClick={() => share('x')} aria-label="Share on X" title="Share on X"><span aria-hidden="true">X</span></button>
       <button type="button" onClick={() => share('copy')} aria-label="Copy link" title="Copy link">{copied ? 'Copied' : 'Copy link'}</button>
     </div>
   )

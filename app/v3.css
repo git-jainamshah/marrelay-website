@@ -460,7 +460,7 @@ body:has(> .v3) { background: #FFFFFF; }
    breaks the row, so these can stay three across on narrower screens
    rather than leaving one field orphaned on a line of its own. */
 .v3 .lead-form .form-row.fluid { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 0 18px; }
-.v3 .lead-form .field > label .opt { color: var(--v-soft); }
+.v3 .lead-form .field > label .opt { color: var(--v-mut-2); }
 @media (max-width: 620px) {
   .v3 .lead-form .form-row,
   .v3 .lead-form .form-row.fluid,

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { X } from 'lucide-react'
 import { getConsent } from '@/lib/consent'
 import { getTrafficData } from '@/analytics/traffic-identification'
-import { trackFormView, trackFormStart, trackLead } from '@/analytics/events'
+import { trackFormView, trackFormStart, trackFormError, trackFormFailed, trackLead } from '@/analytics/events'
 import { createFormTracker } from '@/lib/form-funnel'
 import PhoneField from '@/components/forms/PhoneField'
 import { DEFAULT_COUNTRY, isValidEmail, normalizeEmail, isValidPhone, toStoredPhone } from '@/lib/form-validate'
@@ -38,6 +38,7 @@ export default function PromoBanner() {
   const [consentErr, setConsentErr] = useState(false)
   const [phoneErr, setPhoneErr] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
   // one question at a time: the pop-up waits for the cookie choice
   const [asked, setAsked] = useState(false)
   useEffect(() => {
@@ -76,24 +77,28 @@ export default function PromoBanner() {
 
   if (!cfg || !open) return null
 
+  const ID = { formId: 'promo-signup', formType: 'promo-banner' }
+  const failed = (field: string) => { trackFormError({ ...ID, errorFields: [field] }); funnel.error([field]) }
+
   async function submitSignup(e: React.FormEvent) {
     e.preventDefault()
     if (!isValidEmail(form.email)) {
       setEmailErr(true)
-      funnel.error(['email'])
+      failed('email')
       return
     }
     if (!isValidPhone(form.phone, country)) {
       setPhoneErr(true)
-      funnel.error(['phone'])
+      failed('phone')
       return
     }
     if (!consent) {
       setConsentErr(true)
-      funnel.error(['consent'])
+      failed('consent')
       return
     }
     setBusy(true)
+    setProblem('')
     funnel.snapshot((e.target as HTMLFormElement) || null)
     funnel.submit()
     try {
@@ -110,9 +115,17 @@ export default function PromoBanner() {
         }),
       })
       const d = await res.json().catch(() => ({}))
-      await trackLead({ name: joinName(form.firstName, form.lastName), firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), formType: 'promo-banner', leadCountry: country, publicId: d.leadId, consent: true })
-      funnel.success()
+      if (!res.ok) {
+        setProblem(d.error || 'Something went wrong. Please try again.')
+        trackFormFailed({ ...ID, status: res.status })
+        return
+      }
+      if (d.leadId) await trackLead({ name: joinName(form.firstName, form.lastName), firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), formType: 'promo-banner', leadCountry: country, publicId: d.leadId, consent: true })
+      if (d.leadId) funnel.success()
       setSent(true)
+    } catch {
+      setProblem('We could not reach the server. Please try again.')
+      trackFormFailed({ ...ID, status: 0 })
     } finally {
       setBusy(false)
     }
@@ -170,6 +183,7 @@ export default function PromoBanner() {
               {consentErr && (
                 <p style={{ color: '#c0392b', fontSize: 12.5, margin: 0 }}>Please tick the consent box to sign up.</p>
               )}
+              {problem && <p role="alert" style={{ color: '#c0392b', fontSize: 12.5, margin: 0 }}>{problem}</p>}
               <button disabled={busy} style={primaryBtn}>{busy ? 'Sending…' : cfg.primaryLabel || 'Sign up'}</button>
             </form>
           )

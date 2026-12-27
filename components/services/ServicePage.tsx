@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { rimg } from '@/lib/img'
 import AccentSetter from '@/components/AccentSetter'
 import ViewItem from '@/analytics/ViewItem'
+import ViewItemList from '@/analytics/ViewItemList'
 import type { FaqItem } from './FaqList'
 import Faq from '@/components/v3/Faq'
 import { getSlots } from '@/lib/media-slots-server'
@@ -94,11 +95,25 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: data.faqs.map((f) => ({
+    // Only what the page shows
+    mainEntity: data.faqs.slice(0, 5).map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  }
+
+  const amounts = data.cards.map((c) => Number(c.price.replace(/[^0-9.]/g, ''))).filter((n) => n > 0)
+  const serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE}/services/${slug}#service`,
+    name: v3.full,
+    description: v3.intro,
+    url: `${SITE}/services/${slug}`,
+    provider: { '@id': `${SITE}/#organization` },
+    areaServed: ['Canada', 'United States'].map((name) => ({ '@type': 'Country', name })),
+    ...(amounts.length ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'CAD', lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), offerCount: amounts.length } } : {}),
   }
 
   const breadcrumbLd = {
@@ -118,6 +133,8 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
+
       {/* HERO */}
       <section className="v-phero svc-hero slim">
         <img {...rimg(poster)} data-slot={v3.posterSlot} alt="" fetchPriority="high" decoding="async" />
@@ -136,9 +153,10 @@ export default async function ServicePage({ data }: { data: ServiceData }) {
       </section>
 
       {/* THE OTHER FOUR: a photograph, a name and one reason to look */}
-      <nav className="v-wrap v-more" aria-label="Other services">
+      <ViewItemList listName="Other services" without={v3.key} />
+      <nav className="v-wrap v-more" aria-label="Other services" data-list-name="Other services">
         {SERVICES_V3.filter((s) => s.key !== v3.key).map((s) => (
-          <Link key={s.key} href={s.url} data-dl-event="cta_click" data-dl-location="service_rail">
+          <Link key={s.key} href={s.url} data-service-key={s.key} data-dl-event="cta_click" data-dl-location="service_rail">
             <span className="m"><img {...rimg(slots[s.posterSlot], '(max-width: 760px) 44vw, 140px')} data-slot={s.posterSlot} alt="" decoding="async" /></span>
             <span className="tx"><b>{s.full}</b><span>{s.hook}</span></span>
           </Link>

@@ -12,7 +12,7 @@ export default function ApplyNow({ title, id, email, applyUrl }: Props) {
   const subject = `${title} (${id}) - Your full name`
 
   if (applyUrl) {
-    return <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark" data-dl-event="job_apply" data-dl-job={id}>Apply now <span aria-hidden="true">↗</span></a>
+    return <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark" data-dl-event="job_apply" data-dl-job={id} data-dl-title={title} data-dl-method="external">Apply now <span aria-hidden="true">↗</span></a>
   }
 
   const copy = async (what: string, text: string) => {
@@ -27,7 +27,7 @@ export default function ApplyNow({ title, id, email, applyUrl }: Props) {
 
   return (
     <>
-      <button type="button" className="btn btn-dark" onClick={open} data-dl-event="job_apply" data-dl-job={id}>Apply now <span aria-hidden="true">→</span></button>
+      <button type="button" className="btn btn-dark" onClick={open} data-dl-event="job_apply" data-dl-job={id} data-dl-title={title} data-dl-method="email">Apply now <span aria-hidden="true">→</span></button>
       <dialog
         ref={ref}
         className="v-apply"

@@ -4,9 +4,9 @@ import { mergePackages } from '@/lib/pricing'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Data & Analytics in Toronto',
+  title: 'GA4, Tag Manager & Data Analytics in Toronto',
   description:
-    'Toronto analytics studio. We tag your product, wire up GA4 and your tools, and turn the firehose into one weekly page that actually drives decisions.',
+    'Toronto analytics studio. GA4 and Tag Manager setup, consent, dashboards and a one-page weekly report, at a fixed project price.',
   alternates: { canonical: '/services/data-analytics' },
   openGraph: { url: '/services/data-analytics', images: OG_IMAGES },
 }

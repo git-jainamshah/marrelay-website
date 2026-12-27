@@ -9,9 +9,9 @@ import { getCompany, getEnabledSocials } from '@/lib/site-config'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Contact Our Toronto Studio',
   description:
-    "Let's book a discovery call. Fill this in and we'll reply within a few hours with a couple of times that work.",
+    'Tell us about your website, data, marketing or CAD project. We reply within one business day, then send a fixed price on one page.',
   alternates: { canonical: '/contact' },
   openGraph: { url: '/contact', images: OG_IMAGES },
 }

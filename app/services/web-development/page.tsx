@@ -4,7 +4,7 @@ import { mergePackages } from '@/lib/pricing'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Web Development in Toronto',
+  title: 'Web Design & Development in Toronto',
   description:
     'Toronto web development studio. Marketing sites, product UIs and online stores, designed and coded by one small team at a fixed project price.',
   alternates: { canonical: '/services/web-development' },

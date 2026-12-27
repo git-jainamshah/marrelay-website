@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef, FormEvent } from 'react'
+import { useState, useEffect, useMemo, useRef, FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { getTrafficData } from '@/analytics/traffic-identification'
 import {
-  trackFormView, trackFormStart, trackFormError, trackAddToCart, trackBeginCheckout, trackLead,
+  trackFormView, trackFormStart, trackFormError, trackFormFailed, trackAddToCart, trackBeginCheckout, trackLead,
 } from '@/analytics/events'
 import { COUNTRIES, PROVINCES } from '@/lib/locations'
 import PhoneField from '@/components/forms/PhoneField'
@@ -14,6 +14,10 @@ import {
   checkName, checkEmail, checkPhone, checkMessage, type FieldState,
 } from '@/lib/form-validate'
 import { joinName } from '@/lib/names'
+import { createFormTracker } from '@/lib/form-funnel'
+import { onSeen } from '@/analytics/seen'
+
+const ID = { formId: 'contact-lead-form', formType: 'contact' }
 
 const SERVICES = [
   { value: 'web', label: 'Web development' },
@@ -77,26 +81,31 @@ export default function ContactLeadForm() {
     }
   }, [searchParams])
 
-  // funnel: form entered viewport / mounted
+  const funnel = useMemo(() => createFormTracker(ID.formId, ID.formType), [])
+  const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
-    trackFormView({ formId: 'contact-lead-form', formType: 'contact', location: 'contact-page' })
-  }, [])
+    const form = formRef.current
+    const unsee = onSeen(form, () => { trackFormView({ ...ID, location: 'contact-page' }); funnel.view() })
+    // Capture how far they got even if they close the tab or switch away.
+    const flush = () => funnel.snapshot(form)
+    const onHide = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onHide)
+    return () => { unsee(); flush(); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', onHide) }
+  }, [funnel])
 
   // first interaction with the form -> form_start + begin_checkout (once)
   const onFirstInteract = () => {
     if (startedRef.current) return
     startedRef.current = true
-    trackFormStart({ formId: 'contact-lead-form', formType: 'contact' })
-    trackBeginCheckout(services, budget, 'contact')
+    trackFormStart(ID)
+    funnel.start()
   }
 
   const toggleService = (value: string) => {
-    setServices((prev) => {
-      const next = prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
-      // ecommerce: adding a service to the "cart"
-      if (!prev.includes(value)) trackAddToCart(next, budget)
-      return next
-    })
+    const on = services.includes(value)
+    setServices(on ? services.filter((v) => v !== value) : [...services, value])
+    if (!on) trackAddToCart(value)
     setInvalid((prev) => ({ ...prev, services: false }))
   }
 
@@ -145,7 +154,8 @@ export default function ContactLeadForm() {
     const form = e.target as HTMLFormElement
     if (bad.first || bad.last || bad.email || bad.phone || bad.services || bad.message || bad.consent) {
       const badFields = Object.keys(bad).filter((k) => (bad as Record<string, boolean>)[k])
-      trackFormError({ formId: 'contact-lead-form', formType: 'contact', errorFields: badFields })
+      trackFormError({ ...ID, errorFields: badFields })
+      funnel.error(badFields)
       // Classes have not re-rendered yet, so go to the field by id instead.
       const firstKey = ['first', 'last', 'email', 'phone', 'services', 'message', 'consent'].find((k) => badFields.includes(k))
       const anchorId = firstKey === 'services' ? `c-${SERVICES[0].value}` : `c-${firstKey}`
@@ -156,7 +166,10 @@ export default function ContactLeadForm() {
     }
 
     setSending(true)
+    trackBeginCheckout(services, budget, 'contact')
     setSubmitError('')
+    funnel.snapshot(form)
+    funnel.submit()
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -176,21 +189,25 @@ export default function ContactLeadForm() {
       const d = await res.json().catch(() => ({}))
       if (!res.ok) {
         setSubmitError(d.error || 'Something went wrong - please try again or email us directly.')
+        trackFormFailed({ ...ID, status: res.status })
         return
       }
       // conversion: generate_lead + purchase with hashed PII + DB lead_id
-      await trackLead({
+      // no lead id means it was filtered as spam: nothing to count
+      if (d.leadId) await trackLead({
         name: joinName(firstName, lastName), firstName: tidy(firstName), lastName: tidy(lastName),
         email: normalizeEmail(email), phone: toStoredPhone(phone, phoneCountry),
         services, budget, timeline,
-        formType: 'contact', company: tidy(company), companyCountry, companyProvince, companyRemote,
+        formType: 'contact', company: tidy(company), companyCountry, companyProvince, companyRemote, leadCountry: phoneCountry,
         publicId: d.leadId, consent,
       })
+      if (d.leadId) funnel.success()
       setDone(true)
       const top = form.getBoundingClientRect().top + window.pageYOffset - 120
       window.scrollTo({ top, behavior: 'smooth' })
     } catch {
       setSubmitError('Network hiccup - please try again or email us directly.')
+      trackFormFailed({ ...ID, status: 0 })
     } finally {
       setSending(false)
     }
@@ -199,7 +216,8 @@ export default function ContactLeadForm() {
   const greetingName = tidy(firstName) || 'friend'
 
   return (
-    <form className={`lead-form${done ? ' done' : ''}`} noValidate onSubmit={handleSubmit} onFocusCapture={onFirstInteract} id="contact-lead-form">
+    <form className={`lead-form${done ? ' done' : ''}`} noValidate onSubmit={handleSubmit} onFocusCapture={onFirstInteract} id="contact-lead-form" ref={formRef}
+      onBlurCapture={funnel.handlers.onBlurCapture} onChangeCapture={funnel.handlers.onChangeCapture}>
       <div className="form-body">
         <div className="form-head">
           <h3>

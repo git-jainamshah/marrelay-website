@@ -1,10 +1,13 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
+import { trackFormError, trackFormFailed, trackFormSent, trackFormStart, trackFormView } from '@/analytics/events'
+import { onSeen } from '@/analytics/seen'
 import PhoneField from '@/components/forms/PhoneField'
 import LocationFields, { Place, placeGaps } from '@/components/careers/LocationFields'
 import { checkEmail, checkName, checkPhone, checkUrl, countryByCode, DEFAULT_COUNTRY, normalizeEmail, tidy, tidyMultiline, toStoredPhone } from '@/lib/form-validate'
 
+const ID = { formId: 'careers-interest-form', formType: 'careers' }
 const LINKS = [
   { k: 'linkedin', label: 'LinkedIn', hint: 'linkedin.com/in/you' },
   { k: 'portfolio', label: 'Portfolio', hint: 'yoursite.com' },
@@ -23,6 +26,11 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
   const [consent, setConsent] = useState(false)
   const [tried, setTried] = useState(false)
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'failed'>('idle')
+
+  const formRef = useRef<HTMLFormElement>(null)
+  const started = useRef(false)
+  useEffect(() => onSeen(formRef.current, () => trackFormView({ ...ID, location: 'careers' })), [])
+  const start = () => { if (!started.current) { started.current = true; trackFormStart(ID) } }
 
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((p) => ({ ...p, [k]: e.target.value }))
   const flip = (list: string[], on: (n: string[]) => void, x: string) => on(list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
@@ -51,7 +59,11 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
     e.preventDefault()
     setTried(true)
     const first = (Object.keys(bad) as (keyof typeof bad)[]).find((k) => bad[k])
-    if (first) { document.getElementById(`w-${first}`)?.focus(); return }
+    if (first) {
+      trackFormError({ ...ID, errorFields: Object.keys(bad).filter((k) => bad[k as keyof typeof bad]) })
+      document.getElementById(`w-${first}`)?.focus()
+      return
+    }
     setState('sending')
     try {
       const r = await fetch('/api/careers', {
@@ -63,8 +75,11 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
           note: tidyMultiline(v.note), website: v.website, consent,
         }),
       })
+      if (r.ok) trackFormSent(ID)
+      else trackFormFailed({ ...ID, status: r.status })
       setState(r.ok ? 'done' : 'failed')
     } catch {
+      trackFormFailed({ ...ID, status: 0 })
       setState('failed')
     }
   }
@@ -97,7 +112,7 @@ export default function InterestForm({ fields, types, email: to }: { fields: rea
   )
 
   return (
-    <form className="lead-form v-wif" noValidate onSubmit={submit} id="careers-interest-form">
+    <form className="lead-form v-wif" noValidate onSubmit={submit} onFocusCapture={start} ref={formRef} id="careers-interest-form">
       <div className="form-row">
         <div className={cls('first')}>
           <label htmlFor="w-first">First name <span className="req">*</span></label>

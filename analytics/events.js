@@ -3,16 +3,16 @@
  * MARRELAY ANALYTICS - EVENT HELPERS
  * =====================================================================
  * Named helpers for every tracked event. All go through dlPush (base params
- * are added automatically). Ecommerce events clear the ecommerce object first
- * (GA4 best practice). Conversions carry hashed PII in user_data.
+ * are added automatically, and the previous ecommerce object is cleared).
+ * Conversions carry hashed contact details in user_data, only with consent.
  * =====================================================================
  */
 
-import { dlPush, clearEcommerce } from './datalayer.js'
+import { dlPush, marketingAllowed } from './datalayer.js'
 import { setUserId } from './identity.js'
 import { buildUserData, splitName } from './hash.js'
 import {
-  CURRENCY, leadValue, buildItems, itemForService, allServiceItems,
+  CURRENCY, leadValue, buildItems, itemForService, allServiceItems, serviceId,
 } from './service-catalog.js'
 
 /* ---------------- engagement & navigation ---------------- */
@@ -43,6 +43,16 @@ export function trackCta({ text, destination, location, type }) {
 
 export function trackLinkClick({ url, text, domain, outbound }) {
   dlPush(outbound ? 'outbound_click' : 'link_click', { link_url: url, link_text: text || '', link_domain: domain || '', outbound: !!outbound })
+}
+
+/** An email or phone link was tapped. */
+export function trackContact(method, location) {
+  dlPush('contact_click', { contact_method: method, contact_location: location || '' })
+}
+
+/** "Apply now" on a job. */
+export function trackJobApply({ id, title, method }) {
+  dlPush('job_apply', { job_id: id, job_title: title || '', apply_method: method })
 }
 
 export function trackSocial(platform) {
@@ -78,38 +88,45 @@ export function trackFormError({ formId, formType, errorFields }) {
   dlPush('form_error', { form_id: formId, form_type: formType, error_fields: list, error_field_list: list.join(',') })
 }
 
+/** The form was fine but we could not save it. */
+export function trackFormFailed({ formId, formType, status }) {
+  dlPush('form_failed', { form_id: formId, form_type: formType, http_status: status || 0 })
+}
+
+/** A form that is not a sales lead went through (job interest, data deletion). Never carries personal details. */
+export function trackFormSent({ formId, formType }) {
+  dlPush('form_sent', { form_id: formId, form_type: formType })
+}
+
 /* ---------------- GA4 ecommerce ---------------- */
 
-export function trackViewItemList(listName) {
-  clearEcommerce()
-  dlPush('view_item_list', { ecommerce: { item_list_name: listName || 'Services', items: allServiceItems() } })
+export function trackViewItemList(listName, without) {
+  const items = allServiceItems().filter((i) => i.item_id !== serviceId(without))
+  dlPush('view_item_list', { ecommerce: { item_list_name: listName || 'Services', items } })
 }
 
 export function trackSelectItem(serviceKey, listName) {
   const item = itemForService(serviceKey)
   if (!item) return
-  clearEcommerce()
   dlPush('select_item', { ecommerce: { item_list_name: listName || 'Services', items: [item] } })
 }
 
 export function trackViewItem(serviceKey) {
   const item = itemForService(serviceKey)
   if (!item) return
-  clearEcommerce()
   dlPush('view_item', { ecommerce: { currency: CURRENCY, value: item.price, items: [item] } })
 }
 
-export function trackAddToCart(services, budget) {
-  const value = leadValue(budget)
-  const items = buildItems(services, value)
-  clearEcommerce()
+/** One service was ticked. Only that service is sent, not everything ticked so far. */
+export function trackAddToCart(service) {
+  const value = leadValue('')
+  const items = buildItems([service], value)
   dlPush('add_to_cart', { ecommerce: { currency: CURRENCY, value, items } })
 }
 
 export function trackBeginCheckout(services, budget, formType) {
   const value = leadValue(budget)
   const items = buildItems(services, value)
-  clearEcommerce()
   dlPush('begin_checkout', { funnel_step: 'begin_checkout', form_type: formType || '', ecommerce: { currency: CURRENCY, value, items } })
 }
 
@@ -171,6 +188,7 @@ export async function trackLead(opts = {}) {
     region: regionSrc, country: countrySrc,
   })
   if (user_data.sha256_email) setUserId(user_data.sha256_email)
+  const ads = marketingAllowed()
 
   const shared = {
     lead_type: formType,
@@ -192,14 +210,13 @@ export async function trackLead(opts = {}) {
     currency: CURRENCY,
     consent: !!consent,
     user_id: user_data.sha256_email || '',
-    user_data,
+    user_data: ads ? user_data : undefined,
   }
 
   // 1) GA4 recommended conversion
   dlPush('generate_lead', { funnel_step: 'lead', transaction_id, ...shared })
 
   // 2) Revenue lens - ecommerce purchase mirror
-  clearEcommerce()
   dlPush('purchase', {
     ...shared,
     ecommerce: { transaction_id, currency: CURRENCY, value, items },

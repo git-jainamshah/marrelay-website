@@ -8,7 +8,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   alternates: { canonical: '/cookies' },
-  openGraph: { title: 'Marrelay - Cookie Policy', url: '/cookies', images: OG_IMAGES },
+  openGraph: { title: 'Cookie Policy | Marrelay', url: '/cookies', images: OG_IMAGES },
   description: 'The cookies Marrelay uses, what each one is for, and how to change your choice.',
 }
 

@@ -10,7 +10,7 @@ import { getCompany } from '@/lib/site-config'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Careers',
+  title: 'Careers & Open Roles',
   description: 'Work with Marrelay, a small Toronto digital studio. See open roles, or introduce yourself and show us your work.',
   alternates: { canonical: '/careers' },
   openGraph: { url: '/careers', images: OG_IMAGES },

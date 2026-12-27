@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, FormEvent } from 'react'
 import { createFormTracker } from '@/lib/form-funnel'
+import { onSeen } from '@/analytics/seen'
 import PhoneField from '@/components/forms/PhoneField'
 import {
   DEFAULT_COUNTRY, isValidEmail, normalizeEmail, isValidPhone, toStoredPhone,
@@ -11,7 +12,7 @@ import { joinName } from '@/lib/names'
 import { useSearchParams } from 'next/navigation'
 import { getTrafficData } from '@/analytics/traffic-identification'
 import {
-  trackFormView, trackFormStart, trackFormError, trackAddToCart, trackBeginCheckout, trackLead,
+  trackFormView, trackFormStart, trackFormError, trackFormFailed, trackAddToCart, trackBeginCheckout, trackLead,
 } from '@/analytics/events'
 
 const SERVICES = [
@@ -75,29 +76,26 @@ export default function LeadForm({
   const startedRef = useRef(false)
   const funnel = useMemo(() => createFormTracker(formId, formType), [formId, formType])
   useEffect(() => {
-    trackFormView({ formId, formType, location })
-    funnel.view()
+    const form = document.getElementById(formId) as HTMLFormElement | null
+    const unsee = onSeen(form, () => { trackFormView({ formId, formType, location }); funnel.view() })
     // Capture how far they got even if they close the tab or switch away.
-    const flush = () => funnel.snapshot(document.getElementById(formId) as HTMLFormElement | null)
+    const flush = () => funnel.snapshot(form)
     const onHide = () => { if (document.visibilityState === 'hidden') flush() }
     window.addEventListener('pagehide', flush)
     document.addEventListener('visibilitychange', onHide)
-    return () => { flush(); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', onHide) }
+    return () => { unsee(); flush(); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', onHide) }
   }, [funnel, formId, formType, location])
   const onFirstInteract = () => {
     if (startedRef.current) return
     startedRef.current = true
     trackFormStart({ formId, formType })
     funnel.start()
-    trackBeginCheckout(services, '', location)
   }
 
   const toggleService = (value: string) => {
-    setServices((prev) => {
-      const next = prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
-      if (!prev.includes(value)) trackAddToCart(next, '')
-      return next
-    })
+    const on = services.includes(value)
+    setServices(on ? services.filter((v) => v !== value) : [...services, value])
+    if (!on) trackAddToCart(value)
     setInvalid((prev) => ({ ...prev, services: false }))
   }
 
@@ -156,6 +154,7 @@ export default function LeadForm({
       return
     }
     setSending(true)
+    trackBeginCheckout(services, '', formType)
     setSubmitError('')
     funnel.snapshot(form)
     funnel.submit()
@@ -176,15 +175,18 @@ export default function LeadForm({
       const d = await res.json().catch(() => ({}))
       if (!res.ok) {
         setSubmitError(d.error || 'Something went wrong - please try again.')
+        trackFormFailed({ formId, formType, status: res.status })
         return
       }
-      await trackLead({ name: fullName, firstName: tidy(firstName), lastName: tidy(lastName), email: normalizeEmail(email), phone: toStoredPhone(phone, country), services, formType, leadCountry: country, publicId: d.leadId, consent })
-      funnel.success()
+      // no lead id means it was filtered as spam: nothing to count
+      if (d.leadId) await trackLead({ name: fullName, firstName: tidy(firstName), lastName: tidy(lastName), email: normalizeEmail(email), phone: toStoredPhone(phone, country), services, formType, leadCountry: country, publicId: d.leadId, consent })
+      if (d.leadId) funnel.success()
       setDone(true)
       const top = form.getBoundingClientRect().top + window.pageYOffset - 120
       window.scrollTo({ top, behavior: 'smooth' })
     } catch {
       setSubmitError('Network hiccup - please try again.')
+      trackFormFailed({ formId, formType, status: 0 })
     } finally {
       setSending(false)
     }
@@ -313,7 +315,7 @@ export default function LeadForm({
         <div className="field">
           <label htmlFor={`${idPrefix}-message`}>
             Anything else?{' '}
-            <span style={{ color: 'var(--ink-soft)', textTransform: 'none', letterSpacing: 0 }}>(optional)</span>
+            <span style={{ color: 'var(--ink-mut)', textTransform: 'none', letterSpacing: 0 }}>(optional)</span>
           </label>
           <textarea
             id={`${idPrefix}-message`}

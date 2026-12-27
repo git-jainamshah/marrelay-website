@@ -7,54 +7,61 @@
  * Mounts once (in LayoutWrapper) and drives the "ambient" events:
  *   - page_view          on every SPA route change (+ first load)
  *   - scroll_depth       25 / 50 / 75 / 90 % (once each per page)
- *   - engaged_visit      GA4-style: >=10s active OR >=2 pageviews
- *   - navigation_click / cta_click / outbound_click / social_click / menu_open
+ *   - engaged_visit      once per visit: 10s with the page in view, or a 2nd page
+ *   - navigation_click / cta_click / outbound_click / link_click / social_click
+ *   - contact_click (email, phone) / select_item / job_apply / menu_open
  * Click tracking is delegated (one listener) and classifies elements by
  * data-dl-* attributes first, then sensible DOM heuristics.
  * =====================================================================
  */
 
 import { useEffect, useRef } from 'react'
+import { local } from './storage'
+import { getTrafficData } from './traffic-identification'
 import { usePathname } from 'next/navigation'
 import {
   trackPageView, trackScrollDepth, trackEngagedVisit,
-  trackNav, trackCta, trackLinkClick, trackSocial, trackMenuOpen, trackSelectItem,
+  trackNav, trackCta, trackLinkClick, trackSocial, trackMenuOpen, trackSelectItem, trackContact, trackJobApply,
 } from './events'
 
 const SCROLL_MARKS = [25, 50, 75, 90]
 
+const VIEWS = 'mk_session_views'
+const ENGAGED = 'mk_session_engaged'
+/** Kept with the visit, so a full page load or a second tab does not start again. */
+const engagedOnce = (reason: string, ms?: number) => {
+  if (local.getItem(ENGAGED)) return
+  local.setItem(ENGAGED, '1')
+  trackEngagedVisit(reason, ms)
+}
+
 export default function AutoTrack() {
   const pathname = usePathname()
-  const pvCount = useRef(0)
-  const engagedFired = useRef(false)
   const scrollHit = useRef<Set<number>>(new Set())
 
   /* ---- page_view on every route change ---- */
   useEffect(() => {
-    pvCount.current += 1
-    // reset per-page scroll marks
     scrollHit.current = new Set()
     // let the title settle after navigation
-    const t = setTimeout(() => trackPageView({ page_view_number: pvCount.current }), 30)
-
-    // engaged after 2nd pageview
-    if (pvCount.current >= 2 && !engagedFired.current) {
-      engagedFired.current = true
-      trackEngagedVisit('multi_page', undefined)
-    }
+    const t = setTimeout(() => {
+      getTrafficData() // starts a new visit first if the last one has run out
+      const n = (Number(local.getItem(VIEWS)) || 0) + 1
+      local.setItem(VIEWS, String(n))
+      trackPageView({ page_view_number: n })
+      if (n >= 2) engagedOnce('multi_page')
+    }, 30)
     return () => clearTimeout(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  /* ---- engaged after 10s of active time ---- */
+  /* ---- engaged after 10s with the page actually in view ---- */
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!engagedFired.current) {
-        engagedFired.current = true
-        trackEngagedVisit('time_10s', 10000)
-      }
-    }, 10000)
-    return () => clearTimeout(timer)
+    let s = 0
+    const t = setInterval(() => {
+      if (document.visibilityState !== 'visible' || ++s < 10) return
+      clearInterval(t)
+      engagedOnce('time_10s', 10000)
+    }, 1000)
+    return () => clearInterval(t)
   }, [])
 
   /* ---- scroll depth ---- */
@@ -86,49 +93,46 @@ export default function AutoTrack() {
       const target = e.target as HTMLElement
       if (!target || !target.closest) return
 
+      // A service card inside a tracked list is a GA4 select_item, alongside the click itself.
+      const picked = target.closest('[data-service-key]') as HTMLElement | null
+      const list = picked?.closest('[data-list-name]')
+      if (picked && list) trackSelectItem(picked.getAttribute('data-service-key') || '', list.getAttribute('data-list-name') || 'Services')
+
       // explicit opt-in via data attributes wins
       const tagged = target.closest('[data-dl-event]') as HTMLElement | null
       if (tagged) {
-        const ev = tagged.getAttribute('data-dl-event')
-        if (ev === 'social_click') { trackSocial(tagged.getAttribute('data-dl-platform') || label(tagged)); return }
-        if (ev === 'menu_open') { trackMenuOpen(tagged.getAttribute('data-dl-menu') || label(tagged)); return }
-        if (ev === 'cta_click') {
-          trackCta({ text: label(tagged), destination: hrefOf(tagged), location: tagged.getAttribute('data-dl-location') || region(tagged), type: 'button' })
+        const d = tagged.dataset
+        if (d.dlEvent === 'social_click') { trackSocial(d.dlPlatform || label(tagged)); return }
+        if (d.dlEvent === 'menu_open') { trackMenuOpen(d.dlMenu || label(tagged)); return }
+        if (d.dlEvent === 'job_apply') { trackJobApply({ id: d.dlJob || '', title: d.dlTitle, method: d.dlMethod }); return }
+        if (d.dlEvent === 'cta_click') {
+          trackCta({ text: label(tagged), destination: hrefOf(tagged), location: d.dlLocation || region(tagged), type: tagged.tagName === 'A' ? 'link' : 'button' })
           return
         }
       }
 
       const a = target.closest('a[href]') as HTMLAnchorElement | null
-      const btn = target.closest('button, [role="button"]') as HTMLElement | null
-
-      // A service card or row inside a tracked list is a GA4 select_item.
-      // Fires alongside the link/cta event so the ecommerce funnel has a head.
-      const picked = target.closest('[data-service-key]') as HTMLElement | null
-      if (picked) {
-        const list = picked.closest('[data-list-name]') as HTMLElement | null
-        trackSelectItem(
-          picked.getAttribute('data-service-key') || '',
-          list?.getAttribute('data-list-name') || 'Services',
-        )
-      }
-
       if (a) {
         const href = a.getAttribute('href') || ''
-        if (!href || href.startsWith('#') || href.startsWith('javascript:')) return
-        const inHeader = !!a.closest('header, nav')
-        const inFooter = !!a.closest('footer')
-        const isSocial = /facebook|instagram|linkedin|twitter|x\.com|tiktok|youtube|pinterest/i.test(href) && inFooter
+        const scheme = href.match(/^(mailto|tel):/i)?.[1].toLowerCase()
+        if (scheme) { trackContact(scheme === 'tel' ? 'phone' : 'email', region(a)); return }
+        if (/^[a-z]+:/i.test(href) && !/^https?:/i.test(href)) return
+        const at = region(a)
+        // our own buttons first: "Book a free call" in the header is a call to action, not navigation
+        if (a.classList.contains('btn')) { trackCta({ text: label(a), destination: href, location: at, type: 'link' }); return }
+        if (href.startsWith('#')) return
         const outbound = isOutbound(href)
-
-        if (isSocial) { trackSocial(platformFromHref(href) || label(a)); return }
-        if (inHeader) { trackNav({ label: label(a), url: href, group: a.closest('.nav-drop') ? navGroup(a) : '', location: 'header' }); return }
-        if (a.classList.contains('btn')) { trackCta({ text: label(a), destination: href, location: region(a), type: 'link' }); return }
+        const platform = outbound && (at === 'header' || at === 'footer') ? platformFromHref(href) : ''
+        if (platform) { trackSocial(platform); return }
+        if (at === 'header' || at === 'footer') { trackNav({ label: label(a), url: href, group: navGroup(a), location: at }); return }
         trackLinkClick({ url: href, text: label(a), domain: domainOf(href), outbound })
         return
       }
 
-      if (btn && (btn.classList.contains('btn') || btn.getAttribute('type') === 'submit')) {
-        trackCta({ text: label(btn), destination: hrefOf(btn), location: region(btn), type: 'button' })
+      // a form's own send button is not a call to action: the form events cover it
+      const btn = target.closest('button') as HTMLButtonElement | null
+      if (btn?.classList.contains('btn') && !(btn.type === 'submit' && btn.form)) {
+        trackCta({ text: label(btn), destination: '', location: region(btn), type: 'button' })
       }
     }
     document.addEventListener('click', onClick, true)
@@ -140,23 +144,26 @@ export default function AutoTrack() {
 
 /* ---------------- helpers ---------------- */
 function label(el: HTMLElement) {
-  return (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100)
+  // what a person reads: without arrows and other marks hidden from screen readers
+  const c = el.cloneNode(true) as HTMLElement
+  c.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove())
+  return (el.getAttribute('aria-label') || c.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100)
 }
 function hrefOf(el: HTMLElement) {
   const a = el.closest('a[href]') as HTMLAnchorElement | null
   return a ? a.getAttribute('href') || '' : ''
 }
 function region(el: HTMLElement) {
-  if (el.closest('header, nav')) return 'header'
+  if (el.closest('.v-hdr')) return 'header'
   if (el.closest('footer')) return 'footer'
   if (el.closest('.svc-hero, .cs-hero-grid, .v-hero, .lp-hero, .v-phero')) return 'hero'
   if (el.closest('form')) return 'form'
   return 'body'
 }
+/** Which menu, or which footer column, a link was in. */
 function navGroup(el: HTMLElement) {
-  const drop = el.closest('.nav-drop') as HTMLElement | null
-  const btn = drop?.querySelector('.nav-drop-btn')
-  return btn ? (btn.textContent || '').trim() : ''
+  const menu = el.closest('.nav-drop')?.querySelector('.nav-drop-btn')?.textContent?.trim()
+  return menu || el.closest('.v-foot-cols > div')?.querySelector('.v-label')?.textContent?.trim() || ''
 }
 function domainOf(href: string) {
   try { return new URL(href, window.location.href).hostname } catch { return '' }
@@ -165,6 +172,6 @@ function isOutbound(href: string) {
   try { return new URL(href, window.location.href).hostname !== window.location.hostname } catch { return false }
 }
 function platformFromHref(href: string) {
-  const m = href.match(/(facebook|instagram|linkedin|twitter|tiktok|youtube|pinterest)/i)
-  return m ? m[1].toLowerCase() : (href.includes('x.com') ? 'x' : '')
+  const h = domainOf(href)
+  return h === 'x.com' ? 'x' : h.match(/(?:^|\.)(facebook|instagram|linkedin|twitter|tiktok|youtube|pinterest)\.com$/)?.[1] || ''
 }

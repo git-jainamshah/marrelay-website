@@ -14,10 +14,10 @@
  * =====================================================================
  */
 
-import { session as sess, setOwnCookie, memoryCookie, isOwnCookie, analyticsAllowed } from './storage'
+import { local as sess, setOwnCookie, memoryCookie, isOwnCookie, analyticsAllowed, gaSession } from './storage'
 
 const COOKIE_DAYS = 400
-const SESSION_ID_KEY = 'mk_session_id' // set by traffic-identification.js (sessionStorage)
+const SESSION_ID_KEY = 'mk_session_id' // set by traffic-identification.js 
 
 function isBrowser() {
   return typeof window !== 'undefined' && typeof document !== 'undefined'
@@ -49,16 +49,6 @@ function gaClientId() {
   return m ? m[1] : ''
 }
 
-/** Parse the _ga_XXXX session cookie -> { sessionId, sessionNumber } */
-function gaSession() {
-  if (!isBrowser()) return { sessionId: '', sessionNumber: '' }
-  const m = document.cookie.match(/_ga_[A-Z0-9]+=([^;]+)/)
-  if (!m) return { sessionId: '', sessionNumber: '' }
-  const parts = decodeURIComponent(m[1]).split('.')
-  // GS1.1.<sessionId>.<sessionNumber>.<engaged>...
-  return { sessionId: parts[2] || '', sessionNumber: parts[3] || '' }
-}
-
 /** Our own client id (only used when GA hasn't set _ga yet). */
 function ownClientId() {
   let v = getCookie('mk_cid')
@@ -66,7 +56,7 @@ function ownClientId() {
   return v
 }
 
-/** Our session id, from sessionStorage (traffic-identification) or cookie fallback. */
+/** Our session id, from traffic-identification or cookie fallback. */
 function mkSessionId() {
   if (!isBrowser()) return ''
   try {
@@ -79,8 +69,8 @@ function mkSessionId() {
 }
 
 /**
- * Count sessions and derive user_type. A session change is detected by the
- * session key changing (GA4 session id preferred, else mk_session_id).
+ * Count visits and derive user_type. Counted on our own visit id only: Google's
+ * arrives a moment after the first event, which would count one visit twice.
  * new  = first session ever, returning = 2nd session onward.
  */
 function resolveUserType(sessionKey) {
@@ -106,7 +96,7 @@ export function getIdentity() {
   const client_id = gaClientId() || ownClientId()
   const { sessionId: ga_session_id, sessionNumber: ga_session_number } = gaSession()
   const mk_session_id = mkSessionId()
-  const { userType, count } = resolveUserType(ga_session_id || mk_session_id)
+  const { userType, count } = resolveUserType(mk_session_id)
 
   // mirror the resolved user_type for server-side reads
   setCookie('mk_user_type', userType)
@@ -120,6 +110,7 @@ export function getIdentity() {
     mk_session_id,
     user_type: userType,
     visit_count: count,
+    user_id: getUserId(), // hashed email, once they have enquired
   }
 }
 

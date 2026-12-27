@@ -7,9 +7,8 @@ export const metadata: Metadata = {
   title: 'Web Development Case Study',
   description:
     'How we rebuild a slow, hard-to-edit website into a fast, measurable one the team can run themselves. An illustrative case study.',
-  keywords: ['web development case study', 'website redesign', 'conversion optimization', 'Core Web Vitals', 'Next.js agency'],
   alternates: { canonical: '/projects/web-development' },
-  openGraph: { title: 'Marrelay - Web Development Case Study', description: 'A website that sells, not just sits there.', url: '/projects/web-development', images: OG_IMAGES },
+  openGraph: { title: 'Web Development Case Study | Marrelay', description: 'A website that sells, not just sits there.', url: '/projects/web-development', images: OG_IMAGES },
 }
 
 export default async function WebDevelopmentPage() {

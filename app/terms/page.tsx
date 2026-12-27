@@ -6,7 +6,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   alternates: { canonical: '/terms' },
-  openGraph: { title: 'Marrelay - Terms & Conditions', url: '/terms', images: OG_IMAGES },
+  openGraph: { title: 'Terms & Conditions | Marrelay', url: '/terms', images: OG_IMAGES },
   description: 'The rules for using the Marrelay website.',
 }
 

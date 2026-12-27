@@ -30,13 +30,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   // The <title> may differ from the on-page H1: see Post.seoTitle.
   const seoTitle = post.seoTitle ?? post.title
   return {
-    // Absolute, so the root "Marrelay - %s" template does not prefix the brand.
-    // On an article the keywords should lead, and the 11-character prefix was
+    // Absolute, so the root "%s | Marrelay" template does not add the brand.
+    // On an article the keywords should lead, and the 11 extra characters were
     // pushing several of these past the ~60 characters Google renders. Google
     // appends the site name itself when it wants to.
     title: { absolute: seoTitle },
     description: post.description,
-    keywords: post.tags,
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
@@ -87,9 +86,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     ],
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { '@type': 'Organization', name: 'Marrelay', url: SITE },
+    author: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Marrelay', url: `${SITE}/about` },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
       name: 'Marrelay',
       logo: { '@type': 'ImageObject', url: `${SITE}/assets/marrelay-mark.png` },
     },
@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blogs` },
+      { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE}/blogs` },
       { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE}/blogs/${post.slug}` },
     ],
   }
@@ -138,11 +138,11 @@ export default async function ArticlePage({ params }: { params: { slug: string }
       <article>
         <header className="v-wrap v-top-sm">
           <div className="v-art-head">
-            <p className="mt" data-reveal>
+            <p className="mt">
               <Link href="/blogs">Journal</Link> · {post.category} · {post.readMinutes} min read
             </p>
-            <h1 data-reveal data-delay="1">{post.title}</h1>
-            <p className="ex" data-reveal data-delay="2">{plainText(post.excerpt)}</p>
+            <h1>{post.title}</h1>
+            <p className="ex">{plainText(post.excerpt)}</p>
           </div>
           <div className="v-byline" data-reveal data-delay="3">
             <div className="who">
@@ -157,7 +157,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         {banner && (
           <div className="v-wrap" style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="v-art-banner" data-reveal><img {...rimg(banner)} data-slot={postPhotoKey(post.slug)} alt="" fetchPriority="high" decoding="async" /></div>
+            <div className="v-art-banner"><img {...rimg(banner)} data-slot={postPhotoKey(post.slug)} alt="" fetchPriority="high" decoding="async" /></div>
           </div>
         )}
 

@@ -149,7 +149,7 @@ export default function Header() {
       )}
 
       <nav className="v-wrap v-hdr-row" aria-label="Main">
-        <Link href="/" className="v-logo" aria-label={`${brandName} home`}>
+        <Link href="/" className="v-logo">
           <img src={logo} alt="" width={28} height={28} />
           <span className="v-logo-txt">
             <b>{brandName}</b>

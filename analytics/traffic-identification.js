@@ -14,7 +14,7 @@
  *  - GA4 client ID + GA4 session ID (read from Google's _ga cookies)
  *  - Our own session ID (30-minute inactivity window, like GA4)
  *  - FIRST-touch attribution (persisted forever in localStorage)
- *  - SESSION-touch attribution (persisted per session in sessionStorage)
+ *  - SESSION-touch attribution (persisted for the visit)
  *  - Channel group for both, using GA4-style rules (see channelGroup())
  *  - The referrer URL and landing page
  *
@@ -25,15 +25,14 @@
  *   import { getTrafficData } from '@/analytics/traffic-identification'
  *   const traffic = getTrafficData()   // attach to lead submissions
  *
- * A future dataLayer implementation should also live in this folder so
- * every acquisition-related concern stays in one place.
+ * The dataLayer events that carry this are in datalayer.js and events.js.
  * =====================================================================
  */
 
-import { local, session as sess, setOwnCookie, memoryCookie, isOwnCookie, analyticsAllowed } from './storage'
+import { local, local as sess, setOwnCookie, memoryCookie, isOwnCookie, analyticsAllowed, gaSession } from './storage'
 
 const FIRST_KEY = 'mk_first_touch'      // localStorage - first ever visit
-const SESSION_KEY = 'mk_session_touch'  // sessionStorage - this visit
+const SESSION_KEY = 'mk_session_touch'  // localStorage - this visit, across tabs
 const SESSION_ID_KEY = 'mk_session_id'
 const SESSION_LAST_SEEN = 'mk_session_last_seen'
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000 // 30 min, matching GA4 default
@@ -44,14 +43,42 @@ const CLICK_ID_PARAMS = [
   'msclkid', 'dclid', 'twclid', 'sclid', 'irclickid',
 ]
 
-const SEARCH_ENGINES = [
-  'google.', 'bing.', 'duckduckgo.', 'yahoo.', 'baidu.', 'yandex.', 'ecosia.', 'brave.',
+/**
+ * Known sites. Matched on whole parts of the address, never on loose text:
+ * "x.com" must not match netflix.com, nor "t.co" microsoft.com.
+ * An entry with a dot is a domain; one without is a name with any ending
+ * (google -> google.ca, www.google.co.uk).
+ */
+const AI_ASSISTANTS = [
+  'chatgpt.com', 'chat.openai.com', 'gemini.google.com', 'copilot.microsoft.com', 'perplexity.ai',
+  'claude.ai', 'grok.com', 'deepseek.com', 'meta.ai', 'mistral.ai',
 ]
+const SEARCH_ENGINES = ['google', 'bing', 'duckduckgo', 'yahoo', 'baidu', 'yandex', 'ecosia', 'search.brave.com', 'qwant', 'startpage']
+const NOT_SEARCH = ['mail.google.com', 'docs.google.com', 'drive.google.com', 'meet.google.com', 'calendar.google.com', 'classroom.google.com', 'sites.google.com', 'mail.yahoo.com', 'accounts.google.com']
 const SOCIAL_SITES = [
-  'facebook.', 'instagram.', 'linkedin.', 'twitter.', 't.co', 'x.com', 'tiktok.',
-  'pinterest.', 'reddit.', 'youtube.', 'threads.', 'snapchat.', 'lnkd.in', 'fb.me',
+  'facebook', 'instagram', 'linkedin', 'twitter', 'tiktok', 'pinterest', 'reddit', 'threads', 'snapchat',
+  'x.com', 't.co', 'lnkd.in', 'fb.me', 'fb.com', 'bsky.app', 'pin.it',
 ]
-const VIDEO_SITES = ['youtube.', 'vimeo.', 'twitch.']
+const VIDEO_SITES = ['youtube', 'youtu.be', 'vimeo', 'twitch']
+// short names people and ad platforms put in utm_source ("ig" and "fb" are what Meta fills in)
+const AI_NAMES = ['chatgpt', 'openai', 'gemini', 'copilot', 'perplexity', 'claude', 'grok', 'deepseek']
+const SOCIAL_NAMES = ['x', 'fb', 'ig', 'meta', 'li']
+
+const onSite = (host, list) => list.some((d) => (d.includes('.')
+  ? host === d || host.endsWith('.' + d)
+  : host.split('.').slice(0, -1).includes(d)))
+
+/** 'ai' | 'search' | 'social' | 'video' | '' for a referrer host or a utm_source. */
+function kindOf(source) {
+  const v = String(source || '').toLowerCase().replace(/^www\./, '')
+  if (!v) return ''
+  const named = (list, extra = []) => [...list.map((d) => (d.includes('.') ? '' : d)), ...extra].includes(v) || onSite(v, list)
+  if (named(AI_ASSISTANTS, AI_NAMES)) return 'ai'
+  if (named(SEARCH_ENGINES) && !onSite(v, NOT_SEARCH)) return 'search'
+  if (named(SOCIAL_SITES, SOCIAL_NAMES)) return 'social'
+  if (named(VIDEO_SITES)) return 'video'
+  return ''
+}
 
 // Internal / debug referrers. Traffic that arrives from these is NOT real
 // acquisition - it's us testing tags. tagassistant.google.com is the Google
@@ -95,14 +122,6 @@ function ga4ClientId() {
   return m ? m[0] : ''
 }
 
-/** GA4 session id, from any _ga_XXXX cookie: GS1.1.<sessionId>.<n>... */
-function ga4SessionId() {
-  const m = document.cookie.match(/_ga_[A-Z0-9]+=([^;]+)/)
-  if (!m) return ''
-  const parts = decodeURIComponent(m[1]).split('.')
-  return parts.length > 2 ? parts[2] : ''
-}
-
 function uuid() {
   try {
     return crypto.randomUUID()
@@ -121,7 +140,8 @@ function hostOf(url) {
 function isExternalReferrer(ref) {
   if (!ref) return false
   const h = hostOf(ref)
-  return !!h && h !== window.location.hostname
+  const ours = (x) => x === 'marrelay.com' || x.endsWith('.marrelay.com')
+  return !!h && h !== window.location.hostname && !(ours(h) && ours(window.location.hostname))
 }
 
 /* ------------------------------------------------------------------ */
@@ -180,23 +200,26 @@ function inferSourceMedium(t) {
     return { source: 'gtm-debug', medium: 'internal' }
   }
 
+  const paidSearch = t.clickIds.gclid || t.clickIds.gbraid || t.clickIds.wbraid
   if (!source) {
-    if (t.clickIds.gclid || t.clickIds.gbraid || t.clickIds.wbraid) { source = 'google'; medium = medium || 'cpc' }
-    else if (t.clickIds.fbclid) { source = 'facebook'; medium = medium || 'paid-social' }
+    const host = hostOf(t.referrer).replace(/^www\./, '')
+    if (paidSearch) { source = 'google'; medium = medium || 'cpc' }
+    else if (t.clickIds.msclkid) { source = 'bing'; medium = medium || 'cpc' }
+    else if (t.clickIds.dclid) { source = 'dv360'; medium = medium || 'display' }
+    // Meta adds fbclid to every link people tap, paid or not, so on its own it does not mean an ad.
+    // Our ads must carry utm_medium=paid-social to be counted as paid.
+    else if (t.clickIds.fbclid) { source = /instagram/.test(host) ? 'instagram' : 'facebook'; medium = medium || 'social' }
     else if (t.clickIds.li_fat_id) { source = 'linkedin'; medium = medium || 'paid-social' }
     else if (t.clickIds.ttclid) { source = 'tiktok'; medium = medium || 'paid-social' }
     else if (t.clickIds.epik) { source = 'pinterest'; medium = medium || 'paid-social' }
-    else if (t.clickIds.msclkid) { source = 'bing'; medium = medium || 'cpc' }
     else if (t.clickIds.twclid) { source = 'x'; medium = medium || 'paid-social' }
     else if (t.clickIds.sclid) { source = 'snapchat'; medium = medium || 'paid-social' }
-    else if (t.clickIds.dclid) { source = 'dv360'; medium = medium || 'display' }
-    else if (t.referrer) {
-      const h = hostOf(t.referrer)
-      source = h.replace(/^www\./, '')
-      if (SEARCH_ENGINES.some((s) => h.includes(s))) medium = medium || 'organic'
-      else if (SOCIAL_SITES.some((s) => h.includes(s))) medium = medium || 'social'
-      else medium = medium || 'referral'
-    }
+    else if (host) source = host
+  }
+  if (source && !medium) {
+    const kind = kindOf(source)
+    medium = paidSearch || t.clickIds.msclkid ? 'cpc'
+      : { ai: 'ai-assistant', search: 'organic', social: 'social', video: 'social' }[kind] || (t.source ? '' : 'referral')
   }
 
   if (!source) { source = '(direct)'; medium = '(none)' }
@@ -214,24 +237,22 @@ function channelGroup(t) {
   const { source, medium } = inferSourceMedium(t)
   const src = source.toLowerCase()
   const med = medium.toLowerCase()
-  const paidMediums = /^(cpc|ppc|paid|paid-social|paid_social|paidsearch|sem|retargeting|display|banner|cpm|cpv)$/
+  const paid = /^(.*cp.*|ppc|sem|retargeting|paid.*)$/.test(med)
 
   if (src === '(direct)' && med === '(none)') return 'Direct'
-  const isSearch = SEARCH_ENGINES.some((s) => src.includes(s.replace('.', ''))) || ['google', 'bing', 'yahoo', 'duckduckgo', 'baidu', 'yandex'].includes(src)
-  const isSocial = SOCIAL_SITES.some((s) => src.includes(s.replace(/\.|com/g, ''))) ||
-    ['facebook', 'instagram', 'linkedin', 'twitter', 'x', 'tiktok', 'pinterest', 'reddit', 'threads', 'snapchat'].includes(src)
-  const isVideo = VIDEO_SITES.some((s) => src.includes(s.replace('.', ''))) || src === 'youtube'
+  const kind = kindOf(src)
 
-  if (isSearch && paidMediums.test(med)) return 'Paid Search'
-  if (isSocial && paidMediums.test(med)) return 'Paid Social'
-  if (isVideo && paidMediums.test(med)) return 'Paid Video'
-  if (med === 'display' || med === 'banner' || med === 'cpm') return 'Display'
-  if (paidMediums.test(med)) return 'Paid Other'
-  if (isSearch) return 'Organic Search'
-  if (isSocial) return 'Organic Social'
-  if (isVideo) return 'Organic Video'
+  if (/^(display|banner|expandable|interstitial|cpm)$/.test(med)) return 'Display'
+  if (kind === 'search' && paid) return 'Paid Search'
+  if (kind === 'social' && paid) return 'Paid Social'
+  if (kind === 'video' && paid) return 'Paid Video'
+  if (paid) return 'Paid Other'
+  if (kind === 'ai' || med === 'ai-assistant') return 'AI Assistant'
   if (med === 'email' || src === 'email' || med === 'e-mail') return 'Email'
   if (med === 'affiliate') return 'Affiliates'
+  if (kind === 'search') return 'Organic Search'
+  if (kind === 'video') return 'Organic Video'
+  if (kind === 'social' || /^(social|social-network|social-media|sm)$/.test(med)) return 'Organic Social'
   if (med === 'referral' || t.referrer) return 'Referral'
   return 'Unassigned'
 }
@@ -253,6 +274,8 @@ export function initTraffic() {
     if (!sess.getItem(SESSION_ID_KEY) || expired) {
       sess.setItem(SESSION_ID_KEY, uuid())
       sess.removeItem(SESSION_KEY) // new session -> new session attribution
+      sess.removeItem('mk_session_views')
+      sess.removeItem('mk_session_engaged')
     }
     sess.setItem(SESSION_LAST_SEEN, String(now))
     // mirror session id into a session cookie so the server can read it
@@ -293,7 +316,7 @@ export function getTrafficData() {
     return {
       // identifiers
       gaClientId: ga4ClientId(),
-      gaSessionId: ga4SessionId(),
+      gaSessionId: gaSession().sessionId,
       sessionId: sess.getItem(SESSION_ID_KEY) || '',
       // click ids (session touch has priority; falls back to first touch)
       clickIds: { ...first.clickIds, ...session.clickIds },

@@ -6,7 +6,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   alternates: { canonical: '/privacy' },
-  openGraph: { title: 'Marrelay - Privacy Policy', url: '/privacy', images: OG_IMAGES },
+  openGraph: { title: 'Privacy Policy | Marrelay', url: '/privacy', images: OG_IMAGES },
   description: 'What Marrelay collects, why, who sees it, and how to see, correct or delete your information.',
 }
 

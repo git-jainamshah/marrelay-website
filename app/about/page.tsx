@@ -7,7 +7,7 @@ import { rimg } from '@/lib/img'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'About Marrelay',
+  title: 'About Our Toronto Digital Studio',
   description:
     'Marrelay is a Toronto digital studio that quotes one fixed price for a project instead of billing by the hour. Here is why we started it.',
   alternates: { canonical: '/about' },

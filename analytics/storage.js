@@ -7,7 +7,8 @@
  */
 const mem = { local: {}, session: {}, cookie: {} }
 
-const OWN_LOCAL = ['mk_first_touch', 'mr_vid']
+const OWN_LOCAL = ['mk_first_touch', 'mr_vid', 'mk_session_touch', 'mk_session_id', 'mk_session_last_seen', 'mk_session_views', 'mk_session_engaged']
+// the mk_* names here were kept per tab until December 2026; still listed so a refusal clears them
 const OWN_SESSION = ['mk_session_touch', 'mk_session_id', 'mk_session_last_seen', 'mr_sid']
 const OWN_COOKIES = ['mk_sid', 'mk_first_touch', 'mk_session_touch', 'mk_cid', 'mk_last_sess', 'mk_sessions', 'mk_first_ts', 'mk_user_type', 'mk_uid']
 
@@ -51,7 +52,8 @@ export function isOwnCookie(name) {
 /** Analytics was just allowed: save what this visit has gathered so far. */
 export function saveMemory() {
   try {
-    for (const [k, v] of Object.entries(mem.local)) if (!localStorage.getItem(k)) localStorage.setItem(k, v)
+    // who they are and how they first came is kept from before; this visit replaces an older one
+    for (const [k, v] of Object.entries(mem.local)) if (k.startsWith('mk_session') || !localStorage.getItem(k)) localStorage.setItem(k, v)
     for (const [k, v] of Object.entries(mem.session)) sessionStorage.setItem(k, v)
     for (const [k, c] of Object.entries(mem.cookie)) writeCookie(k, c.value, c.days)
   } catch { /* storage blocked */ }
@@ -73,4 +75,24 @@ export function forgetAnalytics() {
     OWN_SESSION.forEach((k) => sessionStorage.removeItem(k))
     dropCookies((n) => isOwnCookie(n) || /^_ga(_|$)|^_gid$|^_gat/.test(n))
   } catch { /* storage blocked */ }
+}
+
+/**
+ * The GA4 session, from the _ga_XXXX cookie. Two formats are in use:
+ *   GS1.1.<id>.<number>.<engaged>...        until spring 2025
+ *   GS2.1.s<id>$o<number>$g<engaged>$t...   since then
+ */
+export function gaSession() {
+  const none = { sessionId: '', sessionNumber: '' }
+  if (typeof document === 'undefined') return none
+  const m = document.cookie.match(/(?:^|; )_ga_[A-Z0-9]+=([^;]+)/)
+  if (!m) return none
+  const v = decodeURIComponent(m[1])
+  const two = v.match(/^GS2\.\d+\.(.+)$/)
+  if (two) {
+    const part = Object.fromEntries(two[1].split('$').map((x) => [x[0], x.slice(1)]))
+    return { sessionId: part.s || '', sessionNumber: part.o || '' }
+  }
+  const one = v.split('.')
+  return { sessionId: one[2] || '', sessionNumber: one[3] || '' }
 }

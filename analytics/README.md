@@ -1,30 +1,57 @@
 # Analytics
 
-Everything acquisition-related lives in this folder so future developers (or
-agencies) find it in one place.
+Every event goes through `dlPush` in `datalayer.js`. Nothing else may push to `window.dataLayer`, except the consent
+events (`lib/consent.ts`) and `admin_login`. Google Tag Manager reads these events; the site never calls GA4, Google Ads,
+Meta or OpenAI itself.
 
-| File | Purpose |
+Add `?dl_debug=1` to any page to print each event in the browser console.
+
+## Files
+
+| File | What it does |
 |---|---|
-| `traffic-identification.js` | Browser-side capture of click IDs (gclid, fbclid, li_fat_id, ttclid, epik, msclkid, twclid, sclid, dclid, irclickid + generic sweep), UTMs, GA4 client/session IDs, our own 30-min session ID, first-touch + session-touch attribution, GA4-style channel grouping, referrer + landing page. Exports `getTrafficData()` / `initTraffic()`. |
+| `datalayer.js` | The one way in. Adds the shared fields, keeps `page_view` first, clears old ecommerce data, removes private values from addresses. |
+| `events.js` | One helper per event. |
+| `AutoTrack.tsx` | Page views, scrolling, engaged visits and all clicks. |
+| `ViewItem.tsx`, `ViewItemList.tsx`, `seen.ts` | Service page views, service lists and forms, counted when on screen. |
+| `service-catalog.js` | The five services as GA4 items, and the value of a lead for each budget. |
+| `traffic-identification.js` | Where a visit came from: ad click ids, UTMs, channel, landing page. Also saved with each lead. |
+| `identity.js`, `storage.js` | Visitor and visit ids. Written only when the visitor's cookie choice allows it. |
+| `hash.js` | SHA-256 of contact details for enhanced conversions. Plain details never reach the dataLayer. |
 
-## How it flows
+## Events
 
-1. `TrafficInit` (in `components/TrafficInit.tsx`) calls `initTraffic()` on every
-   page view - this is what persists first-touch (localStorage, forever) and
-   session-touch (sessionStorage, 30-min window).
-2. Every lead form (`components/ContactLeadForm.tsx`, `components/PromoBanner.tsx`)
-   attaches `getTrafficData()` to its submission.
-3. The API (`app/api/leads/route.ts`) writes the lead to the `leads` table and the
-   marketing snapshot to the `leads_marketing` table (see `lib/admin/db.ts`).
+| Event | When | Own fields |
+|---|---|---|
+| `page_view` | Each page, first load and moves inside the site | `page_view_number` |
+| `scroll_depth` | 25, 50, 75, 90%, once each per page | `percent_scrolled` |
+| `engaged_visit` | Once a visit: 10 seconds in view, or a second page | `trigger_reason`, `engagement_time_msec` |
+| `navigation_click` | Header and footer links | `nav_label`, `nav_url`, `nav_group`, `nav_location` |
+| `menu_open` | A menu opens | `menu_name` |
+| `cta_click` | Any button-style link or button, except a form's send button | `cta_text`, `cta_destination`, `cta_location`, `cta_type` |
+| `link_click` / `outbound_click` | Text links on this site / to another site | `link_url`, `link_text`, `link_domain` |
+| `contact_click` | Email or phone link | `contact_method`, `contact_location` |
+| `social_click` | A social profile | `platform` |
+| `site_search` / `site_search_select` | Search / a result opened | `search_term`, `results_count`, `selected_url`, `result_position` |
+| `blog_view`, `blog_read_progress`, `blog_read_complete`, `blog_share` | Articles | see `components/blog/ArticleClient.tsx` |
+| `case_study_interaction` | A demo on a case study | `widget`, `action`, `interaction_value` |
+| `view_item_list` / `select_item` / `view_item` | Service list seen / service chosen / service page opened | `ecommerce` |
+| `form_view` / `form_start` | Form on screen / first field used | `form_id`, `form_type` |
+| `form_error` / `form_failed` | A field needs fixing / we could not save it | `error_field_list` / `http_status` |
+| `add_to_cart` | A service is ticked | `ecommerce` |
+| `begin_checkout` | A complete enquiry is sent, just before it is saved | `ecommerce`, `form_type` |
+| `generate_lead` | The enquiry is saved. **The conversion.** | `lead_id`, `value`, `currency`, `services_list`, `budget`, `timeline`, `lead_type` |
+| `purchase` | Straight after `generate_lead`: the same lead as revenue. Do not count both as conversions. | `ecommerce` |
+| `form_sent` | Job interest or data deletion form saved. Not a lead. | `form_id`, `form_type` |
+| `job_apply` | "Apply now" on a job | `job_id`, `job_title`, `apply_method` |
+| `consent_loaded` / `consent_update` | Cookie choice known / changed | `consent_groups`, `consent_region`, `consent_gpc` |
 
-## Channel grouping rules (summary)
+Shared fields on every event: `event_id` (unique, use it as the Meta event id), `event_time`, `environment`, `page_*`,
+`device_type`, `consent_*`, visitor and visit ids, `first_*` and `session_*` traffic source. Ad click ids and hashed
+contact details appear only when the visitor allows marketing.
 
-Direct only when there is **no** signal at all (no UTMs, no click IDs, no external
-referrer). Otherwise: Paid Search / Paid Social / Paid Video / Display / Paid Other
-(paid mediums or ad click IDs), Organic Search / Organic Social / Organic Video
-(known engines/platforms), Email, Affiliates, Referral, else Unassigned.
+## Rules
 
-## Future
-
-A GTM/GA4 dataLayer implementation should be added here (e.g. `datalayer.js`)
-so page/event pushes share the same source of truth.
+- A conversion needs a saved lead: no lead id, no `generate_lead`.
+- New event: add a helper in `events.js`, a row here, and a tag in Tag Manager.
+- Nothing is sent from the admin's photo editor.

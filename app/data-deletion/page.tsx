@@ -9,7 +9,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Delete my data',
   alternates: { canonical: '/data-deletion' },
-  openGraph: { title: 'Marrelay - Delete my data', url: '/data-deletion', images: OG_IMAGES },
+  openGraph: { title: 'Delete my data | Marrelay', url: '/data-deletion', images: OG_IMAGES },
   description: 'Ask Marrelay to delete the personal information we hold about you.',
 }
 

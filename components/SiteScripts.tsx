@@ -59,8 +59,12 @@ function afterConsent(loader: string): string {
   return `(function(w){w.mrTags=w.mrTags||[];w.mrTags.push(function(){${loader}});if(${CONSENT_GIVEN})w.mrTags.splice(0).forEach(function(f){f()})})(window);`
 }
 
+/**
+ * After a late yes the page has already recorded events. The start marker goes in front of them,
+ * so Tag Manager sets itself up first and then reads them in order.
+ */
 function gtmLoader(id: string): string {
-  return `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`
+  return `(function(w,d,s,l,i){var q=w[l]=w[l]||[],n=q.findIndex(function(e){return e&&e.event});q.splice(n<0?q.length:n,0,{'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`
 }
 
 function tealiumLoader(path: string): string {

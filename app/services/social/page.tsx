@@ -4,7 +4,7 @@ import { mergePackages } from '@/lib/pricing'
 import { OG_IMAGES } from '@/lib/og'
 
 export const metadata: Metadata = {
-  title: 'Social Media Marketing in Toronto',
+  title: 'Social Media Management in Toronto',
   description:
     'Toronto social media studio. We run your channels end to end: strategy, content, community, and creator partnerships.',
   alternates: { canonical: '/services/social' },

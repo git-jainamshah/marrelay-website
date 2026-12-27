@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'A flat 30% off your first project with Marrelay. Web, data and analytics, social, SEO and ads, engineering and CAD. One fixed price agreed before we start. Toronto, working across Canada and the US.',
   alternates: { canonical: '/lp/launch' },
   openGraph: {
-    title: 'Marrelay - 30% off your first project',
+    title: '30% off your first project | Marrelay',
     description: 'A flat 30% off your first project, across every service. One fixed price, agreed before we start.',
     url: '/lp/launch',
     images: [{ url: '/assets/marrelay-header.png', width: 1200, height: 630, alt: 'Marrelay 30% offer' }],
