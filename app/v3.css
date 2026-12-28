@@ -249,6 +249,15 @@ body:has(> .v3) { background: #FFFFFF; }
 .v3 .search-div { flex: none; width: 1px; height: 20px; background: #33332F; }
 .v3 .search-close { flex: none; cursor: pointer; border: 0; background: transparent; padding: 6px 0; font-size: 13px; color: #A9A8A2; font-family: var(--v-sans); }
 .v3 .search-close:hover { color: var(--v-bg); }
+.v3 .search-close .x { display: none; }
+/* no Esc key on phones and tablets: a cross closes the search, the small round one only clears the text */
+@media (max-width: 1000px), (hover: none) {
+  .v3 .search-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; color: var(--v-bg); }
+  .v3 .search-close .k { display: none; }
+  .v3 .search-close .x { display: block; }
+  .v3 .search-clear { padding: 5px; border-radius: 50%; background: #33332F; color: var(--v-bg); }
+  .v3 .search-clear svg { width: 11px; height: 11px; }
+}
 .v3 .search-body { border-top: 1px solid #262626; max-height: calc(100vh - 64px); overflow: auto; -webkit-overflow-scrolling: touch; }
 .v3 .search-body-in { max-width: 1440px; margin: 0 auto; padding: 8px clamp(20px,4vw,56px) 16px; }
 .v3 .search-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 12px 0 10px; }
@@ -266,7 +275,6 @@ body:has(> .v3) { background: #FFFFFF; }
 @media (max-width: 640px) {
   .v3 .search-bar-in { height: 58px; gap: 10px; }
   .v3 .search-bar-in input { font-size: 16px; }
-  .v3 .search-close { display: none; }
   .v3 .search-row .tag { display: none; }
   .v3 .search-row .tx { font-size: 15px; }
 }
