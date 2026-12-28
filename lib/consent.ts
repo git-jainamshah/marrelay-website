@@ -40,8 +40,10 @@ export type ConsentSource = 'accept' | 'reject' | 'settings' | 'do_not_sell'
  *   under "on until refused" rules only counts there when it was a no.
  * - GPC switches marketing off everywhere, also over an older yes. Only a yes given
  *   while the signal was on (last digit 1) stands.
+ * - A host can add a Tag Manager of its own above this script (Cloudflare's "Google tag gateway" does). Its events are
+ *   then already waiting, so the consent defaults move to the front of the queue: no tag runs before it knows the choice.
  */
-export const consentHead = (cfg: ConsentCfg) => `(function(w,d,n,cfg){w.mrConsentCfg=cfg;var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=cfg.gpc&&(r[2]==='1'||n.globalPrivacyControl===true),optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;if(w.name==='${EDIT_FRAME}'&&w.parent!==w){ok=true;a=m=false}w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};var S={};Object.keys(cfg.gcm).forEach(function(k){var v=cfg.gcm[k];S[k]=G(v==='always'||(v==='analytics'&&a)||(v==='marketing'&&m))});w.gtag('consent','default',S);w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator,${JSON.stringify(cfg).replace(/</g, '\\u003c')});`
+export const consentHead = (cfg: ConsentCfg) => `(function(w,d,n,cfg){w.mrConsentCfg=cfg;var g=function(k,p){var m=d.cookie.match(new RegExp('(?:^|; )'+k+'='+p));return m||[]},r=g('${REGION_COOKIE}','(global|california|quebec|gdpr)\\\\.([01])'),c=g('${CONSENT_COOKIE}','2\\\\.([01])([01])\\\\.([io])([01])'),region=r[1]||'gdpr',gpc=cfg.gpc&&(r[2]==='1'||n.globalPrivacyControl===true),optIn=region==='quebec'||region==='gdpr',a=c[1]==='1',m=c[2]==='1',ok=!!c[0]&&!(optIn&&c[3]==='o'&&(a||m));if(!ok)a=m=!optIn;if(gpc&&!(ok&&c[4]==='1'))m=false;if(w.name==='${EDIT_FRAME}'&&w.parent!==w){ok=true;a=m=false}w.mrConsent={region:region,optIn:optIn,gpc:gpc,decided:ok,analytics:a,marketing:m};var G=function(b){return b?'granted':'denied'};w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};var S={};Object.keys(cfg.gcm).forEach(function(k){var v=cfg.gcm[k];S[k]=G(v==='always'||(v==='analytics'&&a)||(v==='marketing'&&m))});w.gtag('consent','default',S);var q=w.dataLayer;if(q.length>1&&!w.google_tag_manager)q.unshift(q.pop());w.gtag('set','ads_data_redaction',true);w.dataLayer.push({event:'consent_loaded',consent_manager:'marrelay',consent_region:region,consent_model:optIn?'opt_in':'opt_out',consent_gpc:gpc,consent_decided:ok,consent_analytics:G(a),consent_marketing:G(m),consent_groups:',C0001,'+(a?'C0002,':'')+(m?'C0004,':'')})})(window,document,navigator,${JSON.stringify(cfg).replace(/</g, '\\u003c')});`
 
 const STRICT: ConsentState = { region: 'gdpr', optIn: true, gpc: false, decided: false, analytics: false, marketing: false }
 
@@ -104,7 +106,9 @@ export function saveConsent(c: Consent, source: ConsentSource) {
     consent_analytics: word(c.analytics), consent_marketing: word(c.marketing),
     consent_groups: `,C0001,${c.analytics ? 'C0002,' : ''}${c.marketing ? 'C0004,' : ''}`,
   }
-  if ((c.analytics || c.marketing) && w.mrTags?.length && !restart) {
+  // Already running although we did not start it (see the note above): tell it, starting it again would do nothing.
+  const running = !!w.google_tag_manager
+  if ((c.analytics || c.marketing) && w.mrTags?.length && !restart && !running) {
     // Tag Manager has not loaded yet: start it with this choice already in place,
     // exactly like a returning visitor, so this page's own view is counted too.
     const first = w.dataLayer.find((e: any) => e?.[0] === 'consent' && e[1] === 'default')
