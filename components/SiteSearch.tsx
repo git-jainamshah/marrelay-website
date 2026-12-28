@@ -120,7 +120,12 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
               </button>
             )}
             <span className="search-div" aria-hidden="true" />
-            <button type="button" className="search-close" onClick={close}>Esc</button>
+            <button type="button" className="search-close" onClick={close} aria-label="Close search">
+              <span className="k" aria-hidden="true">Esc</span>
+              <svg className="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
+              </svg>
+            </button>
           </div>
         </div>
 

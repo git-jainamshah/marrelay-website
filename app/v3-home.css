@@ -725,7 +725,9 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 .v3 .v-jcount button { margin-left: 14px; padding: 8px 0; border: 0; background: none; color: var(--v-ink); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .v3 .v-jmore { display: block; min-height: 48px; margin: 28px auto 0; padding: 0 26px; border: 1px solid var(--v-line); border-radius: 999px; background: none; color: var(--v-ink); font: 400 15px var(--v-sans); cursor: pointer; }
 /* a tap on a phone leaves :hover stuck, so links there keep their colour */
-@media (hover: none) { .v3 .v-join a:hover, .v3 .v-tiles a:hover { color: inherit; } }
+@media (hover: none) { .v3 .v-join a:hover { color: inherit; } }
+/* the names on the service photographs stay white, tapped or not */
+.v3 .v-tiles a:hover { color: var(--v-bg); }
 
 @media (max-width: 760px) {
   .v3 .v-phero.v-valley { min-height: max(560px, 88svh); }
