@@ -729,6 +729,19 @@ html[data-consent-open] .v3 .v-phero:not(.slim) .inner { padding-bottom: max(32p
 /* the names on the service photographs stay white, tapped or not */
 .v3 .v-tiles a:hover { color: var(--v-bg); }
 
+/* newsprint: grey photo x dot screen, pushed through contrast so the dots swell in the shadows, then paper laid over */
+.v3 .v-tiles .ph, .v3 .v-tiles .ink { position: absolute; inset: 0; overflow: hidden; }
+.v3 .v-tiles .ph { isolation: isolate; }
+.v3 .v-tiles .ink { background: #fff; filter: contrast(1); transition: filter .7s var(--v-ease); }
+.v3 .v-tiles .ink img { filter: grayscale(0) contrast(1) brightness(1); transition: transform 1.4s var(--v-ease), filter .7s var(--v-ease); }
+.v3 .v-tiles .ink::after { content: ''; position: absolute; inset: -60%; transform: rotate(45deg); background: radial-gradient(circle, #000, #fff) 0 0 / 4px 4px; mix-blend-mode: hard-light; opacity: 0; transition: opacity .7s var(--v-ease); }
+.v3 .v-tiles .ph::after { content: ''; position: absolute; inset: 0; background: #EDE8DD; mix-blend-mode: multiply; opacity: 0; transition: opacity .7s var(--v-ease); }
+.v3 .v-tiles a:is(:hover, :active, :focus-visible) .ink { filter: contrast(2.7); transition-duration: .28s; }
+.v3 .v-tiles a:is(:hover, :active, :focus-visible) .ink img { filter: grayscale(1) contrast(.8) brightness(1.04); transition-duration: 1.4s, .28s; }
+.v3 .v-tiles a:is(:hover, :active, :focus-visible) .ink::after { opacity: .42; transition-duration: .28s; }
+.v3 .v-tiles a:is(:hover, :active, :focus-visible) .ph::after { opacity: 1; transition-duration: .28s; }
+.v3 .v-tiles a:is(:hover, :active, :focus-visible)::after { background: linear-gradient(180deg, rgba(14,14,13,0) 28%, rgba(14,14,13,.66) 72%, rgba(14,14,13,.9)); }
+
 @media (max-width: 760px) {
   .v3 .v-phero.v-valley { min-height: max(560px, 88svh); }
   .v3 .v-valley .inner { padding-top: 138px; gap: 40px; }
