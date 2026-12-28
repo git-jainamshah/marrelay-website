@@ -7,6 +7,11 @@ export const cheapestDigitalSetup: Post = {
   seoTitle: 'Cheapest Way to Start a Business Online in 2026',
   excerpt:
     'You can be online, taking payments, and looking legitimate for under CA$130 in your first year. Here is the exact stack, what each piece costs, and the upgrades that are actually worth paying for later.',
+  brief: [
+    'You can start for about {{15}} a year: a domain, a free host and a free email forwarder.',
+    'One clear page beats ten empty ones.',
+    'Wait to pay for help until the site already brings in work.',
+  ],
   description:
     'The cheapest digital setup for a new business in 2026: domain, website, email, payments and analytics, with free and paid options compared.',
   category: 'Starting out',

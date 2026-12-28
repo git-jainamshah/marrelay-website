@@ -7,6 +7,11 @@ export const newWaysToAdvertise: Post = {
   seoTitle: 'New Ways to Advertise in 2026: ChatGPT Ads Explained',
   excerpt:
     'ChatGPT now sells ads with CPC bidding, a self-serve manager and its own conversion measurement. Here is what is actually available, what it means for a small budget, and how to judge any new ad channel before you fund it.',
+  brief: [
+    'ChatGPT ads can now be bought by small businesses, by the click.',
+    'Test one only if you can measure a conversion and afford 4 to 6 weeks without a return.',
+    'If Google and Meta are still improving, spend the next dollar there.',
+  ],
   description:
     'What ChatGPT advertising offers in 2026, how buying and measurement work, and how to judge whether a new ad platform deserves your budget.',
   category: 'Advertising',

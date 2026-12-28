@@ -143,14 +143,14 @@ export function ArticleToc({ items, minutes }: { items: { id: string; text: stri
 }
 
 /** CTA whose clicks are attributed to the article that produced them. */
-export function ArticleCta({ slug, title }: { slug: string; title: string }) {
+export function ArticleCta({ slug, title, service }: { slug: string; title: string; service: string }) {
   return (
     <a
-      href="/contact"
-      className="bp-cta-btn v-btnlike"
+      href={`/contact?service=${service}`}
+      className="btn btn-dark"
       onClick={() => dlPush('blog_cta_click', { blog_slug: slug, blog_title: title, cta: 'book_discovery_call' })}
     >
-      Book a discovery call <span aria-hidden="true">↗</span>
+      Book a free 30-minute call <span aria-hidden="true">→</span>
     </a>
   )
 }

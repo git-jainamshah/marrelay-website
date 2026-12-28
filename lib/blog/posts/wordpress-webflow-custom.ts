@@ -7,6 +7,11 @@ export const wordpressWebflowCustom: Post = {
   seoTitle: 'WordPress vs Webflow vs Custom: An Honest Comparison',
   excerpt:
     'Most comparisons are written by people who only sell one of the three. Here is what each option actually costs over three years, who each one genuinely suits, and the questions that decide it faster than any feature table.',
+  brief: [
+    'Publish often? WordPress. Never want upkeep? Webflow. Need a special feature? Custom.',
+    'Who builds it, and whether you can edit it, matters more than the platform.',
+    'Ask what it costs to leave before you sign.',
+  ],
   description:
     'WordPress, Webflow or custom-built? Real three-year costs, who each option genuinely suits, and how to decide without a feature checklist.',
   category: 'Web Development',

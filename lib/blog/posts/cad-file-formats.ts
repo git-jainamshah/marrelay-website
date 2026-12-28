@@ -7,6 +7,11 @@ export const cadFileFormats: Post = {
   seoTitle: 'DWG vs STEP vs STL: CAD File Formats Explained',
   excerpt:
     'Someone asked you for "a STEP file" and you are not sure what you have. This is the plain-English map of which format does what, which one to send, and how to avoid the expensive mistakes.',
+  brief: [
+    'Having it made? Send STEP and a dimensioned PDF.',
+    'Having it cut? Send DXF. Printing it? STL or 3MF.',
+    'Never accept only native files at handover.',
+  ],
   description:
     'What DWG, DXF, STEP, IGES, STL and 3MF actually are, when to use each, and which file to send your manufacturer or 3D printing service.',
   category: 'Engineering',

@@ -1,334 +1,345 @@
+'use client'
+
+import { useId, useState } from 'react'
+import { Money } from './Money'
+
 /**
- * Hand-drawn style SVG diagrams for the articles. Inline SVG keeps them crisp,
- * theme-aware, fast (no image requests) and accessible.
+ * The diagrams in the articles. They are page elements, not scaled pictures, so
+ * on a phone they reflow and keep their text at reading size. Most can be
+ * tried: the starting state always tells the whole story without a tap.
+ * Styles: "figures" in app/v3-journal.css.
  */
 
-const INK = 'var(--ink)'
-const PAPER = 'var(--paper)'
-const BRAND = 'var(--brand)'
-const MUT = 'var(--ink-mut)'
+function Switch<T extends string>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="fg-sw" role="group" aria-label={label}>
+      {options.map(([k, t]) => (
+        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)}>{t}</button>
+      ))}
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- consent */
+
+const SIGNALS: [string, string][] = [
+  ['analytics_storage', 'Analytics cookies'],
+  ['ad_storage', 'Advertising cookies'],
+  ['ad_user_data', 'Sending user data for ads'],
+  ['ad_personalization', 'Personalised ads'],
+]
+const CONSENT = {
+  wait: { on: false, step: 1, t: 'Tags load, but held back.', d: 'No cookies and no identifiers until the visitor picks.' },
+  yes: { on: true, step: 2, t: 'Full measurement.', d: 'The update unlocks cookies, conversions and remarketing.' },
+  no: { on: false, step: 2, t: 'Still no cookies.', d: 'Google gets anonymous signals and models the gap.' },
+}
 
 export function ConsentFlow() {
+  const [s, set] = useState<keyof typeof CONSENT>('wait')
+  const c = CONSENT[s]
   return (
-    <svg viewBox="0 0 760 250" role="img" aria-label="Consent Mode page load sequence" style={{ width: '100%', height: 'auto' }}>
-      <defs>
-        <marker id="cf-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L7,3 z" fill={INK} />
-        </marker>
-      </defs>
-
-      {/* timeline */}
-      <line x1="30" y1="196" x2="730" y2="196" stroke={INK} strokeWidth="1.5" markerEnd="url(#cf-arrow)" />
-      <text x="30" y="222" fill={MUT} fontSize="11" fontFamily="var(--mono)">PAGE LOAD</text>
-      <text x="660" y="222" fill={MUT} fontSize="11" fontFamily="var(--mono)">TIME</text>
-
-      {[
-        { x: 40, w: 190, t: '1. Consent default', s: 'ad_storage: denied', s2: 'analytics_storage: denied', fill: PAPER },
-        { x: 260, w: 190, t: '2. Google tags load', s: 'Restricted mode', s2: 'No cookies set', fill: PAPER },
-        { x: 480, w: 240, t: '3. Visitor chooses', s: 'gtag(consent, update)', s2: 'Granted signals unlock', fill: 'var(--paper-2)' },
-      ].map((b, i) => (
-        <g key={i}>
-          <rect x={b.x} y="34" width={b.w} height="120" rx="14" fill={b.fill} stroke={INK} strokeWidth="1.5" />
-          <text x={b.x + 16} y="62" fill={INK} fontSize="14" fontWeight="700">{b.t}</text>
-          <text x={b.x + 16} y="88" fill={MUT} fontSize="12" fontFamily="var(--mono)">{b.s}</text>
-          <text x={b.x + 16} y="108" fill={MUT} fontSize="12" fontFamily="var(--mono)">{b.s2}</text>
-          <circle cx={b.x + b.w / 2} cy="196" r="6" fill={i === 2 ? BRAND : INK} />
-          <line x1={b.x + b.w / 2} y1="154" x2={b.x + b.w / 2} y2="190" stroke={INK} strokeWidth="1.2" strokeDasharray="3 3" />
-        </g>
-      ))}
-
-      <text x="486" y="146" fill={BRAND} fontSize="12" fontWeight="700">Modelling fills the gap</text>
-    </svg>
+    <div className="fg">
+      <Switch label="What the visitor does" value={s} onChange={set} options={[['wait', 'Not chosen yet'], ['yes', 'Accepts'], ['no', 'Declines']]} />
+      <ol className="fg-rail" data-step={c.step}>
+        {['Defaults set to denied', 'Google tags load', 'Visitor chooses'].map((t, i) => (
+          <li key={t} className={i <= c.step ? 'on' : undefined}><i aria-hidden="true" />{t}</li>
+        ))}
+      </ol>
+      <ul className="fg-sig">
+        {SIGNALS.map(([k, d]) => (
+          <li key={k} className={c.on ? 'on' : undefined}>
+            <span><code>{k}</code><small>{d}</small></span>
+            <b>{c.on ? 'Granted' : 'Denied'}</b>
+            <i className="tg" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+      <p className="fg-out" aria-live="polite"><b>{c.t}</b> {c.d}</p>
+    </div>
   )
 }
+
+/* -------------------------------------------------------- core web vitals */
+
+const METERS = [
+  { k: 'LCP', n: 'Loading', max: 6, step: 0.1, a: 2.5, b: 4, start: 4.1, f: (v: number) => `${v.toFixed(1)}s` },
+  { k: 'INP', n: 'Response to a tap', max: 800, step: 10, a: 200, b: 500, start: 180, f: (v: number) => `${v}ms` },
+  { k: 'CLS', n: 'Jumping around', max: 0.4, step: 0.01, a: 0.1, b: 0.25, start: 0.28, f: (v: number) => v.toFixed(2) },
+]
+
+// whole numbers: fractions adding up to less than 1fr would leave part of the bar empty
+const zones = (m: (typeof METERS)[number]) => [m.a, m.b - m.a, m.max - m.b].map((x) => `${Math.round(x * 1000)}fr`).join(' ')
 
 export function CwvMeters() {
-  const meters = [
-    { label: 'LCP', sub: 'Loading', good: 'under 2.5s', pct: 0.42 },
-    { label: 'INP', sub: 'Responsiveness', good: 'under 200ms', pct: 0.3 },
-    { label: 'CLS', sub: 'Visual stability', good: 'under 0.1', pct: 0.24 },
-  ]
+  const [v, set] = useState(METERS.map((m) => m.start))
+  const grade = METERS.map((m, i) => (v[i] <= m.a ? 0 : v[i] <= m.b ? 1 : 2))
+  const bad = METERS.filter((_, i) => grade[i] > 0).map((m) => m.k)
   return (
-    <svg viewBox="0 0 760 230" role="img" aria-label="Core Web Vitals thresholds" style={{ width: '100%', height: 'auto' }}>
-      {meters.map((m, i) => {
-        const y = 26 + i * 66
-        return (
-          <g key={m.label}>
-            <text x="12" y={y + 20} fill={INK} fontSize="18" fontWeight="700">{m.label}</text>
-            <text x="70" y={y + 20} fill={MUT} fontSize="12">{m.sub}</text>
-            {/* bar */}
-            <rect x="210" y={y + 4} width="420" height="20" rx="10" fill="var(--paper-3)" stroke={INK} strokeWidth="1.2" />
-            <rect x="210" y={y + 4} width={420 * 0.45} height="20" rx="10" fill="var(--sage)" opacity="0.9" />
-            <rect x={210 + 420 * 0.45} y={y + 4} width={420 * 0.28} height="20" fill="var(--butter)" opacity="0.9" />
-            <rect x={210 + 420 * 0.73} y={y + 4} width={420 * 0.27} height="20" fill={BRAND} opacity="0.75" />
-            {/* marker */}
-            <polygon
-              points={`${210 + 420 * m.pct},${y + 2} ${205 + 420 * m.pct},${y - 8} ${215 + 420 * m.pct},${y - 8}`}
-              fill={INK}
-            />
-            <text x="646" y={y + 19} fill={INK} fontSize="12" fontFamily="var(--mono)">{m.good}</text>
-          </g>
-        )
-      })}
-      <text x="212" y="222" fill="var(--sage)" fontSize="11" fontWeight="700">GOOD</text>
-      <text x="404" y="222" fill="var(--butter)" fontSize="11" fontWeight="700">NEEDS WORK</text>
-      <text x="556" y="222" fill={BRAND} fontSize="11" fontWeight="700">POOR</text>
-    </svg>
+    <div className="fg">
+      <p className="fg-t">Slide to your own numbers.</p>
+      {METERS.map((m, i) => (
+        <label key={m.k} className="fg-m" data-g={grade[i]}>
+          <span className="hd"><b>{m.k}</b> <span>{m.n}</span><strong>{m.f(v[i])} <em>{['Good', 'Needs work', 'Poor'][grade[i]]}</em></strong></span>
+          <span className="tr">
+            <span className="z" style={{ gridTemplateColumns: zones(m) }} aria-hidden="true"><i /><i /><i /></span>
+            <input type="range" min={0} max={m.max} step={m.step} value={v[i]} aria-label={`${m.k}, ${m.n}`} aria-valuetext={`${m.f(v[i])}, ${['good', 'needs work', 'poor'][grade[i]]}`}
+              onChange={(e) => set(v.map((x, n) => (n === i ? Number(e.target.value) : x)))} />
+          </span>
+          <span className="ax" style={{ gridTemplateColumns: zones(m) }} aria-hidden="true"><span>{m.f(m.a)}</span><span>{m.f(m.b)}</span><span /></span>
+        </label>
+      ))}
+      <p className="fg-out" aria-live="polite">
+        {bad.length ? <><b>Fix {bad.join(' and ')} first.</b> Google wants all three left of the first mark.</> : <><b>All three pass.</b> Leave them alone and work on something else.</>}
+      </p>
+    </div>
   )
 }
+
+/* ------------------------------------------------------------ cad formats */
+
+const ring = (n: number, rx: number, ry: number, cy: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + Math.PI / n
+    return [+(90 + rx * Math.cos(a)).toFixed(1), +(cy + ry * Math.sin(a)).toFixed(1)] as const
+  })
+const path = (p: readonly (readonly [number, number])[]) => `M${p.map((x) => x.join(' ')).join('L')}Z`
 
 export function CadFormats() {
+  const [n, set] = useState(10)
+  const top = ring(n, 66, 22, 46), low = ring(n, 66, 22, 104), hole = ring(n, 26, 8.6, 46)
+  const sides: string[] = []
+  top.forEach((p, i) => {
+    const j = (i + 1) % n
+    if (p[1] + top[j][1] < 91.9) return // back of the part
+    sides.push(`M${p.join(' ')}L${low[i].join(' ')}L${low[j].join(' ')}L${top[j].join(' ')}ZM${p.join(' ')}L${low[j].join(' ')}`)
+  })
   return (
-    <svg viewBox="0 0 760 270" role="img" aria-label="CAD format families" style={{ width: '100%', height: 'auto' }}>
-      {/* 2D */}
-      <rect x="20" y="30" width="220" height="200" rx="16" fill="var(--paper-2)" stroke={INK} strokeWidth="1.5" />
-      <text x="40" y="60" fill={INK} fontSize="15" fontWeight="700">2D drawings</text>
-      <text x="40" y="82" fill={MUT} fontSize="12">Flat, dimensioned</text>
-      <g transform="translate(44,100)">
-        <rect x="0" y="0" width="80" height="54" fill="none" stroke={INK} strokeWidth="1.4" />
-        <line x1="0" y1="66" x2="80" y2="66" stroke={MUT} strokeWidth="1" />
-        <line x1="0" y1="62" x2="0" y2="70" stroke={MUT} strokeWidth="1" />
-        <line x1="80" y1="62" x2="80" y2="70" stroke={MUT} strokeWidth="1" />
-        <text x="30" y="84" fill={MUT} fontSize="10" fontFamily="var(--mono)">120.0</text>
-      </g>
-      <text x="40" y="212" fill={INK} fontSize="12" fontFamily="var(--mono)" fontWeight="700">DWG · DXF · PDF</text>
-
-      {/* precise 3D */}
-      <rect x="270" y="30" width="220" height="200" rx="16" fill="var(--paper-2)" stroke={INK} strokeWidth="1.5" />
-      <text x="290" y="60" fill={INK} fontSize="15" fontWeight="700">Precise 3D</text>
-      <text x="290" y="82" fill={MUT} fontSize="12">Curves stay curves</text>
-      <g transform="translate(320,100)">
-        <ellipse cx="55" cy="16" rx="46" ry="15" fill="none" stroke={INK} strokeWidth="1.5" />
-        <path d="M9,16 L9,58 A46,15 0 0 0 101,58 L101,16" fill="none" stroke={INK} strokeWidth="1.5" />
-      </g>
-      <text x="290" y="212" fill={INK} fontSize="12" fontFamily="var(--mono)" fontWeight="700">STEP · IGES</text>
-
-      {/* mesh */}
-      <rect x="520" y="30" width="220" height="200" rx="16" fill="var(--paper-2)" stroke={INK} strokeWidth="1.5" />
-      <text x="540" y="60" fill={INK} fontSize="15" fontWeight="700">Meshes</text>
-      <text x="540" y="82" fill={MUT} fontSize="12">Curves become facets</text>
-      <g transform="translate(570,100)" fill="none" stroke={BRAND} strokeWidth="1.4">
-        <polygon points="55,2 88,14 88,50 55,74 22,50 22,14" />
-        <line x1="22" y1="14" x2="88" y2="50" />
-        <line x1="88" y1="14" x2="22" y2="50" />
-        <line x1="55" y1="2" x2="55" y2="74" />
-      </g>
-      <text x="540" y="212" fill={INK} fontSize="12" fontFamily="var(--mono)" fontWeight="700">STL · 3MF</text>
-    </svg>
+    <div className="fg">
+      <p className="fg-t">One part, saved three ways.</p>
+      <div className="fg-cad">
+        <div>
+          <svg viewBox="0 0 180 150" aria-hidden="true">
+            <g className="thin"><path d="M90 4V122M31 63H149" strokeDasharray="9 3 2 3" /><path d="M42 63V138M138 63V138M42 134H138" /><path d="M42 134l7-2.5v5zM138 134l-7-2.5v5z" className="fill" /></g>
+            <circle cx="90" cy="63" r="48" /><circle cx="90" cy="63" r="19" />
+            <rect x="74" y="126" width="32" height="15" className="bg" /><text x="90" y="138" textAnchor="middle">Ø 120</text>
+          </svg>
+          <b>2D drawing</b><span>Flat, with dimensions. For reading, quoting and cutting.</span><code>DWG, DXF, PDF</code>
+        </div>
+        <div>
+          <svg viewBox="0 0 180 150" aria-hidden="true">
+            <path className="face" d="M24 46V104A66 22 0 0 0 156 104V46A66 22 0 0 1 24 46Z" />
+            <ellipse className="bg" cx="90" cy="46" rx="66" ry="22" /><ellipse className="hole" cx="90" cy="46" rx="26" ry="8.6" />
+          </svg>
+          <b>Precise 3D</b><span>A curve stays a true curve. For machining and moulding.</span><code>STEP, IGES</code>
+        </div>
+        <div className="mesh">
+          <svg viewBox="0 0 180 150" aria-hidden="true">
+            <path className="face" d={sides.join('')} /><path className="bg" d={path(top)} /><path className="hole" d={path(hole)} />
+            <path d={top.map((p, i) => `M${p.join(' ')}L${hole[i].join(' ')}L${top[(i + n - 1) % n].join(' ')}`).join('')} />
+          </svg>
+          <b>Mesh</b><span>Curves become flat triangles. For 3D printing only.</span><code>STL, 3MF</code>
+        </div>
+      </div>
+      <label className="fg-r">
+        <span>Mesh detail</span>
+        <input type="range" min={6} max={48} step={2} value={n} onChange={(e) => set(Number(e.target.value))} aria-valuetext={`${n} sides`} />
+        <b>{n} sides</b>
+      </label>
+      <p className="fg-out"><b>{n < 20 ? 'Too coarse: the flats will show when printed.' : n < 36 ? 'Closer, but still not a circle.' : 'It looks round. It still is not.'}</b> Only the precise file holds the real curve.</p>
+    </div>
   )
 }
 
-/**
- * What a 301 redirect preserves and a 404 throws away. The single most
- * important idea in a site migration, so it gets a picture.
- */
+/* ----------------------------------------------------------- redirect map */
+
 export function RedirectMap() {
-  const row = (y: number, ok: boolean) => {
-    const c = ok ? 'var(--sage)' : BRAND
-    return (
-      <g key={y}>
-        <rect x="14" y={y} width="196" height="52" rx="12" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-        <text x="30" y={y + 24} fill={MUT} fontSize="10.5" fontFamily="var(--mono)">OLD URL</text>
-        <text x="30" y={y + 41} fill={INK} fontSize="12.5" fontFamily="var(--mono)">/services-web</text>
-
-        {/* Status pill sits ABOVE the arrow, not on it. At the same y the line
-            ran straight through the bottom of the badge. */}
-        <line x1="216" y1={y + 26} x2="292" y2={y + 26} stroke={c} strokeWidth="2" markerEnd={`url(#rm-arrow-${ok ? 'ok' : 'no'})`} />
-        <rect x="234" y={y + 1} width="40" height="19" rx="9.5" fill={c} />
-        <text x="254" y={y + 14.5} fill={PAPER} fontSize="11" fontWeight="700"
-          fontFamily="var(--mono)" textAnchor="middle">{ok ? '301' : '404'}</text>
-
-        <rect x="300" y={y} width="240" height="52" rx="12"
-          fill={ok ? 'var(--paper-2)' : PAPER} stroke={ok ? INK : c}
-          strokeWidth="1.5" strokeDasharray={ok ? undefined : '5 4'} />
-        <text x="318" y={y + 24} fill={MUT} fontSize="10.5" fontFamily="var(--mono)">{ok ? 'NEW URL' : 'NOTHING'}</text>
-        <text x="318" y={y + 41} fill={ok ? INK : c} fontSize="12.5" fontFamily="var(--mono)">
-          {ok ? '/services/web-development' : 'Page not found'}
-        </text>
-
-        <text x="558" y={y + 24} fill={ok ? 'var(--sage)' : BRAND} fontSize="12.5" fontWeight="700">
-          {ok ? 'Rankings move' : 'Rankings lost'}
-        </text>
-        <text x="558" y={y + 41} fill={MUT} fontSize="11}">{''}</text>
-        <text x="558" y={y + 41} fill={MUT} fontSize="11">{ok ? 'Links still count' : 'Links point nowhere'}</text>
-      </g>
-    )
-  }
   return (
-    <svg viewBox="0 0 760 170" role="img"
-      aria-label="A 301 redirect moves rankings to the new URL; without one the old URL 404s and its rankings are lost"
-      style={{ width: '100%', height: 'auto' }}>
-      <defs>
-        <marker id="rm-arrow-ok" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L7,3 z" fill="var(--sage)" />
-        </marker>
-        <marker id="rm-arrow-no" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L7,3 z" fill={BRAND} />
-        </marker>
-      </defs>
-      <text x="14" y="16" fill={MUT} fontSize="10.5" fontFamily="var(--mono)">WITH A REDIRECT MAP</text>
-      {row(26, true)}
-      <text x="14" y="106" fill={MUT} fontSize="10.5" fontFamily="var(--mono)">WITHOUT ONE</text>
-      {row(116, false)}
-    </svg>
-  )
-}
-
-/**
- * The shape of a normal post-launch recovery, so a reader can tell an expected
- * dip from a real problem instead of panicking (or waiting too long).
- */
-export function RedesignRecovery() {
-  const pts = [[40, 60], [150, 108], [260, 96], [370, 74], [480, 58], [590, 48], [700, 44]]
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ')
-  const labels = ['Launch', 'Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 6', 'Wk 8']
-  return (
-    <svg viewBox="0 0 760 200" role="img"
-      aria-label="Traffic dips for one to two weeks after launch, then recovers to the previous baseline by week four to eight"
-      style={{ width: '100%', height: 'auto' }}>
-      {/* baseline */}
-      <line x1="30" y1="60" x2="730" y2="60" stroke={MUT} strokeWidth="1.2" strokeDasharray="5 5" />
-      <text x="250" y="52" fill={MUT} fontSize="11" fontFamily="var(--mono)">OLD BASELINE</text>
-
-      {/* danger zone */}
-      <rect x="30" y="130" width="700" height="34" rx="8" fill="var(--brand-soft)" opacity="0.55" />
-      <text x="44" y="152" fill="var(--brand-ink)" fontSize="11.5" fontWeight="700">
-        Still down here at week 4? Something is broken, do not wait it out.
-      </text>
-
-      <path d={path} fill="none" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-      {pts.map((p, i) => (
-        <g key={i}>
-          <circle cx={p[0]} cy={p[1]} r="5" fill={i === 1 ? BRAND : INK} />
-          <text x={p[0]} y="186" fill={MUT} fontSize="11" fontFamily="var(--mono)" textAnchor="middle">{labels[i]}</text>
-        </g>
-      ))}
-      <text x="150" y="128" fill={BRAND} fontSize="11.5" fontWeight="700" textAnchor="middle">expected dip</text>
-    </svg>
-  )
-}
-
-/**
- * The three platforms placed on the two axes that actually decide the choice:
- * how much control you keep, and how much maintenance you take on.
- */
-export function PlatformTradeoff() {
-  const items = [
-    { x: 175, y: 74, label: 'Webflow', note: 'Least upkeep, least control', fill: 'var(--butter)' },
-    { x: 400, y: 116, label: 'WordPress', note: 'Most flexible, most upkeep', fill: 'var(--sage-soft)' },
-    { x: 625, y: 68, label: 'Custom', note: 'Exactly what you specified', fill: 'var(--terra-soft)' },
-  ]
-  return (
-    <svg viewBox="0 0 760 240" role="img"
-      aria-label="Webflow has the least upkeep and least control, WordPress the most flexibility and most upkeep, custom builds give the most control"
-      style={{ width: '100%', height: 'auto' }}>
-      {/* axes */}
-      <line x1="60" y1="186" x2="720" y2="186" stroke={INK} strokeWidth="1.5" />
-      <line x1="60" y1="186" x2="60" y2="30" stroke={INK} strokeWidth="1.5" />
-      <text x="60" y="212" fill={MUT} fontSize="11" fontFamily="var(--mono)">LESS CONTROL</text>
-      <text x="720" y="212" fill={MUT} fontSize="11" fontFamily="var(--mono)" textAnchor="end">MORE CONTROL</text>
-      {/* Rotated so it runs along its own axis - horizontal, it collided with
-          the nearest plotted item. */}
-      <text x="42" y="108" fill={MUT} fontSize="11" fontFamily="var(--mono)"
-        textAnchor="middle" transform="rotate(-90 42 108)">MORE MAINTENANCE</text>
-
-      {items.map((it) => (
-        <g key={it.label}>
-          <circle cx={it.x} cy={it.y} r="26" fill={it.fill} stroke={INK} strokeWidth="1.5" />
-          <text x={it.x} y={it.y - 38} fill={INK} fontSize="14.5" fontWeight="700" textAnchor="middle">{it.label}</text>
-          <text x={it.x} y={it.y + 50} fill={MUT} fontSize="11.5" textAnchor="middle">{it.note}</text>
-        </g>
-      ))}
-    </svg>
-  )
-}
-
-/**
- * How a ChatGPT ad click becomes an attributed conversion. The chain is the
- * thing people get wrong (usually by losing oppref), so it gets a picture.
- */
-export function OaiMeasureFlow() {
-  const steps = [
-    { t: '1. Ad click', s: 'ChatGPT appends', m: '?oppref=...' },
-    { t: '2. Landing page', s: 'Pixel reads it, stores', m: '__oppref cookie' },
-    { t: '3. Conversion', s: 'Your event fires', m: 'oaiq("measure", ...)' },
-    { t: '4. Ads Manager', s: 'Matched to the click', m: 'Conversions' },
-  ]
-  const w = 168
-  const gap = 22
-  return (
-    <svg viewBox="0 0 760 200" role="img"
-      aria-label="An ad click appends oppref to the landing page URL, the Pixel stores it in a first-party cookie, a later conversion event fires, and Ads Manager matches it back to the click"
-      style={{ width: '100%', height: 'auto' }}>
-      <defs>
-        <marker id="oai-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L7,3 z" fill={INK} />
-        </marker>
-      </defs>
-
-      {steps.map((b, i) => {
-        const x = 12 + i * (w + gap)
-        const last = i === steps.length - 1
-        return (
-          <g key={i}>
-            <rect x={x} y="28" width={w} height="98" rx="14"
-              fill={last ? INK : PAPER} stroke={INK} strokeWidth="1.5" />
-            <text x={x + 16} y="56" fill={last ? PAPER : INK} fontSize="13.5" fontWeight="700">{b.t}</text>
-            <text x={x + 16} y="78" fill={last ? 'var(--paper-3)' : MUT} fontSize="11.5">{b.s}</text>
-            <text x={x + 16} y="102" fill={last ? BRAND : BRAND} fontSize="11.5" fontFamily="var(--mono)">{b.m}</text>
-            {!last && (
-              <line x1={x + w + 3} y1="77" x2={x + w + gap - 5} y2="77"
-                stroke={INK} strokeWidth="1.8" markerEnd="url(#oai-arrow)" />
-            )}
-          </g>
-        )
-      })}
-
-      {/* The failure mode, called out where it happens */}
-      <text x="12" y="160" fill={BRAND} fontSize="11.5" fontWeight="700">
-        Break the chain here and nothing is attributed:
-      </text>
-      <text x="12" y="180" fill={MUT} fontSize="11.5">
-        a redirect that drops the query string, or a Pixel that loads too late.
-      </text>
-    </svg>
-  )
-}
-
-/**
- * CPM versus CPC, which is the change that actually matters to a small budget:
- * one buys impressions, the other buys arrivals.
- */
-export function CpmVsCpc() {
-  const bar = (y: number, label: string, sub: string, paidAt: string, fill: string, payX: number) => (
-    <g key={label}>
-      <text x="14" y={y - 10} fill={INK} fontSize="13.5" fontWeight="700">{label}</text>
-      <text x="86" y={y - 10} fill={MUT} fontSize="11.5">{sub}</text>
-      <rect x="14" y={y} width="600" height="30" rx="8" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-      {/* the funnel inside the bar */}
+    <div className="fg fg-red">
       {[
-        { x: 26, w: 150, t: 'Impression' },
-        { x: 190, w: 150, t: 'Click' },
-        { x: 354, w: 150, t: 'Landing page' },
-        { x: 518, w: 84, t: 'Lead' },
-      ].map((seg) => (
-        <g key={seg.t}>
-          <rect x={seg.x} y={y + 6} width={seg.w} height="18" rx="5"
-            fill={seg.x <= payX ? fill : 'transparent'} opacity={seg.x <= payX ? 0.55 : 1}
-            stroke={seg.x <= payX ? 'none' : 'var(--rule-strong)'} strokeDasharray="3 3" />
-          <text x={seg.x + seg.w / 2} y={y + 19} fill={MUT} fontSize="10.5"
-            fontFamily="var(--mono)" textAnchor="middle">{seg.t}</text>
-        </g>
+        { ok: true, h: 'With a redirect', code: '301', to: '/services/web-development', r: 'Rankings move with it. Old links still count.' },
+        { ok: false, h: 'Without one', code: '404', to: 'Page not found', r: 'Rankings are lost. Old links point nowhere.' },
+      ].map((x) => (
+        <div key={x.code} className={x.ok ? 'ok' : 'no'}>
+          <p className="fg-t">{x.h}</p>
+          <div className="ln">
+            <span className="u"><small>Old address</small><code>/services-web</code></span>
+            <span className="ar"><b>{x.code}</b><i aria-hidden="true" /></span>
+            <span className="u"><small>{x.ok ? 'New address' : 'Nothing here'}</small><code>{x.to}</code></span>
+          </div>
+          <p className="rs">{x.r}</p>
+        </div>
       ))}
-      <text x="626" y={y + 20} fill={fill} fontSize="11.5" fontWeight="700">{paidAt}</text>
-    </g>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------ redesign recovery */
+
+const WEEKS = [
+  { w: 0, l: 'Launch', a: 100, b: 100, t: 'Check robots.txt, noindex and your top ten redirects today.' },
+  { w: 1, l: '1', a: 84, b: 78, t: 'Both look the same. Look for a jump in 404s in Search Console.' },
+  { w: 2, l: '2', a: 87, b: 66, t: 'Down 10 to 20% and turning up is normal.' },
+  { w: 4, l: '4', a: 99, b: 57, t: 'You should be back near the start. Down 40% means something is broken.' },
+  { w: 8, l: '8', a: 106, b: 52, t: 'At or above the old line. If not, it will not fix itself.' },
+]
+const X = (w: number) => 3 + (w / 8) * 94
+const Y = (v: number) => ((115 - v) / 75) * 100
+
+export function RedesignRecovery() {
+  const [i, set] = useState(3)
+  const p = WEEKS[i]
+  const line = (k: 'a' | 'b') => WEEKS.map((x, n) => `${n ? 'L' : 'M'}${X(x.w)} ${Y(x[k])}`).join('')
+  return (
+    <div className="fg">
+      <p className="fg-t">Search traffic after a relaunch</p>
+      <div className="fg-ch">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="A healthy relaunch dips about 15% in week one and is back by week four. A broken one keeps falling and is down more than 40% at week four.">
+          <path className="base" d={`M0 ${Y(100)}H100`} />
+          <path className="cur" d={`M${X(p.w)} 0V100`} />
+          <path className="b" d={line('b')} /><path className="a" d={line('a')} />
+        </svg>
+        <span className="lb" style={{ top: `${Y(100)}%` }}>Before</span>
+        <span className="nm" style={{ top: `${Y(106)}%` }}>Healthy</span>
+        <span className="nm r" style={{ top: `${Y(52)}%` }}>Broken</span>
+        <i className="dot" style={{ left: `${X(p.w)}%`, top: `${Y(p.a)}%` }} /><i className="dot r" style={{ left: `${X(p.w)}%`, top: `${Y(p.b)}%` }} />
+      </div>
+      <div className="fg-wk" role="group" aria-label="Week after launch">
+        {WEEKS.map((x, n) => (
+          <button key={x.w} type="button" aria-pressed={n === i} style={{ left: `${X(x.w)}%` }} aria-label={x.w ? `Week ${x.l}` : 'Launch day'} onClick={() => set(n)} onMouseEnter={() => set(n)}>
+            {x.w ? <><span className="lg">Week </span><span className="sm">W</span>{x.l}</> : <><span className="lg">Launch</span><span className="sm">W0</span></>}
+          </button>
+        ))}
+      </div>
+      <p className="fg-out" aria-live="polite"><b>{p.w ? <>Healthy {p.a}%, broken {p.b}% of old traffic.</> : 'Both start level.'}</b> {p.t}</p>
+      <p className="fg-n">Illustrative figures, to show the shape.</p>
+    </div>
+  )
+}
+
+/* ----------------------------------------------------- platform trade-off */
+
+const PLATFORMS = [
+  { k: 'wp', n: 'WordPress', d: ['Most freedom', 5], u: ['Most upkeep', 5], l: 'Easy to leave' },
+  { k: 'wf', n: 'Webflow', d: ['Least freedom', 2], u: ['Least upkeep', 1], l: 'Leaving means rebuilding' },
+  { k: 'cu', n: 'Custom', d: ['Exactly what you specify', 4], u: ['Rarely needs any', 2], l: 'Easy to leave' },
+] as const
+const WANT = {
+  wp: 'WordPress. It is the easiest to publish in, and anyone can work on it later.',
+  wf: 'Webflow. Nothing to update, for a predictable monthly fee.',
+  cu: 'Custom. Built to do that one job, as long as you can edit it afterwards.',
+}
+
+export function PlatformTradeoff() {
+  const [s, set] = useState<keyof typeof WANT>('wp')
+  const bar = (v: number) => <i className="br" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= v ? 'on' : undefined} />)}</i>
+  return (
+    <div className="fg">
+      <p className="fg-t">What matters most to you?</p>
+      <Switch label="What matters most" value={s} onChange={set} options={[['wp', 'Publishing often'], ['wf', 'No upkeep'], ['cu', 'A special feature']]} />
+      <div className="fg-pl">
+        {PLATFORMS.map((p) => (
+          <div key={p.k} className={p.k === s ? 'on' : undefined}>
+            <b>{p.n}</b>
+            <span>{bar(p.d[1])}<small>{p.d[0]}</small></span>
+            <span>{bar(p.u[1])}<small>{p.u[0]}</small></span>
+            <span className="lv"><small>{p.l}</small></span>
+          </div>
+        ))}
+      </div>
+      <p className="fg-out" aria-live="polite"><b>{WANT[s].split('. ')[0]}.</b> {WANT[s].split('. ').slice(1).join('. ')}</p>
+      <p className="fg-n">Bars are our judgement, not a measurement.</p>
+    </div>
+  )
+}
+
+/* ----------------------------------------------------- chatgpt ads chain */
+
+const CHAIN = [
+  ['Ad click', 'ChatGPT adds a reference to your link', '?oppref=...'],
+  ['Landing page', 'The Pixel reads it and stores it', '__oppref'],
+  ['Conversion', 'Your event fires with it attached', 'lead_created'],
+  ['Ads Manager', 'Matched back to the click', '1 conversion'],
+]
+
+export function OaiMeasureFlow() {
+  const [s, set] = useState<'ok' | 'lost'>('ok')
+  const lost = s === 'lost'
+  return (
+    <div className="fg">
+      <Switch label="State of the chain" value={s} onChange={set} options={[['ok', 'Working'], ['lost', 'A redirect drops the reference']]} />
+      <ol className={`fg-chn${lost ? ' lost' : ''}`}>
+        {CHAIN.map(([t, d, c], i) => (
+          <li key={t}>
+            <i aria-hidden="true" />
+            <b>{t}</b><span>{lost && i ? ['', 'The Pixel finds nothing to store', 'Your event fires, but alone', 'Nothing to match'][i] : d}</span>
+            <code>{lost && i ? ['', 'no __oppref', 'lead_created', '0 conversions'][i] : c}</code>
+          </li>
+        ))}
+      </ol>
+      <p className="fg-out" aria-live="polite">{lost ? <><b>The sale happened. The ad gets no credit.</b> Test every redirect with ?oppref=test on the end.</> : <><b>The reference has to survive all four steps.</b> Lose it once and the ad looks like it failed.</>}</p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------- cpm / cpc */
+
+export function CpmVsCpc() {
+  const [cpm, setCpm] = useState(25)
+  const [ctr, setCtr] = useState(0.8)
+  const [cpc, setCpc] = useState(2.5)
+  const id = useId()
+  const visit = cpm / (10 * ctr)
+  const max = Math.max(visit, cpc)
+  const win = Math.abs(visit - cpc) < 0.005 ? null : visit < cpc ? 'CPM' : 'CPC'
+  const usd = (n: number) => `$${n.toFixed(2)}`
+  const field = (k: string, l: string, v: number, set: (n: number) => void, min: number, mx: number, step: number, show: string) => (
+    <label className="fg-r" htmlFor={id + k}>
+      <span>{l}</span><input id={id + k} type="range" min={min} max={mx} step={step} value={v} onChange={(e) => set(Number(e.target.value))} aria-valuetext={show} /><b>{show}</b>
+    </label>
   )
   return (
-    <svg viewBox="0 0 760 150" role="img"
-      aria-label="With CPM you pay at the impression; with CPC you pay only once someone clicks through"
-      style={{ width: '100%', height: 'auto' }}>
-      {bar(30, 'CPM', 'you pay for the impression', 'Paid here', BRAND, 26)}
-      {bar(100, 'CPC', 'you pay for the click', 'Paid here', 'var(--sage)', 190)}
-    </svg>
+    <div className="fg">
+      <p className="fg-t">What does one visit really cost?</p>
+      {field('m', 'Price per 1,000 views', cpm, setCpm, 5, 60, 1, usd(cpm))}
+      {field('t', 'People who click', ctr, setCtr, 0.1, 3, 0.1, `${ctr.toFixed(1)}%`)}
+      {field('c', 'Price per click', cpc, setCpc, 0.25, 8, 0.25, usd(cpc))}
+      <div className="fg-bars">
+        {([['CPM', 'You pay when it is seen', visit], ['CPC', 'You pay when they arrive', cpc]] as const).map(([k, d, v]) => (
+          <div key={k} className={win === k ? 'on' : undefined}>
+            <span><b>{k}</b> {d}</span><strong>{usd(v)}</strong>
+            <i aria-hidden="true"><i style={{ width: `${(v / max) * 100}%` }} /></i>
+          </div>
+        ))}
+      </div>
+      <p className="fg-out" aria-live="polite"><b>{win ? `${win} is cheaper per visit here.` : 'They cost the same here.'}</b> CPM only wins when more than {(cpm / (10 * cpc)).toFixed(1)}% of people click.</p>
+      <p className="fg-n">Example numbers, not quoted rates. Slide in your own.</p>
+    </div>
+  )
+}
+
+/* -------------------------------------------------------- five-year cost */
+
+const ROUTES: [string, number, number, string?][] = [
+  ['DIY on Squarespace', 0, 1500, 'plus 40 hours of your time'],
+  ['Budget freelancer', 500, 1000, 'often plus a rebuild'],
+  ['Experienced freelancer', 3000, 1000],
+  ['Small studio, fixed price', 8000, 1000],
+  ['Mid-size agency', 30000, 12000],
+]
+
+export function FiveYearCost() {
+  return (
+    <div className="fg">
+      <p className="fg-t">Total over five years</p>
+      <p className="fg-k"><span><i />Up front</span><span><i className="g" />Running costs</span></p>
+      <div className="fg-bars five">
+        {ROUTES.map(([n, up, run, note]) => (
+          <div key={n}>
+            <span><b>{n}</b>{note && <> {note}</>}</span><strong><Money cad={up + run} /></strong>
+            <i aria-hidden="true">{up > 0 && <i style={{ width: `${(up / 42000) * 100}%` }} />}<i className="g" style={{ width: `${(run / 42000) * 100}%` }} /></i>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }

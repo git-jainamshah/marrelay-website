@@ -7,6 +7,11 @@ export const redesignWithoutLosingSeo: Post = {
   seoTitle: 'Website Redesign Without Losing Google Rankings',
   excerpt:
     'The traffic drop after a redesign is not bad luck. It is almost always the same handful of mistakes, made in the same order. Here is the checklist that prevents it, and how to tell within a week whether something went wrong.',
+  brief: [
+    'Google ranks addresses, not websites. Redirect every one that changes.',
+    'On launch day, check that search engines are not blocked.',
+    'A dip in week one is normal. Still down 40% at week four is not.',
+  ],
   description:
     'A redesign checklist for business owners: build a redirect map, keep the pages that earn traffic, and catch a ranking drop in week one.',
   category: 'Web Development',

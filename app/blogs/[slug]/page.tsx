@@ -13,11 +13,16 @@ import ArticleClient, { ArticleCta, ShareButtons, ArticleToc } from '@/component
 import { getSlots } from '@/lib/media-slots-server'
 import { MoneyProvider, CurrencySwitcher } from '@/components/blog/Money'
 import { getRates } from '@/lib/money/rates'
+import { richText } from '@/components/blog/RichText'
+import { SERVICES_V3, type ServiceKey } from '@/lib/v3-content'
 import { MONEY_RE, plainText } from '@/lib/blog/richtext'
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://www.marrelay.com'
 
 export const revalidate = 300
+
+/** The service offered at the end of an article, by category. The rest get Web Development. */
+const SERVICE_OF: Record<string, ServiceKey> = { Analytics: 'data', Advertising: 'seo', Engineering: 'eng' }
 
 export function generateStaticParams() {
   return postSlugs().map((slug) => ({ slug }))
@@ -67,6 +72,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   const related = relatedPosts(post.slug, 3, views)
   const toc = tocOf(post)
   const slots = await getSlots()
+  const service = SERVICES_V3.find((x) => x.key === (SERVICE_OF[post.category] ?? 'web'))!
   const banner = slots[postPhotoKey(post.slug)]
 
   const ld = {
@@ -127,6 +133,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         }
       : null
 
+  const contents = [...toc.map((h) => ({ id: h.id, text: plainText(h.text) })), ...(faqBlock && !hasFaqHeading ? [{ id: 'faq', text: 'Questions' }] : [])]
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
@@ -135,63 +143,61 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
       <ArticleClient slug={post.slug} title={post.title} category={post.category} readMinutes={post.readMinutes} />
 
-      <article>
-        <header className="v-wrap v-top-sm">
+      <article className="v-art">
+        <header className="v-wrap v-top-sm v-art-hero">
           <div className="v-art-head">
-            <p className="mt">
-              <Link href="/blogs">Journal</Link> · {post.category} · {post.readMinutes} min read
-            </p>
+            <p className="mt"><Link href="/blogs">Journal</Link> · {post.category}</p>
             <h1>{post.title}</h1>
             <p className="ex">{plainText(post.excerpt)}</p>
-          </div>
-          <div className="v-byline" data-reveal data-delay="3">
-            <div className="who">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className="av"><img src="/assets/marrelay-mark.png" alt="" /></span>
-              <span><b>{post.author.name}</b><small>{formatPostDate(post.updated ?? post.date)}</small></span>
+            <div className="by">
+              <span>{post.author.name} · {formatPostDate(post.updated ?? post.date)} · {post.readMinutes} min read</span>
+              <ShareButtons slug={post.slug} title={post.title} />
             </div>
-            <ShareButtons slug={post.slug} title={post.title} />
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {banner && <div className="m"><img {...rimg(banner, '(max-width: 1000px) 100vw, 42vw')} data-slot={postPhotoKey(post.slug)} alt="" fetchPriority="high" decoding="async" /></div>}
         </header>
 
-        {banner && (
-          <div className="v-wrap" style={{ marginTop: 'clamp(40px,5vw,64px)' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="v-art-banner"><img {...rimg(banner)} data-slot={postPhotoKey(post.slug)} alt="" fetchPriority="high" decoding="async" /></div>
-          </div>
-        )}
+        <MoneyProvider rates={rates}>
+        <section className="v-wrap v-brief" aria-label="In short">
+          <h2>In short</h2>
+          <ol>{post.brief.map((x) => <li key={x}>{richText(x)}</li>)}</ol>
+        </section>
 
-        <div className="v-wrap v-art-layout" style={{ paddingTop: 'clamp(56px,7vw,96px)' }}>
-          {toc.length > 0 && (
-            <ArticleToc
-              items={[...toc.map((h) => ({ id: h.id, text: plainText(h.text) })), ...(faqBlock && !hasFaqHeading ? [{ id: 'faq', text: 'Questions' }] : [])]}
-              minutes={post.readMinutes}
-            />
-          )}
+        <div className="v-wrap v-art-layout">
+          {toc.length > 0 && <ArticleToc items={contents} minutes={post.readMinutes} />}
 
           <div className="v-art-body">
-            <MoneyProvider rates={rates}>
+              <details className="v-toc-m">
+                <summary>On this page</summary>
+                <nav>{contents.map((h) => <a key={h.id} href={`#${h.id}`}>{h.text}</a>)}</nav>
+              </details>
               {hasPrices && <CurrencySwitcher />}
               {post.blocks.map((b, i) =>
                 b.t === 'faq' && !hasFaqHeading
                   ? <Fragment key={i}><h2 id="faq" className="bp-h2">Questions we get asked</h2><BlockView b={b} /></Fragment>
                   : <BlockView key={i} b={b} />
               )}
-            </MoneyProvider>
 
             <div className="bp-tags">
               {post.tags.map((t) => <span key={t}>{t}</span>)}
             </div>
-
-            <section className="v-dark v-art-cta">
-              <h3>Want this handled for you?</h3>
-              <p>
-                We set it up properly, at a fixed price, and hand you everything.
-              </p>
-              <ArticleCta slug={post.slug} title={post.title} />
-            </section>
           </div>
         </div>
+        </MoneyProvider>
+
+        <section className="v-wrap v-art-cta">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <div className="m"><img {...rimg(slots[service.posterSlot], '(max-width: 760px) 100vw, 50vw')} data-slot={service.posterSlot} alt="" loading="lazy" decoding="async" /></div>
+          <div className="tx">
+            <h2>Rather have it done for you?</h2>
+            <p>One fixed price, agreed before we start. You keep everything.</p>
+            <div className="ctas">
+              <ArticleCta slug={post.slug} title={post.title} service={service.param} />
+              <Link href={service.url} className="v-link">See {service.full}</Link>
+            </div>
+          </div>
+        </section>
       </article>
 
       {related.length > 0 && (

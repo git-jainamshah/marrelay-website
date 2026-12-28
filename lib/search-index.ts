@@ -41,7 +41,7 @@ export const SEARCH_INDEX: SearchDoc[] = [
   {
     title: 'Web Development', url: '/services/web-development', section: 'Services',
     description: 'Marketing sites, product UIs, and online stores - fast, accessible, easy to update.',
-    keywords: ['web', 'website', 'web development', 'landing page', 'next.js', 'react', 'ecommerce', 'store', 'ui', 'cms', 'redesign'],
+    keywords: ['web', 'website', 'web development', 'landing page', 'next.js', 'react', 'ecommerce', 'store', 'ui', 'cms', 'redesign', 'design', 'shopify', 'wordpress'],
   },
   {
     title: 'Data & Analytics', url: '/services/data-analytics', section: 'Services',

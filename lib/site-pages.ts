@@ -48,6 +48,7 @@ export async function getSitePages(): Promise<SitePage[]> {
       path: `/careers/${r.id.toLowerCase()}`, title: `${r.title} (${r.id})`, group: 'Careers', edit: [{ label: 'Job', href: `/admin/careers?job=${r.id}` }],
       ...(r.sample ? { why: 'Test job. It never shows on the live site.' } : { search: w(0.5) }),
     })),
+    { path: '/search', title: 'Search results', group: 'Main pages', why: 'Results change with every search, so search engines are asked to skip it.' },
     { path: '/lp/launch', title: 'Launch offer', group: 'Campaigns', why: 'For ads only, so it stays out of search on purpose.' },
     { path: '/privacy', title: 'Privacy Policy', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL] },
     { path: '/cookies', title: 'Cookie Policy', group: 'Legal', why: 'Linked in the footer. Not listed for search.', edit: [LEGAL, { label: 'Banner', href: '/admin/consent' }] },

@@ -6,6 +6,11 @@ export const chatgptAdsTracking: Post = {
   cardTitle: 'ChatGPT Ads Conversion Tracking',
   excerpt:
     'Also called OpenAI Ads measurement or OpenAI tagging. The OpenAI Pixel, the oppref click reference, consent, and the deduplication step most people miss. A working setup in under an hour, written from the official documentation rather than guesswork.',
+  brief: [
+    'Install the Pixel near the top of the head, on every page.',
+    'Set consent before the Pixel starts. Blocked events are never sent later.',
+    'Check that ?oppref survives your redirects, or no sale is matched to an ad.',
+  ],
   description:
     'Set up ChatGPT Ads conversion tracking, also called OpenAI Ads measurement: install the Pixel, fire events, handle consent, and deduplicate.',
   category: 'Analytics',

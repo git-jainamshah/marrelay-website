@@ -1,8 +1,9 @@
 import type { Block } from '@/lib/blog'
+import { plainText } from '@/lib/blog/richtext'
 import CodeBlock from './CodeBlock'
 import { richText } from './RichText'
 import { BrandRow } from './Brands'
-import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, PlatformTradeoff, OaiMeasureFlow, CpmVsCpc } from './Figures'
+import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, PlatformTradeoff, OaiMeasureFlow, CpmVsCpc, FiveYearCost } from './Figures'
 
 /** Renders one authored content block. Server component: no client JS needed. */
 export function BlockView({ b }: { b: Block }) {
@@ -51,7 +52,7 @@ export function BlockView({ b }: { b: Block }) {
             <thead><tr>{b.head.map((h, n) => <th key={n}>{richText(h)}</th>)}</tr></thead>
             <tbody>
               {b.rows.map((r, n) => (
-                <tr key={n}>{r.map((c, m) => <td key={m}>{richText(c)}</td>)}</tr>
+                <tr key={n}>{r.map((c, m) => <td key={m} data-l={m ? plainText(b.head[m] ?? '') : undefined}>{richText(c)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -69,6 +70,7 @@ export function BlockView({ b }: { b: Block }) {
           {b.kind === 'platform-tradeoff' && <PlatformTradeoff />}
           {b.kind === 'oai-measure-flow' && <OaiMeasureFlow />}
           {b.kind === 'cpm-vs-cpc' && <CpmVsCpc />}
+          {b.kind === 'five-year-cost' && <FiveYearCost />}
           <figcaption>{richText(b.caption)}</figcaption>
         </figure>
       )

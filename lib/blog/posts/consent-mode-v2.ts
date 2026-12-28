@@ -7,6 +7,11 @@ export const consentModeV2: Post = {
   seoTitle: 'Google Consent Mode v2 in 3 Steps (GTM & Shopify)',
   excerpt:
     'Most guides explain what Consent Mode is and stop there. This one shows you the exact tags, the exact order, and how to prove it works, for three different setups.',
+  brief: [
+    'Set everything to denied before any Google tag loads.',
+    'Send an update when the visitor chooses, and remember the choice.',
+    'Decline on your own site. If you see _ga cookies, it is broken.',
+  ],
   description:
     'Implement Google Consent Mode v2 in three steps, with the exact code and settings for Google Tag Manager, Shopify and hardcoded sites.',
   category: 'Analytics',

@@ -7,6 +7,11 @@ export const websiteCostComparison: Post = {
   seoTitle: 'Small Business Website Cost: DIY vs Freelancer vs Agency',
   excerpt:
     'Quotes for the same website range from nothing to CA$50,000, which makes them useless without context. Here is what each route actually costs over five years, including the fees nobody quotes you.',
+  brief: [
+    'Over five years: about {{1500}} for DIY, {{4000}} for a good freelancer, {{9000}} for a small studio.',
+    'The cheapest quote often ends in a rebuild.',
+    'Ask for a fixed price, and make sure you own the code and accounts.',
+  ],
   description:
     'Real 2026 website costs across DIY builders, freelancers and agencies, with five-year totals and the fees most quotes leave out.',
   category: 'Buying guide',
@@ -147,6 +152,7 @@ export const websiteCostComparison: Post = {
       t: 'p',
       text: 'Comparing like for like, then. A small business site, five to ten pages, contact form, design that does not embarrass anyone. Sticker prices mislead here for a simple reason, which is that subscriptions carry on charging you forever and one-off builds do not.',
     },
+    { t: 'figure', kind: 'five-year-cost', caption: 'The same totals as the table below, drawn to scale.' },
     {
       t: 'table',
       caption: 'Approximate five-year totals, including hosting and typical maintenance.',

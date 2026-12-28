@@ -4,7 +4,8 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { searchDocs, SEARCH_INDEX } from '@/lib/search-index'
-import { trackSiteSearch, trackSiteSearchSelect } from '@/analytics/events'
+import { trackSiteSearchSelect } from '@/analytics/events'
+import { trackSearchOnce } from '@/analytics/last-search'
 
 const SearchIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -23,6 +24,8 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
+  // Enter opens a result only once one was picked with the arrows, or named exactly.
+  const [picked, setPicked] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -53,19 +56,15 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 20)
   }, [open])
-  useEffect(() => { setActive(0) }, [query])
+  useEffect(() => { setActive(0); setPicked(false) }, [query])
 
   // fire a debounced `site_search` event so we capture what people search for,
   // even when they don't click a result
-  const lastTracked = useRef('')
   useEffect(() => {
     const q = query.trim()
     if (q.length < 2) return
     const id = setTimeout(() => {
-      if (q !== lastTracked.current) {
-        lastTracked.current = q
-        trackSiteSearch(q, searchDocs(q, 8).length)
-      }
+      trackSearchOnce(q, searchDocs(q, 8).length)
     }, 700)
     return () => clearTimeout(id)
   }, [query])
@@ -76,10 +75,21 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
     router.push(url)
   }, [query, results.length, close, router])
 
+  const seeAll = useCallback(() => {
+    const q = query.trim()
+    close()
+    router.push(`/search?q=${encodeURIComponent(q)}`)
+  }, [query, close, router])
+
   const onInputKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((i) => Math.min(i + 1, list.length - 1)) }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setPicked(true); setActive((i) => (picked ? Math.min(i + 1, list.length - 1) : 0)) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((i) => Math.max(i - 1, 0)) }
-    else if (e.key === 'Enter') { e.preventDefault(); const d = list[active]; if (d) go(d.url, active) }
+    else if (e.key === 'Enter') {
+      e.preventDefault()
+      const d = list[active]
+      if (d && (picked || d.title.toLowerCase() === query.trim().toLowerCase())) go(d.url, active)
+      else if (query.trim()) seeAll()
+    }
     else if (e.key === 'Escape') { e.preventDefault(); close() }
   }
 
@@ -143,13 +153,14 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
               </div>
             )}
             {query.trim() && results.length === 0 && (
-              <div className="search-empty">No matches for &ldquo;{query}&rdquo;. Try &ldquo;web&rdquo;, &ldquo;analytics&rdquo;, &ldquo;CAD&rdquo;, or &ldquo;pricing&rdquo;.</div>
+              <div className="search-empty">No quick match. The full search also checks spelling and reads every guide.</div>
             )}
             {query.trim() && list.map((d, i) => (
               <a
                 key={d.url}
-                className={`search-row${i === active ? ' on' : ''}`}
-                onMouseEnter={() => setActive(i)}
+                className={`search-row${picked && i === active ? ' on' : ''}`}
+                onMouseEnter={() => { setPicked(true); setActive(i) }}
+                onMouseLeave={() => setPicked(false)}
                 onClick={() => go(d.url, i)}
               >
                 <svg className="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -160,6 +171,9 @@ export default function SiteSearch({ variant = 'icon' }: { variant?: 'icon' | 'd
                 <span className="tag">{d.section}</span>
               </a>
             ))}
+            {query.trim() && (
+              <button type="button" className="search-all" onClick={seeAll}>See all results for &ldquo;{query.trim()}&rdquo; <span aria-hidden="true">→</span></button>
+            )}
           </div>
         </div>
       </div>

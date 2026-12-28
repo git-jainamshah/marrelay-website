@@ -23,6 +23,7 @@ import './v3.css'
 // Phone-only layer on top of v3 (homepage hero, swipe rows, sticky CTA).
 // Shared light & motion effects (spotlight, border beam, aurora, shine).
 import './v3-home.css'
+import './v3-journal.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'

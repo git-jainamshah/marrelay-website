@@ -6,6 +6,11 @@ export const coreWebVitals: Post = {
   cardTitle: 'Core Web Vitals for Non-Developers',
   excerpt:
     'Three numbers decide whether your site feels fast or frustrating, and whether Google quietly ranks you lower. Here is how to read them, find what is broken, and tell someone exactly what to fix.',
+  brief: [
+    'Aim for LCP under 2.5s, INP under 200ms and CLS under 0.1, on mobile.',
+    'Trust the real visitor data, not the big round score.',
+    'Start with the hero image. It is usually the culprit.',
+  ],
   description:
     'What LCP, INP and CLS mean in plain English, how to measure yours in five minutes, and the fixes that actually move the numbers.',
   category: 'Performance',
