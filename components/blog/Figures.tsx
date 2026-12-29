@@ -343,3 +343,64 @@ export function FiveYearCost() {
     </div>
   )
 }
+
+/* ------------------------------------------------------ google tag gateway */
+
+type Link = [title: string, text: string, code: string, bad?: boolean]
+const Chain = ({ items }: { items: Link[] }) => (
+  <ol className="fg-chn">
+    {items.map(([t, d, c, bad]) => <li key={t} className={bad ? 'bad' : undefined}><i aria-hidden="true" /><b>{t}</b><span>{d}</span><code>{c}</code></li>)}
+  </ol>
+)
+
+const ROUTE: Record<'with' | 'without', Link[]> = {
+  with: [
+    ['Page opens', 'A visitor lands on your site', 'yoursite.com'],
+    ['Tag loads', 'From your own address', '/metrics'],
+    ['Visit is counted', 'Sent to your own address', '/metrics'],
+    ['Google gets it', 'Your CDN passes it on', 'Analytics and Ads'],
+  ],
+  without: [
+    ['Page opens', 'A visitor lands on your site', 'yoursite.com'],
+    ['Tag loads', 'From Google', 'googletagmanager.com'],
+    ['Visit is counted', 'Sent straight to Google', 'google-analytics.com'],
+    ['Google gets it', 'If nothing blocked it on the way', 'Analytics and Ads'],
+  ],
+}
+
+export function GatewayRoute() {
+  const [s, set] = useState<'with' | 'without'>('with')
+  return (
+    <div className="fg">
+      <Switch label="Route" value={s} onChange={set} options={[['with', 'With the gateway'], ['without', 'Without it']]} />
+      <Chain items={ROUTE[s]} />
+      <p className="fg-out" aria-live="polite">{s === 'with' ? <><b>Your domain does the talking.</b> The browser deals with one address: yours.</> : <><b>The browser talks to Google directly.</b> This is how most sites work today.</>}</p>
+    </div>
+  )
+}
+
+const ORDER: Record<'on' | 'off', Link[]> = {
+  on: [
+    ['Added tag starts', 'Cloudflare put it at the top', 'gtm.js'],
+    ['Google Ads runs', 'Nobody has told it no', 'page_view sent', true],
+    ['Consent arrives', 'The refusal is read, too late', 'ad_storage: denied'],
+    ['Your own tag', 'Never gets a say', 'already running'],
+  ],
+  off: [
+    ['Consent arrives', 'The refusal is read first', 'ad_storage: denied'],
+    ['Your own tag starts', 'It already knows the answer', 'gtm.js'],
+    ['Google Ads waits', 'It needs a yes', 'nothing stored'],
+    ['Visitor moves on', 'The refusal holds', 'no _gcl_au'],
+  ],
+}
+
+export function GatewayConsent() {
+  const [s, set] = useState<'on' | 'off'>('on')
+  return (
+    <div className="fg">
+      <Switch label="Set up tag" value={s} onChange={set} options={[['on', '"Set up tag" on'], ['off', '"Set up tag" off']]} />
+      <Chain items={ORDER[s]} />
+      <p className="fg-out" aria-live="polite">{s === 'on' ? <><b>The visitor said no. Google Ads ran anyway.</b> Every setting in Tag Manager was correct.</> : <><b>Consent first, tags second.</b> The gateway still works, and so does the banner.</>}</p>
+    </div>
+  )
+}

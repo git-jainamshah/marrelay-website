@@ -16,6 +16,7 @@ export const consentModeV2: Post = {
     'Implement Google Consent Mode v2 in three steps, with the exact code and settings for Google Tag Manager, Shopify and hardcoded sites.',
   category: 'Analytics',
   date: '2026-07-24',
+  updated: '2026-12-28',
   readMinutes: 11,
   author: { name: 'Marrelay', role: 'Digital studio, Toronto' },
   tags: ['Consent Mode v2', 'GTM', 'GA4', 'Privacy', 'Shopify'],
@@ -270,7 +271,7 @@ function consentAnalyticsOnly() {
       text: 'Open your site in an incognito window, decline the banner, then check your browser\'s cookie list. You should see no _ga or _gcl cookies at all. If you do, your tags are ignoring consent and something upstream is misconfigured.',
     },
 
-    { t: 'h2', id: 'mistakes', text: 'Five mistakes we fix most often' },
+    { t: 'h2', id: 'mistakes', text: 'Six mistakes we fix most often' },
     {
       t: 'ul',
       items: [
@@ -278,6 +279,7 @@ function consentAnalyticsOnly() {
         'Only implementing the two v1 signals. Without ad_user_data and ad_personalization you are on v1, and Google treats that as non-compliant for EEA ads.',
         'Sending an update on every page load regardless of choice. Updates should reflect a real, stored decision, not a hardcoded grant.',
         'Blocking tags AND using consent mode. If your banner also physically blocks the tags, they never load, so no modelling happens and you get the worst of both worlds.',
+        'Letting your CDN add the tag for you. Google tag gateway can place its own copy above your consent defaults. Here is [how to spot it and fix it](/blogs/google-tag-gateway-setup-guide).',
         'Forgetting non-Google tags. Meta and LinkedIn pixels are not covered by Google Consent Mode. They need their own consent gating.',
       ],
     },

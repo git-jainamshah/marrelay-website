@@ -8,6 +8,7 @@ import { redesignWithoutLosingSeo } from './posts/redesign-without-losing-seo'
 import { wordpressWebflowCustom } from './posts/wordpress-webflow-custom'
 import { chatgptAdsTracking } from './posts/chatgpt-ads-tracking'
 import { newWaysToAdvertise } from './posts/new-ways-to-advertise'
+import { googleTagGateway } from './posts/google-tag-gateway'
 
 export type { Post, Block } from './types'
 export { tocOf, blockText } from './types'
@@ -23,6 +24,7 @@ export const POSTS: Post[] = [
   wordpressWebflowCustom,
   chatgptAdsTracking,
   newWaysToAdvertise,
+  googleTagGateway,
 ].sort(
   (a, b) => (a.date < b.date ? 1 : -1)
 )

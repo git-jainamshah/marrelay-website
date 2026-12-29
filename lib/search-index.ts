@@ -95,6 +95,11 @@ export const SEARCH_INDEX: SearchDoc[] = [
     keywords: ['consent mode', 'consent mode v2', 'gtm', 'google tag manager', 'gdpr', 'cookie banner', 'privacy', 'ad_storage', 'analytics_storage', 'shopify'],
   },
   {
+    title: 'Google Tag Gateway, Explained', url: '/blogs/google-tag-gateway-setup-guide', section: 'Blog',
+    description: 'What it does, how to set it up on Cloudflare, and the switch to turn off if you use a cookie banner.',
+    keywords: ['google tag gateway', 'tag gateway', 'first-party mode', 'first party tags', 'cloudflare', 'gtm', 'google ads', 'consent mode', 'server-side tagging', 'measurement path'],
+  },
+  {
     title: 'Core Web Vitals for Non-Developers', url: '/blogs/core-web-vitals-for-non-developers', section: 'Blog',
     description: 'What LCP, INP and CLS mean, how to measure them, and the fixes that work.',
     keywords: ['core web vitals', 'lcp', 'inp', 'cls', 'page speed', 'performance', 'pagespeed insights', 'slow website'],

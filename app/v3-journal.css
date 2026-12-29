@@ -189,7 +189,7 @@
 .v3 .fg-chn b { font-size: 17px; letter-spacing: -.02em; } .v3 .fg-chn span { font-size: 15px; line-height: 1.4; color: var(--v-mut); }
 .v3 .fg-chn.lost li:first-child::before { background: repeating-linear-gradient(90deg, var(--v-red) 0 6px, transparent 6px 12px); }
 .v3 .fg-chn.lost li:not(:first-child)::before { background: var(--v-line-2); } .v3 .fg-chn.lost li:not(:first-child) i { background: #F5F5F5; box-shadow: inset 0 0 0 2px var(--v-line-2); }
-.v3 .fg-chn.lost li:not(:first-child) code { color: var(--v-red); }
+.v3 .fg-chn.lost li:not(:first-child) code, .v3 .fg-chn .bad code { color: var(--v-red); } .v3 .fg-chn .bad i { background: var(--v-red); }
 
 /* bars */
 .v3 .fg-bars { display: grid; gap: 20px; margin-top: 28px; }

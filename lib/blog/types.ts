@@ -21,7 +21,7 @@ export type Block =
   | { t: 'callout'; kind: 'tip' | 'warn' | 'note'; title?: string; text: string }
   | { t: 'quote'; text: string }
   | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
-  | { t: 'figure'; kind: 'consent-flow' | 'cwv-meters' | 'cad-formats' | 'redirect-map' | 'redesign-recovery' | 'platform-tradeoff' | 'oai-measure-flow' | 'cpm-vs-cpc' | 'five-year-cost'; caption: string }
+  | { t: 'figure'; kind: 'consent-flow' | 'cwv-meters' | 'cad-formats' | 'redirect-map' | 'redesign-recovery' | 'platform-tradeoff' | 'oai-measure-flow' | 'cpm-vs-cpc' | 'five-year-cost' | 'gateway-route' | 'gateway-consent'; caption: string }
   | { t: 'faq'; items: { q: string; a: string }[] }
   /* External references. Rendered with the source name so a reader can see it
      points at primary documentation rather than another blog. */

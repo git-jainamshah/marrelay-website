@@ -3,7 +3,7 @@ import { plainText } from '@/lib/blog/richtext'
 import CodeBlock from './CodeBlock'
 import { richText } from './RichText'
 import { BrandRow } from './Brands'
-import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, PlatformTradeoff, OaiMeasureFlow, CpmVsCpc, FiveYearCost } from './Figures'
+import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, PlatformTradeoff, OaiMeasureFlow, CpmVsCpc, FiveYearCost, GatewayRoute, GatewayConsent } from './Figures'
 
 /** Renders one authored content block. Server component: no client JS needed. */
 export function BlockView({ b }: { b: Block }) {
@@ -71,6 +71,8 @@ export function BlockView({ b }: { b: Block }) {
           {b.kind === 'oai-measure-flow' && <OaiMeasureFlow />}
           {b.kind === 'cpm-vs-cpc' && <CpmVsCpc />}
           {b.kind === 'five-year-cost' && <FiveYearCost />}
+          {b.kind === 'gateway-route' && <GatewayRoute />}
+          {b.kind === 'gateway-consent' && <GatewayConsent />}
           <figcaption>{richText(b.caption)}</figcaption>
         </figure>
       )
