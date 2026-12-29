@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { X } from 'lucide-react'
 import { getConsent } from '@/lib/consent'
 import { getTrafficData } from '@/analytics/traffic-identification'
@@ -57,24 +58,32 @@ export default function PromoBanner() {
     funnel.start()
   }
 
+  // Never over the legal pages. Someone who starts there sees the offer on the next page instead.
+  const quiet = /^\/(privacy|terms|cookies|data-deletion)(\/|$)/.test(usePathname() ?? '')
+  const shown = useRef(false)
+
   useEffect(() => {
-    if (!asked) return
+    if (quiet) { setOpen(false); return }
+    if (!asked || shown.current) return
+    let off = false
+    let t: ReturnType<typeof setTimeout> | undefined
     fetch('/api/public/site-config')
       .then((r) => r.json())
       .then((d) => {
         const c: PromoCfg | null = d.promoBanner
-        if (!c?.enabled) return
+        if (off || !c?.enabled) return
         if (c.frequency === 'once-per-session' && sessionStorage.getItem(SEEN_KEY)) return
         setCfg(c)
-        const t = setTimeout(() => {
+        t = setTimeout(() => {
+          shown.current = true
           setOpen(true)
           sessionStorage.setItem(SEEN_KEY, '1')
           if (c.template === 'signup') { trackFormView({ formId: 'promo-signup', formType: 'promo-banner', location: 'promo' }); funnel.view() }
         }, Math.max(0, (c.delaySeconds ?? 3) * 1000))
-        return () => clearTimeout(t)
       })
       .catch(() => {})
-  }, [funnel, asked])
+    return () => { off = true; clearTimeout(t) }
+  }, [funnel, asked, quiet])
 
   useEffect(() => {
     if (!open) return
@@ -83,7 +92,7 @@ export default function PromoBanner() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  if (!cfg || !open) return null
+  if (!cfg || !open || quiet) return null
 
   const ID = { formId: 'promo-signup', formType: 'promo-banner' }
 

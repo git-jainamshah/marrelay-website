@@ -5,6 +5,7 @@ import Header from './v3/Header';
 import Footer from './v3/Footer';
 import RevealInit from './RevealInit';
 import PromoBanner from './PromoBanner';
+import LegalDialog from './LegalDialog';
 import TrafficInit from './TrafficInit';
 import AutoTrack from '@/analytics/AutoTrack';
 import PageViews from './PageViews';
@@ -35,6 +36,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       {!isEditing() && <>
         <ConsentBanner />
         <PromoBanner />
+        <LegalDialog />
         <TrafficInit />
         <AutoTrack />
         <PageViews />
