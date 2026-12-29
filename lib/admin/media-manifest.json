@@ -2470,7 +2470,7 @@
    "path": "/assets/scenes/CREDITS.md",
    "name": "CREDITS.md",
    "kind": "file",
-   "size": 4119,
+   "size": 4143,
    "addedAt": "2026-12-10T05:57:25.000Z",
    "uses": [
     {
@@ -2492,14 +2492,6 @@
    "kind": "photo",
    "size": 221038,
    "addedAt": "2026-12-26T14:28:19.000Z",
-   "uses": []
-  },
-  {
-   "path": "/assets/scenes/boat-drift.jpg",
-   "name": "boat-drift.jpg",
-   "kind": "photo",
-   "size": 752270,
-   "addedAt": "2026-12-29T04:57:36.722Z",
    "uses": []
   },
   {
@@ -2670,6 +2662,14 @@
    "kind": "photo",
    "size": 108012,
    "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/lake-dusk.jpg",
+   "name": "lake-dusk.jpg",
+   "kind": "photo",
+   "size": 355342,
+   "addedAt": "2026-12-29T05:15:40.197Z",
    "uses": []
   },
   {

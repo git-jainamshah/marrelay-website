@@ -109,7 +109,7 @@ export default async function Home() {
       {/* START HERE (lead form: same component, ids and tracking as before) */}
       <section id="start" className="v-call">
         <div className="sea" aria-hidden="true">
-          <img {...rimg(slots['home-form-photo'], '(max-width: 560px) 640px, (max-width: 860px) 1200px, 112vw')} data-slot="home-form-photo" alt="" loading="lazy" decoding="async" />
+          <img {...rimg(slots['home-form-photo'], '(max-width: 560px) 640px, (max-width: 860px) 1200px, 112vw')} data-slot="home-form-photo" alt="" loading="lazy" />
         </div>
         <div className="v-wrap v-start">
           <div className="l" data-reveal>
