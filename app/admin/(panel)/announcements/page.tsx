@@ -63,9 +63,9 @@ function PromoPreview({ p }: { p: Promo }) {
           {p.body && <p>{p.body}</p>}
           {p.template === 'signup' ? (
             <div className="form">
-              <span className="in">Your name</span>
-              <span className="in">Email address</span>
-              <span className="in">Phone number</span>
+              <span className="in">First and last name *</span>
+              <span className="in">Email address *</span>
+              <span className="in">Phone (optional)</span>
               <span className="consent"><i /> I consent to sharing my personal details…</span>
               <span className="btn pri">{p.primaryLabel || 'Sign up'}</span>
             </div>
@@ -250,7 +250,7 @@ export default function AnnouncementsPage() {
                       <option value="every-visit">Every page load</option>
                     </select></div>
                 </div>
-                {promo.template === 'signup' && <p className="ad-hint">Sign-ups land in Leads automatically, tagged “promo-banner”. Phone is required, as on the contact form.</p>}
+                {promo.template === 'signup' && <p className="ad-hint">Sign-ups land in Leads automatically, tagged “promo-banner”. Phone is optional.</p>}
               </div>
             </div>
 

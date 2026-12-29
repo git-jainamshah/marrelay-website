@@ -1089,9 +1089,30 @@ body:has(> .v3) { background: #FFFFFF; }
 @keyframes v-pop-bg { from { opacity: 0; } }
 @keyframes v-pop-up { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) { .v-pop, .v-pop-card { animation: none; } }
+/* pop-up fields: the label sits in the field and moves up once you type, so the * never disappears */
+.v-pop-f { display: grid; gap: 14px; }
+.v-pop-f .f { position: relative; min-width: 0; }
+.v-pop-f input:not([type=checkbox]), .v-pop-f .dial-btn { border: 0; border-bottom: 1px solid #0E0E0D; border-radius: 0; background-color: transparent; font: inherit; font-size: 16px; color: #0E0E0D; outline: none; }
+.v-pop-f .f > input:not([type=checkbox]) { width: 100%; }
+.v-pop-f .f > input, .v-pop-f .phone-input, .v-pop-f .dial-btn { padding: 15px 0 9px; }
+.v-pop-f .dial-btn { flex: 0 0 auto; width: auto; }
+.v-pop-f .phone-input { flex: 1 1 auto; min-width: 0; }
+.v-pop-f input::placeholder { color: #6E6E6C; opacity: 1; }
+.v-pop-f .f > input + label { position: absolute; left: 0; top: 15px; max-width: 100%; font-size: 16px; line-height: 1.5; color: #6E6E6C; white-space: nowrap; pointer-events: none; transform-origin: 0 0; transition: transform .18s ease; }
+.v-pop-f .f > input:focus + label, .v-pop-f .f > input:not(:placeholder-shown) + label { transform: translateY(-16px) scale(.75); }
+.v-pop-f .req { font-style: normal; color: #D7262C; }
+.v-pop-f input:not([type=checkbox]):focus, .v-pop-f .f.invalid > input:not([type=checkbox]), .v-pop-f .f.invalid .phone-input, .v-pop-f .f.invalid .dial-btn { border-bottom-color: #D7262C; box-shadow: 0 1px 0 0 #D7262C; }
+.v-pop-f .f.ok > input, .v-pop-f .f.ok .phone-input { border-bottom-color: #1E7F4A; padding-right: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6l3.4 3.4 7.6-8' fill='none' stroke='%231E7F4A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px top 19px; }
+.v-pop-f .f.ok .dial-btn { border-bottom-color: #1E7F4A; }
+.v-pop-f .f.ok > input:focus, .v-pop-f .f.ok .phone-input:focus { box-shadow: 0 1px 0 0 #1E7F4A; }
+.v-pop-f .note { display: block; margin: 6px 0 0; font-size: 13px; line-height: 1.35; color: #4A4A48; }
+.v-pop-f .note.bad { color: #D7262C; }
+.v-pop-ok { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.45; color: #444; cursor: pointer; }
+.v-pop-ok input { flex: none; width: 16px; height: 16px; margin-top: 1px; accent-color: #0E0E0D; }
+.v-pop-ok a { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .v-pop-f label { transition: none !important; } }
 /* the two name inputs share a line like the site forms do */
-.promo-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 460px) { .promo-names { grid-template-columns: minmax(0, 1fr); } }
+.promo-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 
 /* ---- the site's dropdown: the phone picker's popover, for any list ---- */
 .v3 .mselect { position: relative; }

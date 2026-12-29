@@ -43,7 +43,9 @@ export async function POST(req: NextRequest) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 })
   }
-  if (!phone || (phone.match(/\d/g) ?? []).length < 7) {
+  // The offer pop-up asks for a phone number but does not insist on one.
+  const phoneOptional = body.formType === 'promo-banner' && !phone
+  if (!phoneOptional && (phone.match(/\d/g) ?? []).length < 7) {
     return NextResponse.json({ error: 'A valid phone number is required.' }, { status: 400 })
   }
   if (body.consent !== true) {

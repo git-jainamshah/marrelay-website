@@ -8,7 +8,7 @@ import { getTrafficData } from '@/analytics/traffic-identification'
 import { trackFormView, trackFormStart, trackFormError, trackFormFailed, trackLead } from '@/analytics/events'
 import { createFormTracker } from '@/lib/form-funnel'
 import PhoneField from '@/components/forms/PhoneField'
-import { DEFAULT_COUNTRY, isValidEmail, normalizeEmail, isValidPhone, toStoredPhone } from '@/lib/form-validate'
+import { DEFAULT_COUNTRY, normalizeEmail, toStoredPhone, checkName, checkEmail, checkPhone, tidy } from '@/lib/form-validate'
 import { joinName } from '@/lib/names'
 import { rimg } from '@/lib/img'
 
@@ -33,11 +33,11 @@ export default function PromoBanner() {
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', company: '' })
   const [country, setCountry] = useState(DEFAULT_COUNTRY)
-  const [emailErr, setEmailErr] = useState(false)
+  const [touched, setTouched] = useState<Record<string, boolean>>({})
+  const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
   const [consent, setConsent] = useState(false)
   const [consentErr, setConsentErr] = useState(false)
-  const [phoneErr, setPhoneErr] = useState(false)
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
   // one question at a time: the pop-up waits for the cookie choice
@@ -78,7 +78,7 @@ export default function PromoBanner() {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) setOpen(false) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
@@ -86,23 +86,40 @@ export default function PromoBanner() {
   if (!cfg || !open) return null
 
   const ID = { formId: 'promo-signup', formType: 'promo-banner' }
-  const failed = (field: string) => { trackFormError({ ...ID, errorFields: [field] }); funnel.error([field]) }
+
+  // Same rules and wording as the site's other forms: quiet until a field is left or Send is pressed.
+  const live = { first: checkName(form.firstName), last: checkName(form.lastName), email: checkEmail(form.email), phone: checkPhone(form.phone, country) }
+  type Key = keyof typeof live
+  const EMPTY: Record<Key, string> = { first: 'Please tell us your first name.', last: 'Please tell us your last name.', email: 'We need an email to reply to.', phone: '' }
+  const show = (k: Key): { cls: string; note?: string; bad?: boolean } => {
+    const s = live[k]
+    if (s.status === 'idle') return tried && EMPTY[k] ? { cls: ' invalid', note: EMPTY[k], bad: true } : { cls: '' }
+    if (s.status === 'error') return touched[k] || tried ? { cls: ' invalid', note: s.message, bad: true } : { cls: '' }
+    return { cls: ' ok', note: s.message }
+  }
+  const view = { first: show('first'), last: show('last'), email: show('email'), phone: show('phone') }
+  const touch = (k: Key) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }))
+  const a11y = (k: Key) => ({ 'aria-required': true, 'aria-invalid': !!view[k].bad })
+  const note = (k: Key) => view[k].note && <span className={`note${view[k].bad ? ' bad' : ''}`} role={view[k].bad ? 'alert' : undefined}>{view[k].note}</span>
+  const field = (k: Key, label: string, input: React.ReactNode) => (
+    <div className={`f${view[k].cls}`}>
+      {input}
+      <label htmlFor={`v-pop-${k}`}>{label} <i className="req">*</i></label>
+      {note(k)}
+    </div>
+  )
 
   async function submitSignup(e: React.FormEvent) {
     e.preventDefault()
-    if (!isValidEmail(form.email)) {
-      setEmailErr(true)
-      failed('email')
-      return
-    }
-    if (!isValidPhone(form.phone, country)) {
-      setPhoneErr(true)
-      failed('phone')
-      return
-    }
-    if (!consent) {
-      setConsentErr(true)
-      failed('consent')
+    setTried(true)
+    setConsentErr(!consent)
+    const bad: string[] = (['first', 'last', 'email'] as Key[]).filter((k) => live[k].status !== 'ok')
+    if (live.phone.status === 'error') bad.push('phone')
+    if (!consent) bad.push('consent')
+    if (bad.length) {
+      trackFormError({ ...ID, errorFields: bad })
+      funnel.error(bad)
+      document.getElementById(`v-pop-${bad[0]}`)?.focus()
       return
     }
     setBusy(true)
@@ -114,8 +131,8 @@ export default function PromoBanner() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          firstName: form.firstName.trim(), lastName: form.lastName.trim(),
-          email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), company: form.company.trim(),
+          firstName: tidy(form.firstName), lastName: tidy(form.lastName),
+          email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), company: tidy(form.company),
           formType: 'promo-banner', sourcePage: window.location.pathname,
           consent: true,
           message: `Signed up via promo banner: ${cfg!.title}`,
@@ -128,7 +145,7 @@ export default function PromoBanner() {
         trackFormFailed({ ...ID, status: res.status })
         return
       }
-      if (d.leadId) await trackLead({ name: joinName(form.firstName, form.lastName), firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), formType: 'promo-banner', leadCountry: country, publicId: d.leadId, consent: true })
+      if (d.leadId) await trackLead({ name: joinName(form.firstName, form.lastName), firstName: tidy(form.firstName), lastName: tidy(form.lastName), email: normalizeEmail(form.email), phone: toStoredPhone(form.phone, country), formType: 'promo-banner', leadCountry: country, publicId: d.leadId, consent: true })
       if (d.leadId) funnel.success()
       setSent(true)
     } catch {
@@ -162,40 +179,41 @@ export default function PromoBanner() {
 
         {cfg.template === 'signup' ? (
           sent ? null : (
-            <form onSubmit={submitSignup} onFocusCapture={onFirstInteract}
-              onBlurCapture={funnel.handlers.onBlurCapture} onChangeCapture={funnel.handlers.onChangeCapture}
-              style={{ display: 'grid', gap: 10 }}>
+            <form className="v-pop-f" noValidate onSubmit={submitSignup} onFocusCapture={onFirstInteract}
+              onBlurCapture={funnel.handlers.onBlurCapture} onChangeCapture={funnel.handlers.onChangeCapture}>
               <div className="promo-names">
-                <input required name="firstName" placeholder="First name" autoComplete="given-name" value={form.firstName}
-                  onChange={(e) => setForm({ ...form, firstName: e.target.value })} style={inputStyle} />
-                <input required name="lastName" placeholder="Last name" autoComplete="family-name" value={form.lastName}
-                  onChange={(e) => setForm({ ...form, lastName: e.target.value })} style={inputStyle} />
+                {field('first', 'First name', <input id="v-pop-first" name="firstName" placeholder=" " autoComplete="given-name" value={form.firstName} {...a11y('first')}
+                  onBlur={() => touch('first')} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />)}
+                {field('last', 'Last name', <input id="v-pop-last" name="lastName" placeholder=" " autoComplete="family-name" value={form.lastName} {...a11y('last')}
+                  onBlur={() => touch('last')} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />)}
               </div>
-              <input required type="email" name="email" placeholder="Email address" value={form.email}
-                onChange={(e) => { setForm({ ...form, email: e.target.value }); setEmailErr(false) }}
-                style={{ ...inputStyle, ...(emailErr ? { borderColor: '#D7262C' } : null) }} />
-              <PhoneField required name="phone" digits={form.phone} country={country}
-                onChange={({ digits, country: c }) => { setForm({ ...form, phone: digits }); setCountry(c); setPhoneErr(false) }}
-                inputStyle={phoneErr ? { ...inputStyle, borderColor: '#D7262C' } : inputStyle} />
-              <input name="company" placeholder="Company (optional)" value={form.company}
-                onChange={(e) => setForm({ ...form, company: e.target.value })} style={inputStyle} />
-              {phoneErr && (
-                <p style={{ color: '#c0392b', fontSize: 12.5, margin: 0 }}>Please enter a valid phone number.</p>
-              )}
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, lineHeight: 1.45, color: '#444', cursor: 'pointer' }}>
-                <input type="checkbox" name="consent" checked={consent}
-                  onChange={(e) => { setConsent(e.target.checked); setConsentErr(false) }}
-                  style={{ marginTop: 2, width: 15, height: 15, flexShrink: 0 }} />
-                <span>
-                  I consent to sharing my personal details and agree to the{' '}
-                  <a href="/terms" target="_blank" style={{ textDecoration: 'underline' }}>Terms</a> and{' '}
-                  <a href="/privacy" target="_blank" style={{ textDecoration: 'underline' }}>Privacy Policy</a>.
-                </span>
-              </label>
-              {consentErr && (
-                <p style={{ color: '#c0392b', fontSize: 12.5, margin: 0 }}>Please tick the consent box to sign up.</p>
-              )}
-              {problem && <p role="alert" style={{ color: '#c0392b', fontSize: 12.5, margin: 0 }}>{problem}</p>}
+              {field('email', 'Email address', <input id="v-pop-email" type="email" name="email" placeholder=" " autoComplete="email" value={form.email} {...a11y('email')}
+                onBlur={() => touch('email')} onChange={(e) => setForm({ ...form, email: e.target.value })} />)}
+              <div className={`f${view.phone.cls}`}>
+                <label className="sr-only" htmlFor="v-pop-phone">Phone (optional)</label>
+                <PhoneField id="v-pop-phone" name="phone" digits={form.phone} country={country} placeholder="Phone (optional)"
+                  status={view.phone.bad ? 'error' : view.phone.cls === ' ok' ? 'ok' : 'idle'}
+                  onBlur={() => touch('phone')}
+                  onChange={({ digits, country: c }) => { setForm({ ...form, phone: digits }); setCountry(c) }} />
+                {note('phone')}
+              </div>
+              <div className="f">
+                <input name="company" aria-label="Company (optional)" placeholder="Company (optional)" autoComplete="organization" value={form.company}
+                  onChange={(e) => setForm({ ...form, company: e.target.value })} />
+              </div>
+              <div className={`f${consentErr ? ' invalid' : ''}`}>
+                <label className="v-pop-ok">
+                  <input id="v-pop-consent" type="checkbox" name="consent" checked={consent} aria-invalid={consentErr}
+                    onChange={(e) => { setConsent(e.target.checked); setConsentErr(false) }} />
+                  <span>
+                    I consent to sharing my personal details and agree to the{' '}
+                    <a href="/terms" target="_blank">Terms</a> and{' '}
+                    <a href="/privacy" target="_blank">Privacy Policy</a>. <i className="req">*</i>
+                  </span>
+                </label>
+                {consentErr && <span className="note bad" role="alert">Please tick the consent box so we can get back to you.</span>}
+              </div>
+              {problem && <p role="alert" className="note bad">{problem}</p>}
               <button disabled={busy} style={primaryBtn}>{busy ? 'Sending…' : cfg.primaryLabel || 'Sign up'}</button>
             </form>
           )
@@ -219,9 +237,6 @@ export default function PromoBanner() {
   )
 }
 
-const inputStyle: React.CSSProperties = {
-  border: 0, borderBottom: '1px solid #0E0E0D', borderRadius: 0, padding: '10px 0', fontSize: 16, background: 'transparent', outline: 'none',
-}
 const primaryBtn: React.CSSProperties = {
   background: '#0E0E0D', color: '#fff', borderRadius: 999, padding: '13px 22px',
   fontSize: 14, fontWeight: 400, border: 0, cursor: 'pointer', textDecoration: 'none', display: 'inline-block',
