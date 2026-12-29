@@ -1032,3 +1032,33 @@ html:has(.v-ld[open]) { overflow: hidden; }
   .v3 .v-ld-body .back { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .v3 .v-ld[open] { animation: none; } }
+
+/* ---- homepage booking form: a card floating over open water ---- */
+.v3 .v-call { position: relative; isolation: isolate; margin-top: var(--v-gap); }
+.v3 .v-call .sea { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #12707C; }
+.v3 .v-call .sea img { position: absolute; inset: -9% 0; width: 100%; height: 118%; object-fit: cover; object-position: 50% 60%; }
+.v3 .v-call .sea::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(4, 44, 54, .52), rgba(4, 44, 54, .12) 60%, transparent); }
+.v3 .v-call .v-start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(36px, 6vw, 96px); align-items: start; padding-top: clamp(72px, 7vw, 112px); padding-bottom: clamp(72px, 7vw, 112px); background: none; border: 0; }
+.v3 .v-call .l { color: #fff; }
+.v3 .v-call .l h2 { font-size: clamp(40px, 5vw, 78px); line-height: .98; color: #fff; text-shadow: 0 2px 28px rgba(8, 20, 26, .32); }
+.v3 .v-call .l p { font-size: clamp(16px, 1.3vw, 19px); color: #fff; text-shadow: 0 1px 18px rgba(8, 20, 26, .4); }
+.v3 .v-call .l .v-link, .v3 .v-call .l .v-link:hover { color: #fff; text-shadow: 0 1px 18px rgba(8, 20, 26, .4); }
+.v3 .v-call .r { background: #fff; padding: clamp(24px, 3.4vw, 52px); box-shadow: 0 40px 90px -30px rgba(3, 32, 40, .6); }
+@media (min-width: 861px) { .v3 .v-call .l { position: sticky; top: 132px; } }
+@media (max-width: 860px) {
+  /* the picture is placed so the boat floats to the right of the text, clear of the form */
+  .v3 .v-call .sea { bottom: auto; height: 450px; }
+  .v3 .v-call .sea img { --y: 2%; inset: -282px 0 auto; height: 755px; object-position: 11% 50%; }
+  .v3 .v-call .v-start { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 56px; padding-bottom: 72px; }
+  .v3 .v-call .l { gap: 14px; }
+  .v3 .v-call .r { box-shadow: 0 30px 70px -34px rgba(3, 32, 40, .5); border: 1px solid var(--v-line-3); border-top: 0; }
+}
+@media (min-width: 561px) and (max-width: 860px) { .v3 .v-call .sea img { inset: -566px 0 auto; height: 1133px; object-position: 0 50%; } }
+/* the water slides past slower than the page, where the browser can do that without script */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .v3 .v-call .sea { view-timeline: --sea block; }
+    .v3 .v-call .sea img { animation: v-sea linear both; animation-timeline: --sea; }
+  }
+}
+@keyframes v-sea { from { transform: translate3d(0, calc(var(--y, 7%) * -1), 0); } to { transform: translate3d(0, var(--y, 7%), 0); } }

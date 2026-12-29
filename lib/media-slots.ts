@@ -30,6 +30,7 @@ export const SLOT_DEFS: SlotDef[] = [
   { key: 'home-sprint-video', page: 'Home page', pageUrl: '/', section: 'Launch Sprint background video', kind: 'video', defaultPath: '/assets/scenes/oia-hd.mp4' },
   { key: 'home-sprint-photo', page: 'Home page', pageUrl: '/', section: 'Launch Sprint still shown before the video plays', kind: 'photo', defaultPath: '/assets/scenes/oia-hd.jpg' },
   // ---- Campaign landing pages ----
+  { key: 'home-form-photo', page: 'Home page', pageUrl: '/', section: 'Behind the booking form', kind: 'photo', defaultPath: '/assets/scenes/boat-drift.jpg' },
   { key: 'lp-launch-photo', page: 'Landing: 30% offer', pageUrl: '/lp/launch', section: 'Hero background photo', kind: 'photo', defaultPath: '/assets/scenes/white-house-hill.jpg' },
   // ---- Service pages (hero background; also used by the home services showcase) ----
   { key: 'service-web-photo', page: 'Service: Web Development', pageUrl: '/services/web-development', section: 'Hero photo', kind: 'photo', defaultPath: '/assets/scenes/desk-window.jpg' },

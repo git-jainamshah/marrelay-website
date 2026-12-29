@@ -107,14 +107,17 @@ export default async function Home() {
       <JournalTeaser slots={slots} />
 
       {/* START HERE (lead form: same component, ids and tracking as before) */}
-      <section id="start" className="v-wrap v-sec v-sec-b">
-        <div className="v-start" data-reveal>
-          <div className="l">
+      <section id="start" className="v-call">
+        <div className="sea" aria-hidden="true">
+          <img {...rimg(slots['home-form-photo'], '(max-width: 560px) 640px, (max-width: 860px) 1200px, 112vw')} data-slot="home-form-photo" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div className="v-wrap v-start">
+          <div className="l" data-reveal>
             <h2 className="v-h2">Book a free <span className="v-nb">30-minute</span> call.</h2>
             <p>A reply within one business day, then a fixed quote on one page.</p>
             <Link href="/contact" className="v-link">Prefer the full brief? Contact page →</Link>
           </div>
-          <div className="r">
+          <div className="r" data-reveal data-delay="1">
             <Suspense fallback={null}>
               <LeadForm />
             </Suspense>

@@ -448,15 +448,15 @@ body:has(> .v3) { background: #FFFFFF; }
    it: two names side by side, and the phone wider than the email because it
    also carries a dial code. Below 620px every row becomes one column.
 
-   The row is a subgrid of two tracks, label then control, and each field
-   spans both. That way a label that wraps to two lines lifts every label in
+   The row is a subgrid of three tracks, label, control and message, and each
+   field spans them all. That way a label that wraps to two lines lifts every label in
    the row rather than pushing its own input out of line with the others. */
 .v3 .lead-form .form-row {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px;
-  grid-template-rows: auto auto; align-items: start;
+  grid-template-rows: auto auto auto; align-items: start;
 }
 .v3 .lead-form .form-row > .field {
-  display: grid; grid-template-rows: subgrid; grid-row: span 2;
+  display: grid; grid-template-rows: subgrid; grid-row: span 3;
   grid-auto-rows: auto; align-content: start;
 }
 /* the control sits at the bottom of its track, so short and tall labels still
