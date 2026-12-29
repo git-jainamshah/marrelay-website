@@ -18,6 +18,8 @@ type PromoCfg = {
   template: 'copy' | 'picture' | 'signup'
   title: string
   body: string
+  /** The small line under the button: who and what the offer covers. */
+  finePrint?: string
   imageUrl: string
   primaryLabel: string
   primaryHref: string
@@ -240,6 +242,7 @@ export default function PromoBanner() {
             )}
           </div>
         )}
+        {cfg.finePrint && !done && <p className="v-pop-fine">{cfg.finePrint}</p>}
         </div>
       </div>
     </div>

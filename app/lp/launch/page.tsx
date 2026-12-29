@@ -46,7 +46,7 @@ const FAQS = [
   },
   {
     q: 'Does it apply to any service, and is it hourly?',
-    a: 'Any service: web, data and analytics, social, SEO and ads, engineering and CAD. If a project spans two of them the discount comes off the whole quote. Nothing here is hourly. You get one number for the whole project before we start, and that is the number you pay.',
+    a: 'Any service: web, data and analytics, social, SEO and ads, engineering and CAD. It covers your very first project only. If you start with a website and add social later, the website is your first project and social is a new one at our regular price. Nothing here is hourly. You get one number for the whole project before we start, and that is the number you pay.',
   },
   {
     q: 'What do I actually own at the end?',
@@ -81,7 +81,7 @@ export default async function LaunchPage() {
         <div className="v-wrap grid">
           <div className="top">
             <h1 data-reveal="focus">Get {OFFER.percent}% off your first project.</h1>
-            <p data-reveal data-delay="1">One fixed price, agreed before we start.</p>
+            <p data-reveal data-delay="1">Limited-time offer. One fixed price, agreed before we start.</p>
           </div>
           <div className="fm" data-reveal data-delay="1">
             <Suspense fallback={null}>
@@ -127,7 +127,7 @@ export default async function LaunchPage() {
           ))}
         </div>
         <p className="lp-rates-note">
-          Prices in Canadian dollars. The discount applies to the project total on your first project with us.
+          Prices in Canadian dollars, before tax. Limited-time offer: the discount comes off the after-tax total of your very first project only.
         </p>
       </section>
 

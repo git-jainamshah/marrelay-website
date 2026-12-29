@@ -5,11 +5,26 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 const PAGES: Record<string, string> = { '/privacy': 'Privacy Policy', '/terms': 'Terms & Conditions', '/cookies': 'Cookie Policy' }
 type Doc = { date: string; facts: { t: string; d: string }[]; parts: { h: string; html: string }[] }
 
+/**
+ * Cloudflare swaps email addresses in our pages for a code and puts them back with a
+ * script, which does not run on text we fetch ourselves. So we put them back here.
+ * The first two hex digits are the key for the rest.
+ */
+function showEmails(page: Document) {
+  const decode = (hex: string) => {
+    const n = (hex.match(/../g) ?? []).map((h) => parseInt(h, 16))
+    return new TextDecoder().decode(new Uint8Array(n.slice(1).map((c) => c ^ n[0])))
+  }
+  page.querySelectorAll('[data-cfemail]').forEach((el) => el.replaceWith(decode(el.getAttribute('data-cfemail') ?? '')))
+  page.querySelectorAll('a[href*="/cdn-cgi/l/email-protection#"]').forEach((a) => a.setAttribute('href', `mailto:${decode((a.getAttribute('href') ?? '').split('#')[1])}`))
+}
+
 /** The live page's own text, so what is read here is always what is published. */
 async function load(path: string): Promise<Doc> {
   const res = await fetch(path)
   if (!res.ok) throw new Error(String(res.status))
   const page = new DOMParser().parseFromString(await res.text(), 'text/html')
+  showEmails(page)
   const text = (el: Element | null | undefined) => el?.textContent?.trim() ?? ''
   const parts = Array.from(page.querySelectorAll('.v-lg-body .v-lg-copy')).map((el) => {
     el.querySelectorAll('a').forEach((a) => { a.target = '_blank'; a.rel = 'noopener' })
@@ -59,7 +74,7 @@ export default function LegalDialog() {
   }, [path])
 
   return (
-    <dialog ref={box} className="v-ld" aria-labelledby="v-ld-t" onClose={() => setPath('')}
+    <dialog ref={box} className="v-ld" aria-labelledby="v-ld-t" onClose={() => { setPath(''); setDoc(null) }}
       // Escape closes this window only, not the offer pop-up underneath
       onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() } }}
       onClick={(e) => { if (e.target === e.currentTarget) close() }}>
@@ -78,6 +93,7 @@ export default function LegalDialog() {
                 {doc.facts.length > 0 && <dl>{doc.facts.map((f) => <div key={f.t}><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>}
                 {doc.parts.map((p, i) => <section key={i}>{p.h && <h3>{p.h}</h3>}<div className="v-lg-copy" dangerouslySetInnerHTML={{ __html: p.html }} /></section>)}
               </>}
+          {(doc || failed) && <button type="button" className="btn btn-dark back" onClick={close}><span aria-hidden="true">←</span> Go back</button>}
         </div>
       </div>}
     </dialog>

@@ -267,3 +267,13 @@
 .v3 .fg-pf li { counter-increment: pf; position: relative; padding: 12px 0 12px 40px; border-top: 1px solid var(--v-line-2); font-size: 17px; line-height: 1.5; }
 .v3 .fg-pf li::before { content: counter(pf); position: absolute; left: 0; color: var(--v-mut-2); }
 .v3 .fg-pf .pf a { display: inline-block; margin-top: 16px; color: var(--v-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- one rule for the whole site: a text link turns red under the mouse.
+   Cards keep their picture effect, and links over photos stay white so they can be read. ---- */
+@media (hover: hover) {
+  .v3 .v-lg a:not(.btn):hover, .v3 .v-lg-main aside a:hover, .v3 .v-lg-copy a:hover, .v3 .v-lg-confirm p a:hover, .v3 .v-ld-body > p a:hover,
+  .v3 .v-aside a:hover, .v3 .v-art-head .mt a:hover, .v3 .v-toc nav a:hover,
+  .v3 .v-art-body a:not(.btn):hover, .v3 .v-art-body .bp-callout a:not(.btn):hover,
+  .v3 .v-jr .ls a:hover .tt, .v3 .v-bylist a:hover .nm, .v3 .v-join a:hover b, .v3 .v-join a:hover i, .v3 .v-sr a:hover .t, .v3 .v-sr a:hover .ar { color: var(--v-red); }
+  .v3 .v-band-r a.mail:hover { color: var(--v-red-dark); }
+}

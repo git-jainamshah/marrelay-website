@@ -14,7 +14,7 @@ type Bar = { pill: string; text: string; ctaLabel: string; ctaHref: string; cont
 type Announcement = { enabled?: boolean; default: Bar; pages?: string[] }
 type Promo = {
   enabled: boolean; template: 'copy' | 'picture' | 'signup'
-  title: string; body: string; imageUrl: string
+  title: string; body: string; finePrint?: string; imageUrl: string
   primaryLabel: string; primaryHref: string; secondaryLabel: string; secondaryHref: string
   delaySeconds: number; frequency: 'once-per-session' | 'every-visit'
 }
@@ -75,6 +75,7 @@ function PromoPreview({ p }: { p: Promo }) {
               {p.secondaryLabel && <span className="btn sec">{p.secondaryLabel}</span>}
             </div>
           )}
+          {p.finePrint && <p style={{ margin: '8px 0 0', fontSize: 10 }}>{p.finePrint}</p>}
         </div>
       </div>
       <div className="ad-prev-meta">
@@ -221,6 +222,8 @@ export default function AnnouncementsPage() {
                     <input className={input} value={promo.title} onChange={(e) => setPromo({ ...promo, title: e.target.value })} /></div>
                   <div className="span2"><label className="ad-label">Text</label>
                     <textarea rows={2} className={input} value={promo.body} onChange={(e) => setPromo({ ...promo, body: e.target.value })} /></div>
+                  <div className="span2"><label className="ad-label">Small print (optional)</label>
+                    <textarea rows={2} className={input} value={promo.finePrint ?? ''} onChange={(e) => setPromo({ ...promo, finePrint: e.target.value })} /></div>
                   {promo.template !== 'copy' && (
                     <div className="span2">
                       <MediaField label="Picture" value={promo.imageUrl} onChange={(p) => setPromo({ ...promo, imageUrl: p })}
