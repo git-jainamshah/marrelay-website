@@ -56,8 +56,8 @@ function PromoPreview({ p }: { p: Promo }) {
       <div className="scene">
         <div className="card">
           <span className="x">×</span>
-          {p.template === 'picture' && (
-            p.imageUrl ? <img src={p.imageUrl} alt="" className="pic" /> : <div className="pic ph">Add an image URL</div>
+          {p.template !== 'copy' && (
+            p.imageUrl ? <img src={p.imageUrl} alt="" className="pic" /> : p.template === 'picture' && <div className="pic ph">Add a picture</div>
           )}
           <h3>{p.title || 'Your headline'}</h3>
           {p.body && <p>{p.body}</p>}
@@ -207,8 +207,8 @@ export default function AnnouncementsPage() {
                 <div className="ad-seg">
                   {([
                     ['copy', 'Text + buttons', 'A headline, a line of text and up to two buttons.'],
-                    ['picture', 'Picture + buttons', 'Same, with an image on top.'],
-                    ['signup', 'Sign-up form', 'Name, email and phone. Goes straight into Leads.'],
+                    ['picture', 'Picture + buttons', 'Same, with a photo beside the text.'],
+                    ['signup', 'Sign-up form', 'Name, email and phone, with a photo if you add one. Goes straight into Leads.'],
                   ] as const).map(([k, label, hint]) => (
                     <button key={k} type="button" className={promo.template === k ? 'on' : ''} onClick={() => setPromo({ ...promo, template: k })} title={hint}>
                       {label}
@@ -221,10 +221,10 @@ export default function AnnouncementsPage() {
                     <input className={input} value={promo.title} onChange={(e) => setPromo({ ...promo, title: e.target.value })} /></div>
                   <div className="span2"><label className="ad-label">Text</label>
                     <textarea rows={2} className={input} value={promo.body} onChange={(e) => setPromo({ ...promo, body: e.target.value })} /></div>
-                  {promo.template === 'picture' && (
+                  {promo.template !== 'copy' && (
                     <div className="span2">
                       <MediaField label="Picture" value={promo.imageUrl} onChange={(p) => setPromo({ ...promo, imageUrl: p })}
-                        hint="Pick one from Files, or upload from this computer. Landscape images look best." />
+                        hint="Pick one from Files, or upload from this computer. It sits beside the text on a computer and above it on a phone, so tall photos look best." />
                     </div>
                   )}
                   <div><label className="ad-label">{promo.template === 'signup' ? 'Submit button' : 'Main button'}</label>

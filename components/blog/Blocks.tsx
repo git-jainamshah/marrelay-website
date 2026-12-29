@@ -3,6 +3,8 @@ import { plainText } from '@/lib/blog/richtext'
 import CodeBlock from './CodeBlock'
 import { richText } from './RichText'
 import { BrandRow } from './Brands'
+import { rimg } from '@/lib/img'
+import Platforms from './Platforms'
 import { ConsentFlow, CwvMeters, CadFormats, RedirectMap, RedesignRecovery, PlatformTradeoff, OaiMeasureFlow, CpmVsCpc, FiveYearCost, GatewayRoute, GatewayConsent } from './Figures'
 
 /** Renders one authored content block. Server component: no client JS needed. */
@@ -75,6 +77,33 @@ export function BlockView({ b }: { b: Block }) {
           {b.kind === 'gateway-consent' && <GatewayConsent />}
           <figcaption>{richText(b.caption)}</figcaption>
         </figure>
+      )
+    case 'shot':
+      return (
+        <figure className="bp-figure bp-shot">
+          <picture>
+            {b.small && <source media="(max-width: 700px)" srcSet={rimg(b.small, '100vw', 85).srcSet} sizes="100vw" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...rimg(b.src, '(max-width: 900px) 100vw, 760px', 85)} width={b.w} height={b.h} alt={b.alt} loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>{richText(b.caption)}</figcaption>
+        </figure>
+      )
+    case 'platforms':
+      return (
+        <Platforms
+          label={b.label}
+          names={b.items.map((i) => i.name)}
+          panels={b.items.map((i) => (
+            <div key={i.name}>
+              <h3>{i.name}</h3>
+              <p className="need"><b>You need</b> {richText(i.need)}</p>
+              <ol>{i.steps.map((s, n) => <li key={n}>{richText(s)}</li>)}</ol>
+              <p className="note">{richText(i.note)}</p>
+              <a href={i.guide.url} target="_blank" rel="noopener noreferrer">{i.guide.label}</a>
+            </div>
+          ))}
+        />
       )
     case 'faq':
       return (

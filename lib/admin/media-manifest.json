@@ -57,6 +57,114 @@
    "uses": []
   },
   {
+   "path": "/assets/blog/gtm-gateway-platforms-sm.png",
+   "name": "gtm-gateway-platforms-sm.png",
+   "kind": "photo",
+   "size": 61862,
+   "addedAt": "2026-12-29T00:59:46.914Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    },
+    {
+     "label": "Search",
+     "href": "/search"
+    }
+   ]
+  },
+  {
+   "path": "/assets/blog/gtm-gateway-platforms.png",
+   "name": "gtm-gateway-platforms.png",
+   "kind": "photo",
+   "size": 155873,
+   "addedAt": "2026-12-29T00:59:46.931Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    },
+    {
+     "label": "Search",
+     "href": "/search"
+    }
+   ]
+  },
+  {
+   "path": "/assets/blog/tag-assistant-hit-sm.png",
+   "name": "tag-assistant-hit-sm.png",
+   "kind": "photo",
+   "size": 10998,
+   "addedAt": "2026-12-29T00:59:46.941Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    },
+    {
+     "label": "Search",
+     "href": "/search"
+    }
+   ]
+  },
+  {
+   "path": "/assets/blog/tag-assistant-hit.png",
+   "name": "tag-assistant-hit.png",
+   "kind": "photo",
+   "size": 12013,
+   "addedAt": "2026-12-29T00:59:46.949Z",
+   "uses": [
+    {
+     "label": "Admin"
+    },
+    {
+     "label": "Home page",
+     "href": "/"
+    },
+    {
+     "label": "Journal",
+     "href": "/blogs"
+    },
+    {
+     "label": "Journal articles"
+    },
+    {
+     "label": "Search",
+     "href": "/search"
+    }
+   ]
+  },
+  {
    "path": "/assets/blogs-banner-bg.jpg",
    "name": "blogs-banner-bg.jpg",
    "kind": "photo",
@@ -2415,6 +2523,14 @@
    "uses": []
   },
   {
+   "path": "/assets/scenes/bridge-fog.jpg",
+   "name": "bridge-fog.jpg",
+   "kind": "photo",
+   "size": 87381,
+   "addedAt": "2026-12-29T00:59:46.976Z",
+   "uses": []
+  },
+  {
    "path": "/assets/scenes/chairs-sea.jpg",
    "name": "chairs-sea.jpg",
    "kind": "photo",
@@ -2465,6 +2581,14 @@
     "/assets/scenes/field-hd-sm.av1.mp4"
    ],
    "addedAt": "2026-12-26T20:56:22.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/flowers-dark.jpg",
+   "name": "flowers-dark.jpg",
+   "kind": "photo",
+   "size": 786877,
+   "addedAt": "2026-12-29T01:03:06.988Z",
    "uses": []
   },
   {
@@ -2522,6 +2646,14 @@
    "kind": "photo",
    "size": 360955,
    "addedAt": "2026-12-26T06:35:21.000Z",
+   "uses": []
+  },
+  {
+   "path": "/assets/scenes/iceland-river.jpg",
+   "name": "iceland-river.jpg",
+   "kind": "photo",
+   "size": 279203,
+   "addedAt": "2026-12-29T01:03:06.998Z",
    "uses": []
   },
   {

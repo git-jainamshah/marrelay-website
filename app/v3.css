@@ -1070,7 +1070,26 @@ body:has(> .v3) { background: #FFFFFF; }
   .v3 .lp-rate .save::before { content: 'You keep '; }
 }
 
-/* promo pop-up: the two name inputs share a line like the site forms do */
+/* promo pop-up: photo beside the form, or above it on a phone */
+.v-pop { position: fixed; inset: 0; z-index: 9999; display: flex; padding: 16px; overflow-y: auto; background: rgba(10,10,9,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: v-pop-bg .35s ease both; }
+.v-pop-card { position: relative; width: 100%; max-width: 440px; margin: auto; background: #fff; color: #0E0E0D; box-shadow: 0 24px 80px rgba(0,0,0,.35); animation: v-pop-up .6s cubic-bezier(.2,.8,.2,1) both; }
+.v-pop-in { padding: 32px; }
+.v-pop-img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: 50% 55%; }
+.v-pop h3 { margin: 0 0 12px; padding-right: 28px; font-size: 32px; font-weight: 500; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.v-pop-b { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: #4A4A48; }
+.v-pop-x { position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #0E0E0D; cursor: pointer; }
+.v-pop-x:focus-visible { outline: 2px solid #0E0E0D; outline-offset: 2px; }
+@media (min-width: 761px) {
+  .v-pop-card.pic { max-width: 880px; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); min-height: 560px; }
+  .v-pop-card.pic .v-pop-img { position: absolute; inset: 0 auto 0 0; width: calc(100% * 11 / 24); height: 100%; object-position: 50% 50%; }
+  .v-pop-card.pic .v-pop-in { grid-column: 2; align-self: center; padding: 48px 44px; }
+  .v-pop-card.pic h3 { font-size: 42px; }
+}
+@media (max-width: 760px) { .v-pop-in { padding: 24px 22px 22px; } .v-pop .pic h3 { padding-right: 0; } }
+@keyframes v-pop-bg { from { opacity: 0; } }
+@keyframes v-pop-up { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .v-pop, .v-pop-card { animation: none; } }
+/* the two name inputs share a line like the site forms do */
 .promo-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 460px) { .promo-names { grid-template-columns: minmax(0, 1fr); } }
 

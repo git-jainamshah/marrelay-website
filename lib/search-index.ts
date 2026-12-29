@@ -96,8 +96,8 @@ export const SEARCH_INDEX: SearchDoc[] = [
   },
   {
     title: 'Google Tag Gateway, Explained', url: '/blogs/google-tag-gateway-setup-guide', section: 'Blog',
-    description: 'What it does, how to set it up on Cloudflare, and the switch to turn off if you use a cookie banner.',
-    keywords: ['google tag gateway', 'tag gateway', 'first-party mode', 'first party tags', 'cloudflare', 'gtm', 'google ads', 'consent mode', 'server-side tagging', 'measurement path'],
+    description: 'What it does, how to set it up on Cloudflare, Akamai, Fastly, CloudFront or Google Cloud, and the switch to watch if you use a cookie banner.',
+    keywords: ['google tag gateway', 'tag gateway', 'first-party mode', 'first party tags', 'cloudflare', 'akamai', 'fastly', 'cloudfront', 'cdn', 'gtm', 'google ads', 'consent mode', 'server-side tagging', 'measurement path'],
   },
   {
     title: 'Core Web Vitals for Non-Developers', url: '/blogs/core-web-vitals-for-non-developers', section: 'Blog',

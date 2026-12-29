@@ -9,6 +9,8 @@
 import type { BrandKey } from '@/components/blog/Brands'
 import { plainText } from './richtext'
 
+export type Platform = { name: string; need: string; steps: string[]; note: string; guide: { label: string; url: string } }
+
 export type Block =
   | { t: 'h2'; id: string; text: string }
   | { t: 'h3'; text: string }
@@ -22,6 +24,10 @@ export type Block =
   | { t: 'quote'; text: string }
   | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
   | { t: 'figure'; kind: 'consent-flow' | 'cwv-meters' | 'cad-formats' | 'redirect-map' | 'redesign-recovery' | 'platform-tradeoff' | 'oai-measure-flow' | 'cpm-vs-cpc' | 'five-year-cost' | 'gateway-route' | 'gateway-consent'; caption: string }
+  /* A real screenshot. `small` is a tighter crop for phones, where the full one is unreadable. */
+  | { t: 'shot'; src: string; small?: string; w: number; h: number; alt: string; caption: string }
+  /* The same job on different platforms: pick one, see its steps. Every panel is in the HTML. */
+  | { t: 'platforms'; label: string; items: Platform[] }
   | { t: 'faq'; items: { q: string; a: string }[] }
   /* External references. Rendered with the source name so a reader can see it
      points at primary documentation rather than another blog. */
@@ -86,7 +92,10 @@ function rawBlockText(b: Block): string {
     case 'table':
       return [b.head.join(' '), ...b.rows.map((r) => r.join(' '))].join(' ')
     case 'figure':
+    case 'shot':
       return b.caption
+    case 'platforms':
+      return b.items.map((i) => `${i.name} ${i.need} ${i.steps.join(' ')} ${i.note}`).join(' ')
     case 'faq':
       return b.items.map((i) => `${i.q} ${i.a}`).join(' ')
     default:

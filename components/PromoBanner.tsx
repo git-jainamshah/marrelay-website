@@ -10,6 +10,7 @@ import { createFormTracker } from '@/lib/form-funnel'
 import PhoneField from '@/components/forms/PhoneField'
 import { DEFAULT_COUNTRY, isValidEmail, normalizeEmail, isValidPhone, toStoredPhone } from '@/lib/form-validate'
 import { joinName } from '@/lib/names'
+import { rimg } from '@/lib/img'
 
 type PromoCfg = {
   enabled: boolean
@@ -75,6 +76,13 @@ export default function PromoBanner() {
       .catch(() => {})
   }, [funnel, asked])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   if (!cfg || !open) return null
 
   const ID = { formId: 'promo-signup', formType: 'promo-banner' }
@@ -131,25 +139,29 @@ export default function PromoBanner() {
     }
   }
 
+  const picture = cfg.template !== 'copy' && cfg.imageUrl ? cfg.imageUrl : ''
+  const done = cfg.template === 'signup' && sent
+
   return (
-    <div style={overlay} onClick={() => setOpen(false)} role="dialog" aria-modal="true">
-      <div style={card} onClick={(e) => e.stopPropagation()}>
-        <button onClick={() => setOpen(false)} style={closeBtn} aria-label="Close">
+    <div className="v-pop" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-labelledby="v-pop-t">
+      <div className={`v-pop-card${picture ? ' pic' : ''}`} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="v-pop-x" onClick={() => setOpen(false)} aria-label="Close">
           <X size={18} />
         </button>
 
-        {cfg.template === 'picture' && cfg.imageUrl && (
+        {picture && (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={cfg.imageUrl} alt={cfg.title} style={{ width: '100%', borderRadius: 0, marginBottom: 18, display: 'block' }} />
+          <img className="v-pop-img" {...rimg(picture, '(max-width: 760px) 100vw, 400px')} alt="" />
         )}
 
-        <h3 style={{ margin: '0 0 10px', fontSize: 28, fontWeight: 500, letterSpacing: '-.04em', lineHeight: 1.05 }}>{cfg.title}</h3>
-        {cfg.body && <p style={{ margin: '0 0 18px', fontSize: 14, opacity: 0.75, lineHeight: 1.55 }}>{cfg.body}</p>}
+        <div className="v-pop-in">
+        <h3 id="v-pop-t">{done ? 'It’s yours.' : cfg.title}</h3>
+        {done
+          ? <p className="v-pop-b" role="status">We’ll be in touch within one business day to hear about your project.</p>
+          : cfg.body && <p className="v-pop-b">{cfg.body}</p>}
 
         {cfg.template === 'signup' ? (
-          sent ? (
-            <p style={{ fontSize: 14, fontWeight: 600 }}>Thanks - you&apos;re on the list. Talk soon!</p>
-          ) : (
+          sent ? null : (
             <form onSubmit={submitSignup} onFocusCapture={onFirstInteract}
               onBlurCapture={funnel.handlers.onBlurCapture} onChangeCapture={funnel.handlers.onChangeCapture}
               style={{ display: 'grid', gap: 10 }}>
@@ -201,23 +213,12 @@ export default function PromoBanner() {
             )}
           </div>
         )}
+        </div>
       </div>
     </div>
   )
 }
 
-const overlay: React.CSSProperties = {
-  position: 'fixed', inset: 0, background: 'rgba(10,10,9,.72)', backdropFilter: 'blur(8px)', zIndex: 9999,
-  display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
-}
-const card: React.CSSProperties = {
-  position: 'relative', background: '#fff', color: '#0E0E0D', borderRadius: 0,
-  padding: 32, width: '100%', maxWidth: 440, boxShadow: '0 24px 80px rgba(0,0,0,.35)',
-}
-const closeBtn: React.CSSProperties = {
-  position: 'absolute', top: 12, right: 12, background: 'transparent', border: 0,
-  cursor: 'pointer', color: '#666', padding: 6,
-}
 const inputStyle: React.CSSProperties = {
   border: 0, borderBottom: '1px solid #0E0E0D', borderRadius: 0, padding: '10px 0', fontSize: 16, background: 'transparent', outline: 'none',
 }
