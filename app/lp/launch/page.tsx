@@ -8,6 +8,7 @@ import { getSlots } from '@/lib/media-slots-server'
 import { getPackageOverrides } from '@/lib/pricing'
 import { SERVICES_V3 } from '@/lib/v3-content'
 import { OFFER, offerRow, type OfferRow } from '@/lib/launch-offer'
+import { OG_IMAGES } from '@/lib/og'
 import LeadForm from '@/components/home/LeadForm'
 import Faq from '@/components/v3/Faq'
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     title: '30% off your first project | Marrelay',
     description: 'A flat 30% off your first project, across every service. One fixed price, agreed before we start.',
     url: '/lp/launch',
-    images: [{ url: '/assets/marrelay-header.png', width: 1200, height: 630, alt: 'Marrelay 30% offer' }],
+    images: OG_IMAGES,
   },
   // Paid-social landing. Kept out of the index so it does not compete with core pages.
   robots: { index: false, follow: true },

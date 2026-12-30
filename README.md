@@ -235,7 +235,8 @@ marrelay-website/
 │       ├── contact-us-form.jpg
 │       ├── engineering-drawings-bg.mp4
 │       ├── homepage-banner-bg.mp4
-│       ├── marrelay-header.png              # 1200x630 social share card (OG/Twitter, company "Full logo")
+│       ├── marrelay-share.jpg               # 1200x630 social share card (lib/og.ts)
+│       ├── marrelay-header.png              # Same card at its old address (company "Full logo", old links)
 │       ├── marrelay-official-logo.png       # Stacked logo, red mark + ink wordmark, transparent
 │       ├── marrelay-logo-white.png          # Stacked logo, all white, transparent (dark backgrounds)
 │       ├── marrelay-mark.png                # Icon mark 500px (navbar, footer, admin)

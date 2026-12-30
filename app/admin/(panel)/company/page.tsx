@@ -63,7 +63,7 @@ export default function CompanyPage() {
           </>)}
           {group('Logos', <>
             <MediaField label="Symbol, square" value={c.logoIcon} onChange={(p) => setC({ ...c, logoIcon: p })} hint="Top menu and footer." />
-            <MediaField label="Full logo, wide" value={c.logoFull} onChange={(p) => setC({ ...c, logoFull: p })} hint="Google and shared links." />
+            <MediaField label="Full logo, wide" value={c.logoFull} onChange={(p) => setC({ ...c, logoFull: p })} hint="Google's company details." />
           </>)}
         </div>
         <aside aria-label="Preview">

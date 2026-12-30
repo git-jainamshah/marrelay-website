@@ -56,7 +56,7 @@ function LoginForm() {
       <section className="ad-login-stage" aria-hidden="true">
         <img className="bg" src="/assets/scenes/hills-hd.jpg" alt="" />
         <div className="veil" />
-        <img src="/assets/marrelay-logo-white.png" alt="" className="logo" style={{ alignSelf: 'flex-start' }} />
+        <img src="/assets/marrelay-full-logo-white.svg" alt="" className="logo" style={{ alignSelf: 'flex-start' }} />
       </section>
 
       {/* ---- panel: sign in ---- */}

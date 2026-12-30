@@ -2359,14 +2359,38 @@
    "uses": []
   },
   {
+   "path": "/assets/marrelay-full-logo-white.svg",
+   "name": "marrelay-full-logo-white.svg",
+   "kind": "photo",
+   "size": 8795,
+   "addedAt": "2026-12-30T06:23:43.575Z",
+   "uses": [
+    {
+     "label": "Admin"
+    }
+   ]
+  },
+  {
    "path": "/assets/marrelay-header.png",
    "name": "marrelay-header.png",
    "kind": "photo",
-   "size": 36948,
+   "size": 200602,
    "addedAt": "2026-11-13T21:56:28.000Z",
    "uses": [
     {
      "label": "Every page"
+    }
+   ]
+  },
+  {
+   "path": "/assets/marrelay-icon-512.png",
+   "name": "marrelay-icon-512.png",
+   "kind": "photo",
+   "size": 27799,
+   "addedAt": "2026-12-30T06:23:43.584Z",
+   "uses": [
+    {
+     "label": "Link previews and browser icons"
     }
    ]
   },
@@ -2398,13 +2422,9 @@
    "path": "/assets/marrelay-logo-white.png",
    "name": "marrelay-logo-white.png",
    "kind": "photo",
-   "size": 33316,
+   "size": 66465,
    "addedAt": "2026-11-13T21:56:28.000Z",
-   "uses": [
-    {
-     "label": "Admin"
-    }
-   ]
+   "uses": []
   },
   {
    "path": "/assets/marrelay-mark-on-white.jpg",
@@ -2430,7 +2450,7 @@
    "path": "/assets/marrelay-official-logo.png",
    "name": "marrelay-official-logo.png",
    "kind": "photo",
-   "size": 33572,
+   "size": 90475,
    "addedAt": "2026-11-13T21:56:28.000Z",
    "uses": [
     {
@@ -2444,6 +2464,18 @@
    "kind": "photo",
    "size": 53999,
    "addedAt": "2026-11-13T21:56:28.000Z",
+   "uses": [
+    {
+     "label": "Every page"
+    }
+   ]
+  },
+  {
+   "path": "/assets/marrelay-share.jpg",
+   "name": "marrelay-share.jpg",
+   "kind": "photo",
+   "size": 92687,
+   "addedAt": "2026-12-30T06:23:43.595Z",
    "uses": [
     {
      "label": "Every page"

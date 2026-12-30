@@ -26,6 +26,7 @@ import './v3-home.css'
 import './v3-journal.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
 import { SOCIALS } from '@/lib/social'
+import { OG_IMAGES } from '@/lib/og'
 import { HeadScripts, BodyStartScripts, FooterScripts } from '@/components/SiteScripts'
 import { SITE_URL, isProduction } from '@/lib/env'
 import { consentHead } from '@/lib/consent'
@@ -56,14 +57,14 @@ const baseMetadata: Metadata = {
     type: 'website',
     locale: 'en_CA',
     url: '/',
-    images: [{ url: '/assets/marrelay-header.png', width: 1200, height: 630, alt: 'Marrelay - Toronto digital studio' }],
+    images: OG_IMAGES,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fixed-Price Web, Data & SEO Studio in Toronto | Marrelay',
     description:
       'A Toronto digital studio for startups in Canada and the US. Web, data, SEO, social and engineering, at a fixed project price, not by the hour.',
-    images: ['/assets/marrelay-header.png'],
+    images: OG_IMAGES,
   },
   // QA and DEV are full copies of the site; letting them be indexed would create
   // duplicate content competing with marrelay.com. Production is unaffected.

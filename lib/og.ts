@@ -11,7 +11,8 @@
  */
 export const OG_IMAGES = [
   {
-    url: '/assets/marrelay-header.png',
+    // A new design needs a new file name: apps remember a card by its address.
+    url: '/assets/marrelay-share.jpg',
     width: 1200,
     height: 630,
     alt: 'Marrelay - Toronto digital studio',

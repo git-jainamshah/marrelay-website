@@ -37,29 +37,17 @@ export default function OgImage({ params }: { params: { slug: string } }) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#0E0E12',
+          background: '#0E0E0D',
           padding: '72px 80px',
           color: '#FFFFFF',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 10,
-              background: '#E4572E',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            M
-          </div>
+          <svg width="42" height="45" viewBox="41 28 419 446">
+            <path fill="#ED1C24" d="M41 28H130A162 162 0 0 1 292 190V309A81.5 81.5 0 0 0 373.5 390.5H460V474H371A162 162 0 0 1 209 312V193A81.5 81.5 0 0 0 127.5 111.5H41ZM41 162H114.5V325A75 75 0 0 0 182 400A207 207 0 0 0 240 474H185A144 146 0 0 1 41 328ZM460 340H386.5V177A75 75 0 0 0 319 102A207 207 0 0 0 261 28H316A144 146 0 0 1 460 174Z" />
+          </svg>
           <div style={{ display: 'flex', fontSize: 26, fontWeight: 600, letterSpacing: -0.3 }}>Marrelay</div>
-          <div style={{ display: 'flex', fontSize: 20, color: '#8A8A99' }}>Digital studio, Toronto</div>
+          <div style={{ display: 'flex', fontSize: 20, color: '#9A9A98' }}>Digital studio, Toronto</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
@@ -69,7 +57,7 @@ export default function OgImage({ params }: { params: { slug: string } }) {
               fontSize: 20,
               letterSpacing: 2,
               textTransform: 'uppercase',
-              color: '#E4572E',
+              color: '#ED1C24',
               fontWeight: 600,
             }}
           >
@@ -89,8 +77,8 @@ export default function OgImage({ params }: { params: { slug: string } }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, color: '#8A8A99' }}>
-          <div style={{ display: 'flex', width: 40, height: 3, background: '#E4572E' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, color: '#9A9A98' }}>
+          <div style={{ display: 'flex', width: 40, height: 3, background: '#ED1C24' }} />
           <div style={{ display: 'flex' }}>marrelay.com</div>
           {minutes ? <div style={{ display: 'flex' }}>{`· ${minutes} min read`}</div> : null}
         </div>
